@@ -51,7 +51,9 @@ Route::domain((string) config('wurk.domains.root'))->middleware('throttle:60,1,a
             AgentPosts::click($agent, is_string($request->query('p')) ? $request->query('p') : null);
         }
 
-        return redirect()->away('https://'.config('wurk.domains.app').'/agent/join?ref='.rawurlencode(strtoupper($code)));
+        $post = is_string($p = $request->query('p')) && preg_match('/^[0-9A-Za-z]{26}$/', $p) === 1 ? '&p='.$p : ''; // 134b: which post
+
+        return redirect()->away('https://'.config('wurk.domains.app').'/agent/join?ref='.rawurlencode(strtoupper($code)).$post);
     })
         ->where('code', '[A-Za-z0-9]{7}')->name('agents.recruit');
     Route::get('/agents/join', fn () => redirect()->away('https://'.config('wurk.domains.app').'/agent/join'))->name('agents.join-link');
@@ -76,6 +78,10 @@ Route::domain((string) config('wurk.domains.app'))->middleware(['web', 'auth'])-
     Route::get('/team', [AgentAreaController::class, 'team'])->name('team');
     Route::get('/payouts', [AgentAreaController::class, 'payouts'])->name('payouts');
     Route::get('/kit', [AgentAreaController::class, 'kit'])->name('kit');
+    Route::get('/share', fn () => redirect('/agent/kit'))->name('share'); // 134c: the Share tab
+    Route::post('/spotlight', [AgentAreaController::class, 'spotlight'])->middleware('throttle:20,1,agent-spotlight')->name('spotlight');
+    Route::get('/joined', [AgentAreaController::class, 'joined'])->name('joined');
+    Route::get('/leaderboard', [AgentAreaController::class, 'leaderboard'])->name('leaderboard');
     // Set up a business on the agent's phone (23.4).
     Route::get('/onboard', [AgentOnboardingController::class, 'index'])->name('onboard');
     Route::post('/onboard', [AgentOnboardingController::class, 'start'])->middleware('throttle:10,10,agent-onboard')->name('onboard.start');

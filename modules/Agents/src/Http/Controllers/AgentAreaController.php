@@ -21,7 +21,9 @@ use Wurk\Agents\Models\Agent;
 use Wurk\Agents\Support\AgentBanking;
 use Wurk\Agents\Support\AgentDashboard;
 use Wurk\Agents\Support\AgentDemos;
+use Wurk\Agents\Support\AgentLibrary;
 use Wurk\Agents\Support\AgentPosts;
+use Wurk\Agents\Support\AgentSpotlight;
 use Wurk\Website\Contracts\SiteTemplates;
 
 /** The agent area at app.wurk.co.za/agent (Sprint 14.7 starts it; 14.6 completes it). Agents only. */
@@ -36,7 +38,8 @@ final class AgentAreaController
         $agent = $this->agent();
 
         return Inertia::render('Agents::Agent/Home', ['code' => $agent->code, 'link' => route('agents.link', ['code' => $agent->code]),
-            'status' => $agent->status, 'hasBank' => $this->banking->current($agent) !== null, ...app(AgentDashboard::class)->summary($agent)]);
+            'status' => $agent->status, 'hasBank' => $this->banking->current($agent) !== null, ...app(AgentDashboard::class)->summary($agent),
+            'sharing' => app(AgentDashboard::class)->sharing($agent), 'today' => $this->postOfTheDay($agent)]); // 134c
     }
 
     public function businesses(): Response
@@ -75,6 +78,7 @@ final class AgentAreaController
         $agent = $this->agent();
 
         return Inertia::render('Agents::Agent/Team', ['team' => app(AgentDashboard::class)->team($agent), 'self' => $agent->id,
+            'levels' => app(AgentDashboard::class)->levels($agent), // 134c: what each level brings
             'recruit' => route('agents.recruit', ['code' => $agent->code])]);
     }
 
@@ -95,7 +99,52 @@ final class AgentAreaController
 
         return Inertia::render('Agents::Agent/Kit', ['link' => $link, 'code' => $agent->code, 'message' => $message, 'whatsapp' => 'https://wa.me/?text='.rawurlencode($message),
             'recruit' => $recruit, 'invite' => $invite, 'inviteWhatsapp' => 'https://wa.me/?text='.rawurlencode($invite),
-            'posts' => app(AgentPosts::class)->forAgent($agent), 'clicks' => (int) $clicks, 'status' => $agent->status]);
+            'posts' => app(AgentPosts::class)->forAgent($agent), 'clicks' => (int) $clicks, 'status' => $agent->status,
+            'groups' => array_map(fn (array $g) => ['key' => $g['key'], 'label' => $g['label']], self::groups()), 'words' => AgentLibrary::industries()['words'], // 134b
+            'mine' => app(AgentSpotlight::class)->owned($agent->identity_id), 'site' => (string) config('wurk.domains.root')]);
+    }
+
+    /** 134b: an owner says yes (or no) to showing their business in agents' "Local spotlight". */
+    public function spotlight(Request $request, AgentSpotlight $spotlight): RedirectResponse
+    {
+        $data = $request->validate(['tenant' => ['required', 'string', 'size:26'], 'allowed' => ['required', 'boolean']]);
+        $spotlight->set((string) Auth::id(), (string) $data['tenant'], (bool) $data['allowed']);
+
+        return back()->with('status', $data['allowed'] ? 'Your business is in Local spotlight — agents can share it now.' : 'Your business is out of Local spotlight.');
+    }
+
+    /** 134c "Who joined". */
+    public function joined(): Response
+    {
+        return Inertia::render('Agents::Agent/Joined', ['rows' => app(AgentDashboard::class)->joined($this->agent())]);
+    }
+
+    /** 134c "Leaderboard". */
+    public function leaderboard(): Response
+    {
+        return Inertia::render('Agents::Agent/Leaderboard', ['month' => now()->format('F Y'), ...app(AgentDashboard::class)->leaderboard($this->agent())]);
+    }
+
+    /** @return list<array{key: string, label: string}> */
+    private static function groups(): array
+    {
+        return array_values(array_map(fn (string $k, array $g) => ['key' => $k, 'label' => $g['label']], array_keys(AgentLibrary::industries()['groups']), AgentLibrary::industries()['groups']));
+    }
+
+    /**
+     * 134c: one post to share today — a different one each day.
+     *
+     * @return array{id: string, title: string, tab: string, reply: string|null, whatsapp: string, link: string, design: array<string, mixed>|null}|null
+     */
+    private function postOfTheDay(Agent $agent): ?array
+    {
+        $posts = array_values(array_filter(app(AgentPosts::class)->forAgent($agent), fn (array $p) => $p['tab'] !== 'spotlight'));
+        if ($posts === []) {
+            return null;
+        }
+        $p = $posts[(int) now()->format('z') % count($posts)];
+
+        return ['id' => $p['id'], 'title' => $p['title'], 'tab' => $p['tab'], 'reply' => $p['reply'], 'whatsapp' => $p['share']['whatsapp'], 'link' => $p['link'], 'design' => $p['design']];
     }
 
     public function qr(): \Symfony\Component\HttpFoundation\Response

@@ -13,6 +13,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Agents\Http\Controllers\Admin\AgentsController;
 use Wurk\Agents\Models\Agent;
+use Wurk\Agents\Models\AgentPost;
 use Wurk\Agents\Support\AgentRoster;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\PeopleDirectory;
@@ -40,6 +41,8 @@ final class AgentJoinController
         }
         if (is_string($ref = $request->query('ref')) && ($sponsor = $this->sponsor($ref)) !== null) {
             $request->session()->put(self::SESSION.'.ref', $sponsor->code);
+            $post = $request->query('p'); // 134b: the post that brought them
+            $request->session()->put(self::SESSION.'.post', is_string($post) && AgentPost::query()->whereKey($post)->exists() ? $post : null);
         }
         $sponsor = $this->sponsor((string) $request->session()->get(self::SESSION.'.ref', ''));
         $pending = (array) $request->session()->get(self::SESSION.'.pending', []);
@@ -145,8 +148,11 @@ final class AgentJoinController
     private function enrol(Request $request, string $identityId): RedirectResponse
     {
         $sponsor = $this->sponsor((string) $request->session()->get(self::SESSION.'.ref', ''));
-        $this->roster->enrol($identityId, $sponsor?->id, 'joined', AgentsController::approveJoins() ? 'pending' : 'active');
-        $request->session()->forget(self::SESSION.'.ref');
+        $agent = $this->roster->enrol($identityId, $sponsor?->id, 'joined', AgentsController::approveJoins() ? 'pending' : 'active');
+        if ($sponsor !== null && is_string($post = $request->session()->get(self::SESSION.'.post'))) {
+            $agent->forceFill(['via_post_id' => $post])->save(); // 134b: sign-ups per post
+        }
+        $request->session()->forget([self::SESSION.'.ref', self::SESSION.'.post']);
 
         return redirect('/agent');
     }

@@ -18,6 +18,7 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property int|null $commission_months
  * @property string $source
  * @property Carbon|null $created_at
+ * @property string|null $via_post_id
  */
 final class Agent extends Model implements CentralModel
 {

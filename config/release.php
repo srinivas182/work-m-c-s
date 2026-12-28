@@ -17,6 +17,7 @@ return [
         'directory:samples --if-empty', // Sprint 67: sample businesses on a new server's directory, once; HQ removes them in Admin
         'directory:samples --upgrade', // Sprint 71: older samples get their design's photos, prices, team, hours and reviews, once
         'help:job-articles', // Sprint 105: the help articles on job cards, once (skipped when the Jobs category exists)
+        'agents:library', // Sprint 134b: new Share & Earn library posts (never restores ones HQ deleted)
         'influencers:samples --if-empty', // Sprint 69: twelve sample influencers (71: the influencer directory starts open; HQ can close it)
     ],
     'once' => [
