@@ -36,7 +36,13 @@ final readonly class ShareKit
     public const SOURCES = ['status', 'whatsapp', 'facebook', 'instagram', 'share', 'poster'];
 
     /** Poster sizes: dompdf paper and orientation. */
-    public const SIZES = ['a4' => ['A4', 'portrait'], 'a5' => ['A5', 'portrait'], 'tent' => ['A4', 'landscape']];
+    public const SIZES = ['a4' => ['A4', 'portrait'], 'a5' => ['A5', 'portrait'], 'tent' => ['A4', 'landscape'],
+        // Sprint 140, the print pack: ten business cards to cut, a car or window sticker, and a flyer.
+        'cards' => ['A4', 'portrait'], 'sticker' => ['A4', 'landscape'], 'flyer' => ['A5', 'portrait']];
+
+    /** Sprint 140: what each printable is, for the owner's page. */
+    public const PRINTABLES = ['a4' => 'A4 poster', 'a5' => 'A5 poster', 'tent' => 'Table card (fold in half)',
+        'cards' => 'Business cards (10 per A4, cut on the lines)', 'sticker' => 'Car or window sticker (A4)', 'flyer' => 'Flyer with your prices (A5)'];
 
     /** What a poster asks people to do. */
     public const POSTERS = ['book' => 'Scan to book', 'order' => 'Scan to order', 'chat' => 'Scan to chat on WhatsApp', 'site' => 'Scan to visit us'];
@@ -158,12 +164,15 @@ final readonly class ShareKit
         $brand = $this->branding();
         $qr = 'data:image/svg+xml;base64,'.base64_encode((new Writer(new ImageRenderer(new RendererStyle(600, 2), new SvgImageBackEnd)))->writeString(self::tagged($item['url'], 'poster')));
         $logo = $this->logo();
-        $html = view('website::share.poster', [
+        $vars = [
             'business' => $this->context->current()->displayName(), 'call' => self::POSTERS[$kind], 'detail' => in_array($item['kind'], ['chat', 'site'], true) ? '' : $item['detail'],
             'address' => self::address($item['url']), 'qr' => $qr, 'size' => $size,
             'logo' => $logo === null ? null : 'data:'.((new \finfo(FILEINFO_MIME_TYPE))->buffer($logo) ?: 'image/png').';base64,'.base64_encode($logo),
             'primary' => $brand['primary'], 'on' => self::onColour($brand['primary']),
-        ])->render();
+        ];
+        $html = in_array($size, ['cards', 'sticker', 'flyer'], true)
+            ? view('website::share.print-'.$size, [...$vars, ...$this->printFacts()])->render()
+            : view('website::share.poster', $vars)->render();
         $options = new Options;
         $options->set('isRemoteEnabled', false);
         $options->set('defaultFont', 'DejaVu Sans');
@@ -173,6 +182,35 @@ final readonly class ShareKit
         $pdf->render();
 
         return (string) $pdf->output();
+    }
+
+    /**
+     * Sprint 140: what the business cards, sticker and flyer say — its phone, WhatsApp, email, address, its home page's
+     * headline (the hook visitors see) and up to four services with prices.
+     *
+     * @return array{phone: string, whatsapp: string, email: string, street: string, hook: string, pitch: string, services: list<array{name: string, price: string}>}
+     */
+    public function printFacts(): array
+    {
+        $facts = app(SiteFacts::class)->collect();
+        $c = (array) $facts['contact'];
+        $hero = ['heading' => '', 'text' => ''];
+        $home = Page::query()->where('is_home', true)->whereNotNull('published_version_id')->first();
+        if ($home !== null) {
+            $doc = (array) json_decode((string) PageVersion::query()->whereKey($home->published_version_id)->value('content'), true);
+            foreach ((array) ($doc['blocks'] ?? []) as $b) {
+                if (is_array($b) && in_array($b['type'] ?? null, ['Hero', 'HeroSlideshow'], true)) {
+                    $hero = ['heading' => (string) ($b['props']['heading'] ?? $b['props']['slides'][0]['heading'] ?? ''), 'text' => (string) ($b['props']['text'] ?? '')];
+                    break;
+                }
+            }
+        }
+        $services = array_map(fn (array $x) => ['name' => mb_strimwidth((string) $x['name'], 0, 40, '…'),
+            'price' => (int) $x['price'] > 0 ? (($x['from'] ?? false) ? 'from ' : '').'R'.number_format((int) $x['price'] / 100, (int) $x['price'] % 100 === 0 ? 0 : 2, '.', ' ') : ''],
+            array_slice((array) $facts['services'], 0, 4));
+
+        return ['phone' => (string) ($c['phone'] ?? ''), 'whatsapp' => (string) ($c['whatsapp'] ?? ''), 'email' => (string) ($c['email'] ?? ''), 'street' => (string) ($c['address'] ?? ''),
+            'hook' => mb_strimwidth($hero['heading'], 0, 90, '…'), 'pitch' => mb_strimwidth($hero['text'], 0, 180, '…'), 'services' => array_values($services)];
     }
 
     /** @return array{key: string, kind: string, title: string, detail: string, url: string} */

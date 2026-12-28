@@ -90,6 +90,17 @@ it('makes a 9:16 WhatsApp Status image and posters and table cards as PDFs', fun
         $pdf = $this->actingAs($this->owner)->get(($this->url)('/poster?kind=book&size='.$size))->assertOk()->assertHeader('Content-Type', 'application/pdf')->getContent();
         expect(str_starts_with((string) $pdf, '%PDF'))->toBeTrue();
     }
+
+    // Sprint 140, the print pack: business cards, a car/window sticker and a flyer with the home page's hook and prices.
+    foreach (['cards', 'sticker', 'flyer'] as $size) {
+        $pdf = (string) $this->actingAs($this->owner)->get(($this->url)('/poster?kind=book&size='.$size))->assertOk()->assertHeader('Content-Type', 'application/pdf')->getContent();
+        expect(str_starts_with($pdf, '%PDF'))->toBeTrue();
+        file_put_contents(sys_get_temp_dir().'/print-'.$size.'.pdf', $pdf);
+    }
+    $facts = ($this->in)(fn () => app(ShareKit::class)->printFacts());
+    expect($facts['hook'])->not->toBe('')->and(count($facts['services']))->toBeGreaterThan(0)->toBeLessThanOrEqual(4)
+        ->and($facts['services'][0]['price'])->toMatch('/^(from )?R[\d ]+(\.\d\d)?$|^$/');
+    $this->actingAs($this->owner)->get(($this->url)(''))->assertInertia(fn (Assert $p) => $p->where('sizes.3', ['key' => 'cards', 'label' => 'Business cards (10 per A4, cut on the lines)']));
     $this->actingAs($this->owner)->get(($this->url)('/poster?kind=order&size=a4'))->assertNotFound(); // no shop
     $this->actingAs($this->owner)->get(($this->url)('/poster?kind=menu&size=a4'))->assertSessionHasErrors('kind');
 });
