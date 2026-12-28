@@ -18,6 +18,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Website\Jobs\NudgeEnquiry;
 use Wurk\Website\Models\Enquiry;
+use Wurk\Website\Models\Site;
 use Wurk\Website\Support\FastReply;
 use Wurk\Website\Support\Pages;
 
@@ -120,7 +121,7 @@ it('lets the owner switch the instant reply off and choose when to be reminded',
 });
 
 it('sends the reply in the business’s own look: its logo, name and colour (Sprint 139)', function () {
-    ($this->in)(fn () => \Wurk\Website\Models\Site::query()->first()->update(['branding' => [...\Wurk\Website\Models\Site::query()->first()->branding, 'primary' => '#9D174D', 'logo' => '/storage/site/glow-logo.webp']]));
+    ($this->in)(fn () => Site::query()->first()->update(['branding' => [...Site::query()->first()->branding, 'primary' => '#9D174D', 'logo' => '/storage/site/glow-logo.webp']]));
     $this->post($this->url, $this->valid)->assertOk();
     Mail::assertSent(CustomerMessageMail::class, function (CustomerMessageMail $m) {
         $html = $m->render();
