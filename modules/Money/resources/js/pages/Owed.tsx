@@ -202,18 +202,36 @@ function PaidButton({
   );
 }
 
+/**
+ * Sprint 144: "Send a quote" from a website enquiry (or a job, a chat) opens this form filled in:
+ * ?new=quote&name=…&phone=…&email=…&line=…&amount=…
+ */
+export function prefilled(search: string) {
+  const q = new URLSearchParams(search);
+  const amount = Number(q.get('amount') ?? '');
+  return {
+    customer_name: (q.get('name') ?? '').slice(0, 120),
+    customer_phone: (q.get('phone') ?? '').slice(0, 30),
+    customer_email: (q.get('email') ?? '').slice(0, 255),
+    line: (q.get('line') ?? '').slice(0, 200),
+    unit: Number.isFinite(amount) && amount > 0 ? amount : '',
+    quote: q.get('new') === 'quote',
+  };
+}
+
 function NewInvoice({ today, tax }: { today: string; tax: Props['tax'] }) {
   const due = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0, 10);
+  const pre = prefilled(typeof window === 'undefined' ? '' : window.location.search);
   const form = useForm({
-    customer_name: '',
-    customer_phone: '',
-    customer_email: '',
-    lines: [{ description: '', quantity: 1, unit: '' as string | number }],
+    customer_name: pre.customer_name,
+    customer_phone: pre.customer_phone,
+    customer_email: pre.customer_email,
+    lines: [{ description: pre.line, quantity: 1, unit: pre.unit as string | number }],
     due_on: due,
     vat: false,
     vat_number: '',
     send: true,
-    quote: false,
+    quote: pre.quote,
   });
   const errors = form.errors as Record<string, string | undefined>;
   const total =
@@ -454,7 +472,11 @@ export default function Owed({
         </Card>
         <Card id="new-invoice" className="scroll-mt-24">
           <CardHeader>
-            <CardTitle>{__('New invoice')}</CardTitle>
+            <CardTitle>
+              {typeof window !== 'undefined' && prefilled(window.location.search).quote
+                ? __('New quote')
+                : __('New invoice')}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <NewInvoice today={today} tax={tax} />

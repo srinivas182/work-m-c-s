@@ -7,10 +7,13 @@ namespace Wurk\Website\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Enquiry;
 use Wurk\Website\Models\EnquiryFile;
 use Wurk\Website\Support\FastReply;
@@ -26,6 +29,8 @@ final class EnquiriesController
         $view = $request->query('show') === 'archived' ? 'archived' : 'open';
 
         $files = EnquiryFile::query()->orderBy('created_at')->get()->groupBy('enquiry_id');
+        // 144: "Send a quote" — for people who handle money, in a business that has it.
+        $quote = Gate::allows('money.manage') && Route::has('tenant.money.owed') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'money');
 
         return Inertia::render('Website::Enquiries', [
             'view' => $view,
@@ -35,7 +40,8 @@ final class EnquiriesController
                     'answers' => $e->answers ?? [],
                     'files' => ($files[$e->id] ?? collect())->map(fn (EnquiryFile $f) => ['id' => $f->id, 'name' => $f->name, 'size' => $f->size, 'status' => $f->status])->values()->all(),
                     // Links into the CRM, for people allowed to see contacts and leads.
-                    'contact_id' => Gate::allows('contacts.view') ? $e->contact_id : null, 'lead_id' => Gate::allows('leads.view') ? $e->lead_id : null])->all(),
+                    'contact_id' => Gate::allows('contacts.view') ? $e->contact_id : null, 'lead_id' => Gate::allows('leads.view') ? $e->lead_id : null,
+                    'quote_url' => $quote ? $this->quoteUrl($e) : null])->all(), // 144
             'newCount' => Enquiry::query()->where('status', 'new')->count(),
             'notifyEmail' => $site->settings['enquiry_email'] ?? '',
             'fastReply' => [...app(FastReply::class)->settings(), 'whatsappReady' => app(FastReply::class)->whatsappReady(), 'speed' => app(FastReply::class)->speed()], // 138
@@ -61,6 +67,18 @@ final class EnquiriesController
         $site->update(['settings' => [...$site->settings, 'enquiry_email' => $email]]);
 
         return back()->with('status', $email ? "New requests will be emailed to {$email}." : 'Email notifications turned off.');
+    }
+
+    /** Sprint 144: Money's new-quote form, filled in from the enquiry (and its estimate or service price, if any). */
+    private function quoteUrl(Enquiry $e): string
+    {
+        $amount = null;
+        if (preg_match('/Estimate on your website: R([\d ]+)–R([\d ]+)/u', $e->message, $m) === 1) {
+            $amount = (int) str_replace(' ', '', $m[1]); // the low end: the owner adjusts it
+        }
+
+        return route('tenant.money.owed', array_filter(['new' => 'quote', 'name' => $e->name, 'phone' => $e->phone, 'email' => $e->email,
+            'line' => $e->service ?? ($e->form === 'quote' ? 'Quote' : null), 'amount' => $amount], fn ($v) => $v !== null && $v !== '')).'#new-invoice';
     }
 
     /** Sprint 138: the instant reply and the reminder. */

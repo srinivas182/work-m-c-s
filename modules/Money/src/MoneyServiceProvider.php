@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Crm\Contracts\Takings;
+use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
 use Wurk\Money\Assistant\AddExpenseTool;
@@ -79,6 +80,7 @@ final class MoneyServiceProvider extends ModuleServiceProvider
         $this->loadViewsFrom($this->modulePath('resources/views'), 'money');
         // Who owes me (23.5a): invoices sent and not yet paid.
         // Home's "Needs you now" (26.3): what customers owe, with "Paid: cash" right there when it can be settled in person.
+        $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('money.receipt', Invoices::RECEIPT)); // 144
         $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('owed', function (): array {
             if (! Gate::allows('money.manage')) {
                 return [];

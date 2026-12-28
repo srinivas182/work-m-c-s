@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { Archive, Inbox, Mail, MessageCircle, Phone, Zap } from 'lucide-react';
+import { Archive, FileText, Inbox, Mail, MessageCircle, Phone, Zap } from 'lucide-react';
 import { useEffect } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Switch } from '@/design-system/components/choice';
@@ -36,6 +36,7 @@ interface Enquiry {
   }[];
   contact_id: string | null;
   lead_id: string | null;
+  quote_url: string | null;
 }
 
 const KIND: Record<string, string> = {
@@ -256,6 +257,13 @@ export default function Enquiries({
                         <Button size="sm" variant="secondary" asChild>
                           <a href={`mailto:${e.email}`} onClick={() => answered(e)}>
                             <Mail /> {__('Email')}
+                          </a>
+                        </Button>
+                      )}
+                      {e.quote_url && (
+                        <Button size="sm" asChild>
+                          <a href={e.quote_url} onClick={() => answered(e)}>
+                            <FileText /> {__('Send a quote')}
                           </a>
                         </Button>
                       )}
