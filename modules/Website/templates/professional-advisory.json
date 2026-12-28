@@ -3,12 +3,12 @@
   "key": "professional-advisory",
   "name": "Advisory practice",
   "position": 1,
-  "description": "Signature arch: a financial advisory practice — an arched photo and a calm promise, planning services, how the first meeting works, fees explained, the advisers, and a meeting to book.",
+  "description": "A financial planning or advisory practice: a calm brand-colour opening with the credentials beneath, what we help with, the first meeting, how we’re paid, the advisers, and a secure way to send documents.",
   "definition": {
     "branding": {
-      "primary": "#1F3A3D",
-      "secondary": "#C8A96A",
-      "font_pairing": "apothecary",
+      "primary": "#14304A",
+      "secondary": "#C9A45C",
+      "font_pairing": "classic",
       "corners": "soft",
       "style": "luxury"
     },
@@ -25,9 +25,14 @@
           "page": "investments"
         },
         {
-          "label": "Cover & estate",
+          "label": "Cover & estates",
           "type": "page",
-          "page": "estate"
+          "page": "cover"
+        },
+        {
+          "label": "Business owners",
+          "type": "page",
+          "page": "business"
         },
         {
           "label": "Fees",
@@ -35,9 +40,9 @@
           "page": "fees"
         },
         {
-          "label": "How we work",
+          "label": "Team",
           "type": "page",
-          "page": "process"
+          "page": "team"
         },
         {
           "label": "FAQs",
@@ -47,9 +52,9 @@
       ],
       "footer": [
         {
-          "label": "Fees",
+          "label": "Send documents",
           "type": "page",
-          "page": "fees"
+          "page": "documents"
         },
         {
           "label": "Book",
@@ -79,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Independent financial planner — retirement, investments and estate planning | {{business}}",
-        "seo_description": "Independent, fee-based financial planning by CFP® professionals. Retirement, investments, cover and estate planning. First meeting free.",
+        "seo_title": "Financial planner in Pretoria — {{business}}",
+        "seo_description": "Retirement, investments, cover and estate planning for families and business owners. Free first meeting, fees agreed upfront.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -100,84 +105,90 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "Clear advice. A plan you can live with.",
-                "text": "Independent financial planning for families and business owners — retirement, investments, cover and estate planning, explained in plain language and reviewed every year.",
-                "primaryLabel": "Book a first meeting",
+                "layout": "trust",
+                "heading": "Advice you can understand. A plan you can keep.",
+                "text": "Financial planning for families and business owners — retirement, investments, cover and estate planning, explained in plain language and reviewed with you every year.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "How we work",
-                "secondaryHref": "/process",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
-                  {
-                    "src": "/images/templates/professional-advisory/hero-1600.webp",
-                    "alt": "Our adviser on the phone in her office"
-                  },
                   {
                     "src": "/images/templates/professional-advisory/review-1600.webp",
                     "alt": "Reviewing a plan at the desk"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Financial planning · Sandton"
+                "kicker": "Financial planning · Pretoria"
               }
             },
             {
-              "id": "promise",
+              "id": "belief",
               "type": "Statement",
               "version": 1,
               "props": {
-                "kicker": "Our promise",
-                "text": "We’re paid for advice, not for selling products. If the best thing for you is to change nothing, that’s what we’ll tell you.",
-                "signature": "",
-                "linkLabel": "How we’re paid",
-                "linkHref": "/fees"
+                "kicker": "Our approach",
+                "text": "Good advice starts with listening. We want you to understand every recommendation we make — and to feel free to say no to any of them.",
+                "signature": "The Kopano team",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
-              "id": "services",
-              "type": "ServiceCards",
+              "id": "help",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "kicker": "Services",
-                "heading": "Planning for every stage",
-                "intro": "",
+                "heading": "What we help with",
+                "intro": "One plan that brings everything together, instead of six products from six people.",
                 "items": [
                   {
-                    "title": "Retirement planning",
-                    "text": "How much, by when, and what to do now.",
-                    "image": "/images/templates/professional-advisory/charts-1600.webp",
-                    "imageAlt": "Working through charts and projections",
-                    "price": 0,
-                    "linkHref": "/retirement"
+                    "icon": "wallet",
+                    "title": "Retirement",
+                    "text": "How much you need, by when, and what to do now."
                   },
                   {
+                    "icon": "sparkles",
                     "title": "Investments",
-                    "text": "Low-cost, diversified and reviewed every year.",
-                    "image": "/images/templates/professional-advisory/laptop-1600.webp",
-                    "imageAlt": "An adviser working at her laptop",
-                    "price": 0,
-                    "linkHref": "/investments"
+                    "text": "Low-cost and diversified, matched to your goals."
                   },
                   {
-                    "title": "Cover & estate planning",
-                    "text": "Life, disability, wills and trusts.",
-                    "image": "/images/templates/professional-advisory/couple-1600.webp",
-                    "imageAlt": "An adviser talking through options with a client",
-                    "price": 0,
-                    "linkHref": "/estate"
+                    "icon": "shield",
+                    "title": "Life & disability cover",
+                    "text": "Enough cover, not too much — reviewed as life changes."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Wills & estates",
+                    "text": "Your wishes in writing, and your family looked after."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Business owners",
+                    "text": "Key-person cover, buy-and-sell and staff benefits."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Saving tax",
+                    "text": "Retirement annuities and tax-free savings, used well."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
               }
             },
             {
@@ -185,11 +196,11 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your first meeting is free",
-                "text": "An hour, in our office or online. We’ll listen to what matters to you, look at what you already have, and tell you honestly whether we can help — with no forms to sign and nothing to buy.",
-                "image": "/images/templates/professional-advisory/glasses-1600.webp",
-                "imageAlt": "Our senior adviser smiling in her office",
-                "imageSide": "left",
+                "heading": "Your first meeting",
+                "text": "An hour, free and without obligation. We listen to what you want for your family and your money, look at what you already have, and tell you honestly whether we can help.",
+                "image": "/images/templates/professional-advisory/couple-1600.webp",
+                "imageAlt": "An adviser talking through options with a client",
+                "imageSide": "right",
                 "buttonLabel": "Book a first meeting",
                 "buttonHref": "/booking",
                 "layout": "overlap",
@@ -199,7 +210,7 @@
               }
             },
             {
-              "id": "process",
+              "id": "how",
               "type": "Steps",
               "version": 1,
               "props": {
@@ -208,65 +219,48 @@
                 "items": [
                   {
                     "title": "Listen",
-                    "text": "A free first meeting."
+                    "text": "Your goals, worries and what you already have."
                   },
                   {
                     "title": "Plan",
-                    "text": "A written plan with clear choices."
+                    "text": "A written plan in plain language, with the costs."
                   },
                   {
                     "title": "Act",
-                    "text": "We implement what you approve."
+                    "text": "We put it in place — only what you agree to."
                   },
                   {
                     "title": "Review",
-                    "text": "Every year, and when life changes."
+                    "text": "Every year, or when life changes."
                   }
                 ]
               }
             },
             {
-              "id": "fees",
-              "type": "ServicesPrices",
+              "id": "facts",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Fees, upfront",
-                "intro": "Ongoing advice is 0.75% a year on investments we manage, capped — we’ll show you the rand amount before you agree.",
+                "heading": "What you can expect",
                 "note": "",
                 "items": [
                   {
-                    "name": "First meeting",
-                    "description": "An hour, no obligation.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "value": "Free",
+                    "label": "first meeting, one hour"
                   },
                   {
-                    "name": "Financial plan",
-                    "description": "Written plan and presentation.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "value": "Yearly",
+                    "label": "a full plan review"
                   },
                   {
-                    "name": "Ongoing advice",
-                    "description": "Per year, on assets we manage.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "value": "1 fee",
+                    "label": "agreed upfront, in writing"
                   },
                   {
-                    "name": "Estate plan & will",
-                    "description": "Drafted and reviewed.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "value": "Online",
+                    "label": "or in Menlyn"
                   }
-                ],
-                "layout": "menu",
-                "kicker": "Fees",
-                "image": "/images/templates/professional-advisory/files-1600.webp",
-                "imageAlt": "An adviser holding a client file"
+                ]
               }
             },
             {
@@ -277,7 +271,7 @@
                 "heading": "Clients say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
+                "layout": "band",
                 "kicker": "Reviews"
               }
             },
@@ -287,10 +281,8 @@
               "version": 1,
               "props": {
                 "heading": "Your advisers",
-                "intro": "Qualified, independent and here for the long run.",
-                "people": [],
-                "layout": "portraits",
-                "kicker": "Team"
+                "intro": "Qualified, experienced and on your side of the table.",
+                "people": []
               }
             },
             {
@@ -298,26 +290,39 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
-                    "question": "Are you independent?",
-                    "answer": "Yes — we’re not tied to any product provider and have no sales quotas."
+                    "question": "How are you paid?",
+                    "answer": "A fee we agree with you upfront, shown in writing before anything is signed."
                   },
                   {
-                    "question": "Is my money safe with you?",
-                    "answer": "Your investments sit with large regulated platforms in your name, never with us."
+                    "question": "Do I have to move my investments?",
+                    "answer": "No. We often keep what works and only change what doesn’t."
                   },
                   {
-                    "question": "Are you an authorised FSP?",
-                    "answer": "Yes — our FSP number is on every page and document."
+                    "question": "Can we meet online?",
+                    "answer": "Yes — on video, or at our office in Menlyn."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Independence, safety and regulation.",
+                "kicker": "Questions",
+                "intro": "Fees, existing investments and meeting online.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Start with one conversation.",
+                "text": "An hour, free. You’ll leave with a clearer picture — whether or not you become a client.",
+                "buttonLabel": "Book a free first meeting",
+                "buttonHref": "/booking",
+                "layout": "card",
+                "kicker": "First meeting"
               }
             },
             {
@@ -326,7 +331,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -358,32 +363,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
+                "layout": "trust",
                 "heading": "Retirement planning",
-                "text": "How much you need, by when, and what to do now.",
-                "primaryLabel": "Book a first meeting",
+                "text": "How much you need, by when — and what to do about it now.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-advisory/charts-1600.webp",
                     "alt": "Working through charts and projections"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/meeting-1600.webp",
-                    "alt": "A planning meeting with a client"
                   }
                 ],
                 "autoplay": false,
@@ -391,39 +395,48 @@
               }
             },
             {
-              "id": "steps",
-              "type": "Steps",
+              "id": "number",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your retirement plan",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Where you are",
-                    "text": "Everything you own and owe."
-                  },
-                  {
-                    "title": "Where you’re going",
-                    "text": "The life you want, in rand."
-                  },
-                  {
-                    "title": "The gap",
-                    "text": "What it takes to get there."
-                  },
-                  {
-                    "title": "The plan",
-                    "text": "Contributions, tax and investments."
-                  }
-                ]
+                "heading": "Your retirement number",
+                "text": "We work out what you’ll need each month in retirement, what you’re on track for, and the smallest changes that close the gap.",
+                "image": "/images/templates/professional-advisory/review-1600.webp",
+                "imageAlt": "Reviewing a plan at the desk",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
-              "id": "two-pot",
-              "type": "Text",
+              "id": "ret",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "The two-pot system",
-                "text": "Since 2024, part of your retirement contributions can be withdrawn before retirement. We’ll help you decide whether — and when — that makes sense, without undoing your plan."
+                "heading": "What’s included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "Your number",
+                    "text": "What you need, in today’s rand."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Your path",
+                    "text": "Contributions and growth, year by year."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Tax savings",
+                    "text": "Retirement annuities used well."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Yearly review",
+                    "text": "Adjusted as life changes."
+                  }
+                ]
               }
             },
             {
@@ -432,7 +445,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -464,32 +477,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
+                "layout": "trust",
                 "heading": "Investments",
-                "text": "Low-cost, diversified and reviewed every year.",
-                "primaryLabel": "Book a first meeting",
+                "text": "Low-cost, diversified and matched to what the money is for.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-advisory/laptop-1600.webp",
                     "alt": "An adviser working at her laptop"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/tablet-1600.webp",
-                    "alt": "Showing a client their plan on a tablet"
                   }
                 ],
                 "autoplay": false,
@@ -497,43 +509,39 @@
               }
             },
             {
-              "id": "approach",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Our approach",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "wallet",
-                    "title": "Low cost",
-                    "text": "Index funds where they make sense."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Diversified",
-                    "text": "Across South Africa and the world."
-                  },
-                  {
-                    "icon": "calendar",
-                    "title": "Reviewed",
-                    "text": "Every year, and when markets move."
-                  },
-                  {
-                    "icon": "check",
-                    "title": "Tax-efficient",
-                    "text": "TFSAs, RAs and endowments used well."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "platforms",
+              "id": "how",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Where your money sits",
-                "text": "Your investments are held in your name on large, regulated investment platforms. We give advice and manage the portfolio; we never hold your money."
+                "heading": "How we invest",
+                "text": "We start with what each rand is for — an emergency fund, school fees, retirement — and only then choose where it goes. We prefer low-cost, diversified funds and we explain every cost."
+              }
+            },
+            {
+              "id": "process",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "From cash to a plan",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Goals",
+                    "text": "What the money is for, and when."
+                  },
+                  {
+                    "title": "Mix",
+                    "text": "Shares, bonds and cash in the right balance."
+                  },
+                  {
+                    "title": "Costs",
+                    "text": "Every fee shown in rand."
+                  },
+                  {
+                    "title": "Review",
+                    "text": "Rebalanced every year."
+                  }
+                ]
               }
             },
             {
@@ -542,16 +550,16 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
         }
       },
       {
-        "key": "estate",
-        "title": "Cover & estate",
-        "slug": "estate",
+        "key": "cover",
+        "title": "Cover & estates",
+        "slug": "cover",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -574,32 +582,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
+                "layout": "trust",
                 "heading": "Cover & estate planning",
-                "text": "Life, disability and illness cover, wills and trusts — so your family is looked after.",
-                "primaryLabel": "Book a first meeting",
+                "text": "Life, disability and illness cover, wills and estates — so your family is looked after.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/professional-advisory/couple-1600.webp",
-                    "alt": "An adviser talking through options with a client"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/colleagues-1600.webp",
-                    "alt": "Two colleagues discussing a client’s plan"
+                    "src": "/images/templates/professional-advisory/walk-1600.webp",
+                    "alt": "Two advisers talking in the corridor"
                   }
                 ],
                 "autoplay": false,
@@ -607,32 +614,146 @@
               }
             },
             {
-              "id": "estate",
+              "id": "cov",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What we plan",
+                "heading": "We look at",
                 "intro": "",
                 "items": [
                   {
                     "icon": "shield",
                     "title": "Life cover",
-                    "text": "The right amount, not the most."
+                    "text": "Enough to settle debts and support your family."
                   },
                   {
                     "icon": "heart",
                     "title": "Disability & illness",
-                    "text": "Income protection that pays."
+                    "text": "Income if you can’t work."
                   },
                   {
-                    "icon": "pin",
-                    "title": "Wills",
-                    "text": "Drafted and kept safe."
+                    "icon": "home",
+                    "title": "Your will",
+                    "text": "Up to date, with an executor you trust."
                   },
                   {
                     "icon": "users",
-                    "title": "Trusts",
-                    "text": "Where they genuinely help."
+                    "title": "Guardians & trusts",
+                    "text": "For children and family members."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "estate",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "An estate plan, in plain words",
+                "text": "We show you what happens to your estate today, the costs your family would face, and simple ways to make it easier for them.",
+                "image": "/images/templates/professional-advisory/files-1600.webp",
+                "imageAlt": "An adviser holding a client file",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "business",
+        "title": "Business owners",
+        "slug": "business",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "trust",
+                "heading": "For business owners",
+                "text": "Protect the business you built, and the people who depend on it.",
+                "primaryLabel": "Book a free first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/meeting-1600.webp",
+                    "alt": "A planning meeting with a client"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "biz",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we help",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Key-person cover",
+                    "text": "If someone essential can’t work."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Buy-and-sell",
+                    "text": "Partners protected if one passes away."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Staff benefits",
+                    "text": "Retirement and medical cover for your team."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Your own plan",
+                    "text": "Business and personal money, planned together."
                   }
                 ]
               }
@@ -643,7 +764,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -651,7 +772,7 @@
       },
       {
         "key": "fees",
-        "title": "Fees",
+        "title": "How we’re paid",
         "slug": "fees",
         "is_home": false,
         "seo_title": null,
@@ -675,32 +796,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
+                "layout": "trust",
                 "heading": "How we’re paid",
-                "text": "Fees you can see, agreed before we start.",
-                "primaryLabel": "Book a first meeting",
+                "text": "Fees you can see, agreed in writing before we start.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/professional-advisory/files-1600.webp",
-                    "alt": "An adviser holding a client file"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/review-1600.webp",
-                    "alt": "Reviewing a plan at the desk"
+                    "src": "/images/templates/professional-advisory/colleagues-1600.webp",
+                    "alt": "Two colleagues discussing a client’s plan"
                   }
                 ],
                 "autoplay": false,
@@ -709,51 +829,33 @@
             },
             {
               "id": "fees",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Our fees",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "First meeting",
-                    "description": "No obligation.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Financial plan",
-                    "description": "Once-off.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Estate plan & will",
-                    "description": "Once-off.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Ongoing advice",
-                    "description": "0.75% a year on assets we manage, capped at R45,000.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "commission",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "What about commission?",
-                "text": "Where a product pays commission — usually life cover — we tell you the amount upfront, and it’s shown on your plan."
+                "heading": "Clear fees",
+                "text": "Your first meeting is free. If you become a client, we agree a planning fee and, where we manage investments, an annual advice fee — shown in rand, in writing, before anything is signed."
+              }
+            },
+            {
+              "id": "feeq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Fee questions",
+                "items": [
+                  {
+                    "question": "Is the first meeting really free?",
+                    "answer": "Yes, with no obligation."
+                  },
+                  {
+                    "question": "Do you earn commission?",
+                    "answer": "Where a product pays commission, we tell you how much before you decide."
+                  },
+                  {
+                    "question": "Can I stop at any time?",
+                    "answer": "Yes, with written notice."
+                  }
+                ]
               }
             },
             {
@@ -762,16 +864,16 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
         }
       },
       {
-        "key": "process",
-        "title": "How we work",
-        "slug": "process",
+        "key": "team",
+        "title": "Our team",
+        "slug": "team",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -794,32 +896,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "How we work",
-                "text": "Listen, plan, act and review — every year.",
-                "primaryLabel": "Book a first meeting",
+                "layout": "trust",
+                "heading": "Our team",
+                "text": "Advisers who explain, and a practice manager who answers.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-advisory/walk-1600.webp",
                     "alt": "Two advisers talking in the corridor"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/meeting-1600.webp",
-                    "alt": "A planning meeting with a client"
                   }
                 ],
                 "autoplay": false,
@@ -827,28 +928,140 @@
               }
             },
             {
-              "id": "steps",
-              "type": "Steps",
+              "id": "team",
+              "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Step by step",
+                "heading": "The team",
+                "intro": "Meet the people who’ll look after your plan.",
+                "people": []
+              }
+            },
+            {
+              "id": "office",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Our office",
                 "intro": "",
-                "items": [
+                "images": [
                   {
-                    "title": "First meeting",
-                    "text": "Free, an hour."
+                    "src": "/images/templates/professional-advisory/hero-1600.webp",
+                    "alt": "Our adviser on the phone in her office"
                   },
                   {
-                    "title": "Your plan",
-                    "text": "Written and presented within three weeks."
+                    "src": "/images/templates/professional-advisory/review-1600.webp",
+                    "alt": "Reviewing a plan at the desk"
                   },
                   {
-                    "title": "Implementation",
-                    "text": "Only what you approve."
+                    "src": "/images/templates/professional-advisory/walk-1600.webp",
+                    "alt": "Two advisers talking in the corridor"
                   },
                   {
-                    "title": "Annual review",
-                    "text": "And whenever life changes."
+                    "src": "/images/templates/professional-advisory/colleagues-1600.webp",
+                    "alt": "Two colleagues discussing a client’s plan"
+                  }
+                ],
+                "layout": "strip"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "documents",
+        "title": "Send documents",
+        "slug": "documents",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "trust",
+                "heading": "Send us your documents",
+                "text": "Policy schedules, statements or your will — sent safely, straight to your adviser.",
+                "primaryLabel": "Book a free first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "Sent only to your adviser"
+                  },
+                  {
+                    "text": "Photos or PDFs"
+                  },
+                  {
+                    "text": "We confirm we’ve received them"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/files-1600.webp",
+                    "alt": "An adviser holding a client file"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Send your documents",
+                "intro": "Attach photos or PDFs. Only your adviser sees them.",
+                "services": [
+                  {
+                    "name": "Retirement"
+                  },
+                  {
+                    "name": "Investments"
+                  },
+                  {
+                    "name": "Cover & estate"
+                  },
+                  {
+                    "name": "Business"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Send securely",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Your documents",
+                    "type": "file",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }
@@ -859,7 +1072,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -891,32 +1104,31 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
+                "layout": "trust",
                 "heading": "FAQs",
-                "text": "Independence, fees, safety and regulation.",
-                "primaryLabel": "Book a first meeting",
+                "text": "Fees, your existing investments, meeting online and your information.",
+                "primaryLabel": "Book a free first meeting",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "How we’re paid",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Independent — no product quotas"
-                  },
-                  {
-                    "text": "CFP® professionals"
-                  },
-                  {
                     "text": "First meeting free"
+                  },
+                  {
+                    "text": "Fees agreed before we start"
+                  },
+                  {
+                    "text": "Your plan reviewed every year"
+                  },
+                  {
+                    "text": "In Menlyn or online"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-advisory/manager-1600.webp",
                     "alt": "Our practice manager with papers in hand"
-                  },
-                  {
-                    "src": "/images/templates/professional-advisory/files-1600.webp",
-                    "alt": "An adviser holding a client file"
                   }
                 ],
                 "autoplay": false,
@@ -931,28 +1143,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Are you independent?",
-                    "answer": "Yes."
+                    "question": "How are you paid?",
+                    "answer": "An agreed fee, in writing upfront."
                   },
                   {
-                    "question": "What does it cost?",
-                    "answer": "The first meeting is free; fees are agreed upfront."
+                    "question": "Do I have to move my investments?",
+                    "answer": "No — we keep what works."
                   },
                   {
-                    "question": "Where is my money held?",
-                    "answer": "In your name, on regulated platforms."
+                    "question": "Can we meet online?",
+                    "answer": "Yes, on video."
                   },
                   {
-                    "question": "Can you work with my existing products?",
-                    "answer": "Yes — we often keep them."
+                    "question": "How often do we meet?",
+                    "answer": "At least once a year, and whenever life changes."
                   },
                   {
-                    "question": "Do you meet online?",
-                    "answer": "Yes, or in Sandton."
+                    "question": "Is my information safe?",
+                    "answer": "Yes — kept confidential and used only to advise you."
                   },
                   {
-                    "question": "Are you registered?",
-                    "answer": "An authorised FSP; details on every document."
+                    "question": "Do you help with wills?",
+                    "answer": "Yes, and we keep a copy safe for you."
                   }
                 ]
               }
@@ -963,7 +1175,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -996,8 +1208,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book a first meeting",
-                "intro": "An hour, in Sandton or online — free.",
+                "heading": "Book a free first meeting",
+                "intro": "Choose a time — in Menlyn or on video.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -1008,8 +1220,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the practice",
-                "intro": "Prefer to talk first? Call or WhatsApp.",
+                "heading": "Contact us",
+                "intro": "Questions before you book? Call or WhatsApp.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1022,7 +1234,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+                "text": "Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly."
               }
             }
           ]
@@ -1030,87 +1242,27 @@
       }
     ],
     "sample": {
-      "business": "Mosaic Wealth Advisers",
-      "place": "Sandton",
+      "business": "Kopano Wealth Partners",
+      "place": "Menlyn",
       "blocks": {
-        "home:services": {
-          "items": [
-            {
-              "title": "Retirement planning",
-              "text": "How much, by when, and what to do now.",
-              "image": "/images/templates/professional-advisory/charts-1600.webp",
-              "imageAlt": "Working through charts and projections",
-              "price": 0,
-              "linkHref": "/retirement"
-            },
-            {
-              "title": "Investments",
-              "text": "Low-cost, diversified and reviewed every year.",
-              "image": "/images/templates/professional-advisory/laptop-1600.webp",
-              "imageAlt": "An adviser working at her laptop",
-              "price": 0,
-              "linkHref": "/investments"
-            },
-            {
-              "title": "Cover & estate planning",
-              "text": "Life, disability, wills and trusts.",
-              "image": "/images/templates/professional-advisory/couple-1600.webp",
-              "imageAlt": "An adviser talking through options with a client",
-              "price": 0,
-              "linkHref": "/estate"
-            }
-          ]
-        },
-        "home:fees": {
-          "items": [
-            {
-              "name": "First meeting",
-              "description": "An hour, no obligation.",
-              "duration": "",
-              "price": 0,
-              "from": false
-            },
-            {
-              "name": "Financial plan",
-              "description": "Written plan and presentation.",
-              "duration": "",
-              "price": 950000,
-              "from": false
-            },
-            {
-              "name": "Ongoing advice",
-              "description": "Per year, on assets we manage.",
-              "duration": "",
-              "price": 0,
-              "from": false
-            },
-            {
-              "name": "Estate plan & will",
-              "description": "Drafted and reviewed.",
-              "duration": "",
-              "price": 450000,
-              "from": false
-            }
-          ]
-        },
         "home:reviews": {
           "items": [
             {
-              "quote": "For the first time I know exactly when I can retire, and what it will feel like.",
-              "name": "Lindiwe & Peter",
-              "detail": "Retirement plan",
+              "quote": "For the first time we understand our retirement numbers — and we sleep better for it.",
+              "name": "Johan & Lerato V.",
+              "detail": "Clients since 2019",
               "rating": 5
             },
             {
-              "quote": "They told us not to move our investments. Honest advice is rare.",
-              "name": "Rajesh M.",
-              "detail": "Second opinion",
+              "quote": "They told me not to buy a policy I didn’t need. That’s when I knew I could trust them.",
+              "name": "Sibusiso M.",
+              "detail": "Business owner",
               "rating": 5
             },
             {
-              "quote": "After my husband died they made everything simple.",
-              "name": "Mrs Molefe",
-              "detail": "Estate",
+              "quote": "Patient, clear and always available when something changes.",
+              "name": "Fatima A.",
+              "detail": "Retirement planning",
               "rating": 5
             }
           ],
@@ -1119,120 +1271,121 @@
         "home:team": {
           "people": [
             {
-              "name": "Nandi Khumalo",
-              "role": "CFP®, founder",
-              "bio": "Retirement and business owners.",
+              "name": "Dineo Mahlangu",
+              "role": "Senior adviser",
+              "bio": "Retirement and estate planning for families.",
               "photo": "/images/templates/professional-advisory/glasses-1600.webp"
             },
             {
-              "name": "Ayanda Mthembu",
-              "role": "CFP®, adviser",
-              "bio": "Young families and investments.",
+              "name": "Zanele Nkosi",
+              "role": "Adviser",
+              "bio": "Investments and tax-efficient saving.",
               "photo": "/images/templates/professional-advisory/files-1600.webp"
             },
             {
-              "name": "Zola Ndaba",
+              "name": "Refilwe Moloi",
               "role": "Practice manager",
-              "bio": "Your first call, and every call after.",
+              "bio": "Your first call for anything you need.",
               "photo": "/images/templates/professional-advisory/manager-1600.webp"
             }
           ]
         },
         "home:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "home:promise": {
-          "signature": "Nandi Khumalo, CFP®"
-        },
         "retirement:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "investments:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "estate:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+        "cover:footer": {
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "fees:fees": {
-          "items": [
+        "business:footer": {
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "plan@kopanowealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "fees:footer": {
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "plan@kopanowealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "team:team": {
+          "people": [
             {
-              "name": "First meeting",
-              "description": "No obligation.",
-              "duration": "",
-              "price": 0,
-              "from": false
+              "name": "Dineo Mahlangu",
+              "role": "Senior adviser",
+              "bio": "Fifteen years planning for families and business owners.",
+              "photo": "/images/templates/professional-advisory/glasses-1600.webp"
             },
             {
-              "name": "Financial plan",
-              "description": "Once-off.",
-              "duration": "",
-              "price": 950000,
-              "from": false
+              "name": "Zanele Nkosi",
+              "role": "Adviser",
+              "bio": "Investments and tax-efficient saving.",
+              "photo": "/images/templates/professional-advisory/files-1600.webp"
             },
             {
-              "name": "Estate plan & will",
-              "description": "Once-off.",
-              "duration": "",
-              "price": 450000,
-              "from": false
-            },
-            {
-              "name": "Ongoing advice",
-              "description": "0.75% a year on assets we manage, capped at R45,000.",
-              "duration": "",
-              "price": 0,
-              "from": false
+              "name": "Refilwe Moloi",
+              "role": "Practice manager",
+              "bio": "Appointments, paperwork and your questions.",
+              "photo": "/images/templates/professional-advisory/manager-1600.webp"
             }
           ]
         },
-        "fees:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+        "team:footer": {
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "process:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+        "documents:footer": {
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "faqs:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "booking:contact": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "071 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": ""
+          "email": "plan@kopanowealth.co.za"
         },
         "booking:footer": {
-          "address": "3rd Floor, 15 Alice Lane, Sandton",
-          "phone": "011 000 0037",
+          "address": "2nd Floor, 30 Lois Avenue, Menlyn, Pretoria",
+          "phone": "012 000 0037",
           "whatsapp": "071 000 0037",
-          "email": "hello@mosaicwealth.co.za",
+          "email": "plan@kopanowealth.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         }
       }
