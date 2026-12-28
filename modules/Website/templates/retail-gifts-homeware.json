@@ -10,8 +10,8 @@
       "secondary": "#E9C46A",
       "font_pairing": "clean",
       "corners": "round",
-      "style": "minimal",
-      "ground": "sand"
+      "ground": "sand",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -119,8 +119,8 @@
               "version": 2,
               "props": {
                 "layout": "picker",
-                "heading": "Gifts with a story behind them.",
-                "text": "Woven baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape. Gift-wrapped and delivered nationwide.",
+                "heading": "The gift they’ll keep — made by hand.",
+                "text": "Woven baskets, ceramics and throws from 40 makers in KwaZulu-Natal and the Eastern Cape. Gift-wrapped free with your note, and delivered anywhere in South Africa.",
                 "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "Meet the makers",

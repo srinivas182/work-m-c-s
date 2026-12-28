@@ -10,8 +10,8 @@
       "secondary": "#F4B860",
       "font_pairing": "homely",
       "corners": "round",
-      "style": "minimal",
-      "ground": "lilac"
+      "ground": "lilac",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -102,8 +102,8 @@
               "version": 2,
               "props": {
                 "layout": "paths",
-                "heading": "Rent with confidence.",
-                "text": "Homes to rent in Hatfield, Brooklyn and Pretoria East — and, for landlords, full management: vetted tenants, rent paid on time, inspections and repairs handled.",
+                "heading": "Rent in your account by the 3rd. Every month.",
+                "text": "Landlords: we find, vet and manage your tenant from 8% of the rent — you get the money and the photos, not the calls. Renting? Homes in Hatfield, Brooklyn and Pretoria East, with an answer on your application in 48 hours.",
                 "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
                 "secondaryLabel": "I’m looking to rent",
@@ -125,8 +125,8 @@
                     "alt": "On the phone to a landlord"
                   },
                   {
-                    "src": "/images/templates/rentals-management/open-1600.webp",
-                    "alt": "An open-plan kitchen and living room"
+                    "src": "/images/templates/rentals-management/sofa-1600.webp",
+                    "alt": "A grey sofa under pendant lights"
                   }
                 ],
                 "autoplay": false,
@@ -295,6 +295,24 @@
               }
             },
             {
+              "id": "tenants",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Renting? Hear back within 48 hours.",
+                "text": "Apply online with your ID, payslips and bank statements — we check them the same day and give you an answer within 48 hours. Your deposit is held in an interest-bearing trust account, and repairs are reported online with a photo.",
+                "image": "/images/templates/rentals-management/bench-1600.webp",
+                "imageAlt": "Catching up on applications between viewings",
+                "imageSide": "left",
+                "buttonLabel": "See homes to rent",
+                "buttonHref": "/to-rent",
+                "layout": "overlap",
+                "kicker": "Tenants",
+                "image2": "/images/templates/rentals-management/kitchen-1600.webp",
+                "image2Alt": "A modern grey kitchen"
+              }
+            },
+            {
               "id": "reviews",
               "type": "Testimonials",
               "version": 1,
@@ -344,8 +362,8 @@
                 "buttonHref": "/landlords",
                 "layout": "photo",
                 "kicker": "Landlords",
-                "image": "/images/templates/rentals-management/sofa-1600.webp",
-                "imageAlt": "A grey sofa under pendant lights"
+                "image": "/images/templates/rentals-management/dining-1600.webp",
+                "imageAlt": "A bright dining table by the kitchen"
               }
             },
             {

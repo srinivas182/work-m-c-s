@@ -7880,5 +7880,40 @@
     "link": "https://images.pexels.com/photos/5699473/pexels-photo-5699473.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/5699473/",
     "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "flat",
+    "link": "https://images.pexels.com/photos/19963723/pexels-photo-19963723.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19963723/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "building",
+    "link": "https://images.pexels.com/photos/34135423/pexels-photo-34135423.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34135423/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "tower",
+    "link": "https://images.pexels.com/photos/26902734/pexels-photo-26902734.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/26902734/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "site",
+    "link": "https://images.pexels.com/photos/30661413/pexels-photo-30661413.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30661413/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "crew",
+    "link": "https://images.pexels.com/photos/30674593/pexels-photo-30674593.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30674593/",
+    "licence": "Pexels licence"
   }
 ]

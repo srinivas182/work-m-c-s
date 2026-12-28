@@ -10,8 +10,8 @@
       "secondary": "#E9B44C",
       "font_pairing": "brasserie",
       "corners": "round",
-      "style": "minimal",
-      "ground": "sage"
+      "ground": "sage",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -102,8 +102,8 @@
               "version": 2,
               "props": {
                 "layout": "finder",
-                "heading": "Find your place in Fourways.",
-                "text": "Homes to buy and rent in Fourways, Lonehill and Dainfern — with agents who live here, know every complex and tell you honestly what a home is worth.",
+                "heading": "Find your Fourways home before it hits the portals.",
+                "text": "New homes in Fourways, Lonehill and Dainfern go to our buyers’ list first. Selling? Know what your home is really worth in 48 hours — free, in writing, from an agent who lives in your suburb.",
                 "primaryLabel": "Search homes",
                 "primaryHref": "/properties",
                 "secondaryLabel": "Selling? Get a free valuation",
@@ -118,45 +118,12 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/estate-agency/front-1600.webp",
-                    "alt": "A contemporary home with a covered patio"
+                    "src": "/images/templates/estate-agency/agent2-1600.webp",
+                    "alt": "An agent holding a model house"
                   }
                 ],
                 "autoplay": false,
                 "kicker": "Estate agency · Fourways"
-              }
-            },
-            {
-              "id": "suburbs",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "Fourways"
-                  },
-                  {
-                    "text": "Lonehill"
-                  },
-                  {
-                    "text": "Dainfern"
-                  },
-                  {
-                    "text": "Broadacres"
-                  },
-                  {
-                    "text": "Craigavon"
-                  },
-                  {
-                    "text": "Cedar Lakes"
-                  },
-                  {
-                    "text": "Douglasdale"
-                  },
-                  {
-                    "text": "Riversands"
-                  }
-                ]
               }
             },
             {
@@ -171,79 +138,6 @@
                 "listings": [],
                 "layout": "feature",
                 "kicker": "For sale & to rent"
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why sell with Kaya",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "star",
-                    "title": "Priced right",
-                    "text": "A valuation from recent sales in your complex, not a guess."
-                  },
-                  {
-                    "icon": "camera",
-                    "title": "Marketed properly",
-                    "text": "Professional photos, a video walk-through and every portal."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "Buyers ready to go",
-                    "text": "Bond pre-approved buyers on our list, waiting."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Selling"
-              }
-            },
-            {
-              "id": "agents",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Agents who live where they sell",
-                "text": "Every Kaya agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.",
-                "image": "/images/templates/estate-agency/agent-1600.webp",
-                "imageAlt": "Our agent holding up the keys to a sold home",
-                "imageSide": "left",
-                "buttonLabel": "Meet the agents",
-                "buttonHref": "/agents",
-                "layout": "overlap",
-                "kicker": "The team",
-                "image2": "/images/templates/estate-agency/keys-1600.webp",
-                "image2Alt": "Handing over the keys to a new home"
-              }
-            },
-            {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "What you can count on",
-                "note": "",
-                "items": [
-                  {
-                    "value": "48 hrs",
-                    "label": "free written valuation"
-                  },
-                  {
-                    "value": "Sunday",
-                    "label": "show days"
-                  },
-                  {
-                    "value": "1 agent",
-                    "label": "from listing to transfer"
-                  },
-                  {
-                    "value": "Bond",
-                    "label": "help at no cost"
-                  }
-                ]
               }
             },
             {
@@ -286,6 +180,79 @@
                     "type": "choice",
                     "choices": "Now, In 3–6 months, Not sure yet",
                     "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why sell with Kaya",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Priced right",
+                    "text": "A valuation from recent sales in your complex, not a guess."
+                  },
+                  {
+                    "icon": "camera",
+                    "title": "Marketed properly",
+                    "text": "Professional photos, a video walk-through and every portal."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Buyers ready to go",
+                    "text": "Bond pre-approved buyers on our list, waiting."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Selling"
+              }
+            },
+            {
+              "id": "agents",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Agents who live where they sell",
+                "text": "Every Kaya agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.",
+                "image": "/images/templates/estate-agency/sold-1600.webp",
+                "imageAlt": "Keys handed over in front of a sold sign",
+                "imageSide": "left",
+                "buttonLabel": "Meet the agents",
+                "buttonHref": "/agents",
+                "layout": "overlap",
+                "kicker": "The team",
+                "image2": "/images/templates/estate-agency/keys-1600.webp",
+                "image2Alt": "Handing over the keys to a new home"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "What you can count on",
+                "note": "",
+                "items": [
+                  {
+                    "value": "48 hrs",
+                    "label": "free written valuation"
+                  },
+                  {
+                    "value": "Sunday",
+                    "label": "show days"
+                  },
+                  {
+                    "value": "1 agent",
+                    "label": "from listing to transfer"
+                  },
+                  {
+                    "value": "Bond",
+                    "label": "help at no cost"
                   }
                 ]
               }
@@ -367,8 +334,8 @@
                 "buttonHref": "/valuation",
                 "layout": "photo",
                 "kicker": "Selling",
-                "image": "/images/templates/estate-agency/pergola-1600.webp",
-                "imageAlt": "An outdoor dining area under a pergola"
+                "image": "/images/templates/estate-agency/garden-1600.webp",
+                "imageAlt": "A long garden beside a modern home"
               }
             },
             {
@@ -1238,6 +1205,34 @@
               "detailsHref": "/contact"
             },
             {
+              "title": "Two-bedroom apartment with a balcony and a gym",
+              "photo": "/images/templates/estate-agency/flat-1600.webp",
+              "photoAlt": "A modern apartment block with balconies",
+              "deal": "sale",
+              "price": 165000000,
+              "area": "Broadacres",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "86",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Two-bedroom garden apartment, pets allowed",
+              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
+              "photoAlt": "An open-plan kitchen and living area",
+              "deal": "rent",
+              "price": 1450000,
+              "area": "Fourways",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "96",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
               "title": "Three-bedroom home with an entertainer’s patio",
               "photo": "/images/templates/estate-agency/front-1600.webp",
               "photoAlt": "A contemporary home with a covered patio",
@@ -1262,20 +1257,6 @@
               "baths": "2",
               "parking": "2",
               "size": "168",
-              "status": "available",
-              "detailsHref": "/contact"
-            },
-            {
-              "title": "Two-bedroom garden apartment, pets allowed",
-              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
-              "photoAlt": "An open-plan kitchen and living area",
-              "deal": "rent",
-              "price": 1450000,
-              "area": "Broadacres",
-              "beds": "2",
-              "baths": "2",
-              "parking": "1",
-              "size": "96",
               "status": "available",
               "detailsHref": "/contact"
             },
@@ -1342,6 +1323,34 @@
               "detailsHref": "/contact"
             },
             {
+              "title": "Two-bedroom apartment with a balcony and a gym",
+              "photo": "/images/templates/estate-agency/flat-1600.webp",
+              "photoAlt": "A modern apartment block with balconies",
+              "deal": "sale",
+              "price": 165000000,
+              "area": "Broadacres",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "86",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Two-bedroom garden apartment, pets allowed",
+              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
+              "photoAlt": "An open-plan kitchen and living area",
+              "deal": "rent",
+              "price": 1450000,
+              "area": "Fourways",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "96",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
               "title": "Three-bedroom home with an entertainer’s patio",
               "photo": "/images/templates/estate-agency/front-1600.webp",
               "photoAlt": "A contemporary home with a covered patio",
@@ -1366,20 +1375,6 @@
               "baths": "2",
               "parking": "2",
               "size": "168",
-              "status": "available",
-              "detailsHref": "/contact"
-            },
-            {
-              "title": "Two-bedroom garden apartment, pets allowed",
-              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
-              "photoAlt": "An open-plan kitchen and living area",
-              "deal": "rent",
-              "price": 1450000,
-              "area": "Broadacres",
-              "beds": "2",
-              "baths": "2",
-              "parking": "1",
-              "size": "96",
               "status": "available",
               "detailsHref": "/contact"
             },

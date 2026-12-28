@@ -10,8 +10,8 @@
       "secondary": "#E8A87C",
       "font_pairing": "banquet",
       "corners": "soft",
-      "style": "luxury",
-      "ground": "clay"
+      "ground": "clay",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -102,8 +102,8 @@
               "version": 2,
               "props": {
                 "layout": "launch",
-                "heading": "Mvelo Park",
-                "text": "One, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre to every unit, solar backup for common areas and a park at the centre. No transfer duty.",
+                "heading": "No transfer duty. From R1.095m.",
+                "text": "Mvelo Park: new one, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre, solar backup and a park at the centre. Reserve with a refundable R10,000 before launch prices end.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
                 "secondaryLabel": "Book a show-unit visit",
@@ -124,43 +124,13 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/property-development/open-1600.webp",
-                    "alt": "Open-plan kitchen and dining with tall windows"
+                    "src": "/images/templates/property-development/building-1600.webp",
+                    "alt": "The apartment blocks with their balconies in the late sun"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "New development · Linbro Park",
+                "kicker": "Mvelo Park · Linbro Park",
                 "factsLabel": "See plans & prices"
-              }
-            },
-            {
-              "id": "features",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "No transfer duty"
-                  },
-                  {
-                    "text": "Fibre to every unit"
-                  },
-                  {
-                    "text": "Solar backup"
-                  },
-                  {
-                    "text": "Pet friendly"
-                  },
-                  {
-                    "text": "Clubhouse & gym"
-                  },
-                  {
-                    "text": "Park & play area"
-                  },
-                  {
-                    "text": "24-hour security"
-                  }
-                ]
               }
             },
             {
@@ -175,6 +145,18 @@
                 "listings": [],
                 "layout": "rows",
                 "kicker": "The units"
+              }
+            },
+            {
+              "id": "now",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Why buy now",
+                "text": "Launch prices hold until Block A sells out. Reserve with a refundable R10,000 — your deposit sits in the attorney’s trust account, earning interest for you, until the day you get your keys.",
+                "signature": "The Mvelo Park sales team",
+                "linkLabel": "How to buy",
+                "linkHref": "/how-to-buy"
               }
             },
             {
@@ -251,11 +233,42 @@
               }
             },
             {
+              "id": "site",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Watch it go up",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/site-1600.webp",
+                    "alt": "Our builders on the scaffolding of Block B"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crew-1600.webp",
+                    "alt": "The site team at work on the slab"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crane-1600.webp",
+                    "alt": "The tower crane above the second block"
+                  },
+                  {
+                    "src": "/images/templates/property-development/walk-1600.webp",
+                    "alt": "Walking through a unit before the finishes go in"
+                  }
+                ],
+                "layout": "mosaic",
+                "kicker": "Building progress",
+                "linkLabel": "Monthly updates",
+                "linkHref": "/progress"
+              }
+            },
+            {
               "id": "progress",
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Building progress",
+                "heading": "Where we are",
                 "intro": "Updated on the first of every month, with photos.",
                 "items": [
                   {
@@ -286,14 +299,6 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/property-development/lounge-1600.webp",
-                    "alt": "The show unit’s lounge with a velvet sofa"
-                  },
-                  {
-                    "src": "/images/templates/property-development/kitchen-1600.webp",
-                    "alt": "The show unit’s kitchen and dining table"
-                  },
-                  {
                     "src": "/images/templates/property-development/bed-1600.webp",
                     "alt": "The main bedroom in the show unit"
                   },
@@ -302,12 +307,8 @@
                     "alt": "A show-unit bathroom with a walk-in shower"
                   },
                   {
-                    "src": "/images/templates/property-development/open-1600.webp",
-                    "alt": "Open-plan kitchen and dining with tall windows"
-                  },
-                  {
-                    "src": "/images/templates/property-development/dining-1600.webp",
-                    "alt": "A kitchen with an island and pendant lights"
+                    "src": "/images/templates/property-development/bed2-1600.webp",
+                    "alt": "The second bedroom with a built-in cupboard"
                   }
                 ],
                 "layout": "editorial",
@@ -366,8 +367,8 @@
                 "buttonHref": "/register",
                 "layout": "photo",
                 "kicker": "Register",
-                "image": "/images/templates/property-development/walk-1600.webp",
-                "imageAlt": "Walking through a unit before the finishes go in"
+                "image": "/images/templates/property-development/tower-1600.webp",
+                "imageAlt": "The finished block with curved balconies"
               }
             },
             {

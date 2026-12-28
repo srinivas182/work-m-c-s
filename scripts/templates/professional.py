@@ -359,7 +359,7 @@ t.page('home', 'Home', [
     cases(t, 'home', 'work', 'Selected work', 'The brief, what we made, and what changed for the business.', C_CASES + [
         ('Lekker Bakes', 'Packaging & social', 'Packaging for a home bakery moving into stores, with launch content.', 'Stocked in 14 stores in a year', hero_img)]),
     sig(cards(t, 'home', 'services', 'Services', 'What we do, and what it costs.', [
-        ('Brand identity', 'Name, logo, colours, type and a guide your team can use.', brainstorm, 18000, '/brand'),
+        ('Brand identity', 'Name, logo, colours, type and a guide your team can use.', focus, 18000, '/brand'),
         ('Websites', 'Fast, clear sites that bring in enquiries and orders.', four, 25000, '/web'),
         ('Social', 'Monthly content and campaigns, planned and posted.', team, 9500, '/social')],
         intro='“From” prices so you can plan — every project is quoted in writing after a short call.'), layout='mosaic'),

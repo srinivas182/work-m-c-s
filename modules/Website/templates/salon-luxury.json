@@ -10,8 +10,8 @@
       "secondary": "#C2A27C",
       "font_pairing": "couture",
       "corners": "square",
-      "style": "luxury",
-      "ground": "white"
+      "ground": "white",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -119,8 +119,8 @@
               "version": 2,
               "props": {
                 "layout": "care",
-                "heading": "Leave looking like the best version of you.",
-                "text": "Senior stylists, honest advice and colour that suits your skin tone. Every visit starts with a free consultation.",
+                "heading": "Colour you’ll love — or we fix it free.",
+                "text": "Senior stylists in Rosebank and colour matched to your skin tone. Every visit starts with a free consultation, and if it isn’t right, come back within 7 days.",
                 "primaryLabel": "Book an appointment",
                 "primaryHref": "/booking",
                 "secondaryLabel": "See prices",
@@ -376,8 +376,8 @@
                 "note": "Public holidays: please check with us.",
                 "layout": "visit",
                 "kicker": "Visit",
-                "image": "/images/templates/salon-luxury/salon-1600.webp",
-                "imageAlt": "Inside the salon: mirrors, chairs and warm lights",
+                "image": "/images/templates/salon-luxury/makeup-1600.webp",
+                "imageAlt": "Makeup being applied in soft light",
                 "linkLabel": "Get directions",
                 "linkHref": "/visit"
               }
@@ -393,8 +393,8 @@
                 "buttonHref": "/booking",
                 "layout": "photo",
                 "kicker": "Appointments",
-                "image": "/images/templates/salon-luxury/hero-1600.webp",
-                "imageAlt": "A woman with a full natural afro in warm light",
+                "image": "/images/templates/salon-luxury/bride-1600.webp",
+                "imageAlt": "A bride getting ready, smiling",
                 "secondaryLabel": "Visit us",
                 "secondaryHref": "/visit"
               }

@@ -10,8 +10,8 @@
       "secondary": "#C9A27E",
       "font_pairing": "couture",
       "corners": "square",
-      "style": "luxury",
-      "ground": "blush"
+      "ground": "blush",
+      "style": "luxury"
     },
     "menus": {
       "header": [

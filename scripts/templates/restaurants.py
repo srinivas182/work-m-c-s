@@ -70,9 +70,9 @@ A_MENU = [
 ]
 
 t.page('home', 'Home', [
-    sig(hero('reserve', 'Slow-cooked, wood-fired, shared at the table.',
-             'Seasonal plates from local farms, a short wine list from the Cape, and a fire that’s been burning since 2015.',
-             ('Find a table', '/booking'), images=[hero_r], facts=('Open tonight 17:30–22:30', 'Vegetarian & vegan on every course', 'Private room for 24')),
+    sig(hero('reserve', 'Tonight’s fire is lit. Your table is waiting.',
+             'Wood-fired, seasonal plates from local farms and a short Cape wine list on Bree Street. Book in 30 seconds — Fridays and Saturdays fill by Wednesday.',
+             ('Book a table', '/booking'), ('See the menu', '/menu'), images=[hero_r], facts=('Open tonight 17:30–22:30', 'Vegetarian & vegan on every course', 'Private room for 24')),
         kicker='Wood-fired kitchen · Bree Street'),
     statement('kitchen', 'The kitchen', 'Everything that leaves our kitchen has met the fire — vegetables from farms we know by name, lamb from the Karoo, fish from Kalk Bay that morning. Simple food, cooked slowly, meant to be shared.',
               link=('Meet the chef', '/about')),

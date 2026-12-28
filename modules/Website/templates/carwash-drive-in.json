@@ -10,8 +10,8 @@
       "secondary": "#FDE047",
       "font_pairing": "clean",
       "corners": "round",
-      "style": "minimal",
-      "ground": "sky"
+      "ground": "sky",
+      "style": "minimal"
     },
     "menus": {
       "header": [

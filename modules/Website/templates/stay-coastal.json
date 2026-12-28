@@ -10,8 +10,8 @@
       "secondary": "#F2C14E",
       "font_pairing": "clean",
       "corners": "round",
-      "style": "minimal",
-      "ground": "sky"
+      "ground": "sky",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -125,11 +125,11 @@
               "props": {
                 "layout": "coast",
                 "heading": "Wake up 20 steps from the sea.",
-                "text": "Four self-catering units on the promenade, with ocean decks, braai areas and fast Wi-Fi. Book direct — no booking fees.",
+                "text": "Four self-catering units on the promenade, with ocean decks, braai areas and fast Wi-Fi. Book direct and save the booking-site fees — summer weekends go first.",
                 "primaryLabel": "Check availability",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
                 "facts": [
                   {
                     "text": "You won’t pay yet"
