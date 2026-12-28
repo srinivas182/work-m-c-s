@@ -6,6 +6,8 @@ namespace Wurk\Jobs;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Wurk\Jobs\Console\JobNudgesCommand;
 use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Wurk\Jobs\Models\Job;
@@ -21,6 +23,7 @@ use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\JobRequests;
+use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -47,6 +50,25 @@ final class JobsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'jobs');
+        // 142: on Home — quotes still to send (a day after the job came in) and jobs due today that aren't ready.
+        $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('jobs', function (): array {
+            if (! Gate::allows('jobs.manage') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'jobs') || ! Route::has('tenant.jobs.show')) {
+                return [];
+            }
+            $open = fn (Job $j) => route('tenant.jobs.show', $j->id);
+            $quotes = Job::query()->whereNull('closed_at')->where('quote_status', 'none')->whereIn('stage', ['received', 'checking'])
+                ->where('created_at', '<=', now()->subDay())->oldest('created_at')->limit(3)->get()
+                ->map(fn (Job $j) => ['id' => 'job-quote:'.$j->id, 'kind' => __('Quote to send'), 'title' => $j->customer_name,
+                    'detail' => $j->subject.' · '.__('waiting since :ago', ['ago' => $j->created_at?->diffForHumans()]), 'at' => (string) $j->created_at?->toIso8601String(),
+                    'url' => $open($j), 'actions' => [['label' => __('Send the quote'), 'url' => $open($j), 'data' => [], 'tone' => 'primary', 'link' => true]]]);
+            $due = Job::query()->whereNull('closed_at')->whereNull('ready_at')->whereNotNull('ready_by')->where('ready_by', '<=', now()->endOfDay())
+                ->orderBy('ready_by')->limit(3)->get()
+                ->map(fn (Job $j) => ['id' => 'job-due:'.$j->id, 'kind' => __('Due today'), 'title' => $j->customer_name,
+                    'detail' => $j->subject.' · '.__('promised for :time', ['time' => $j->ready_by?->format('H:i')]), 'at' => now()->toIso8601String(),
+                    'url' => $open($j), 'actions' => [['label' => __('Open'), 'url' => $open($j), 'data' => [], 'tone' => 'primary', 'link' => true]]]);
+
+            return [...$due->values()->all(), ...$quotes->values()->all()];
+        }));
         // Sprint 115.1: "Get your business ready" — for a business that works in jobs, the first one on the board.
         $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('first_job', 50, ['group' => __('Jobs'),
             'title' => __('Open your first job'), 'why' => __('Each customer gets a link to follow their job, approve quotes and pay — fewer “is it ready?” calls.'),

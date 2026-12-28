@@ -6,10 +6,12 @@ namespace Wurk\Reviews;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\MenuCounts;
+use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -37,6 +39,21 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('tenant.reviews', fn (): int => Review::query()
             ->whereNull('replied_at')->where('created_at', '>', now()->subDays(30))->count()));
         $this->loadViewsFrom($this->modulePath('resources/views'), 'reviews');
+        // 142: reviews waiting for a reply on Home — the unhappy ones first, while a quick answer can still win them back.
+        $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('reviews', function (): array {
+            if (! Gate::allows('reviews.manage') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'reviews') || ! Route::has('tenant.reviews')) {
+                return [];
+            }
+
+            return Review::query()->whereNull('replied_at')->whereNull('hidden_at')->where('created_at', '>', now()->subDays(30))
+                ->orderBy('rating')->latest('created_at')->limit(3)->get()
+                ->map(fn (Review $r) => ['id' => 'review:'.$r->id, 'kind' => __('Review to answer'),
+                    'title' => __(':name gave you :stars★', ['name' => $r->name, 'stars' => $r->rating]),
+                    'detail' => $r->rating <= 3 ? __('Reply kindly and offer to make it right — others read how you answer.') : __('Say thank you — it shows new customers you care.'),
+                    'at' => $r->rating <= 3 ? now()->toIso8601String() : $r->created_at->toIso8601String(), // unhappy customers at the top
+                    'url' => route('tenant.reviews'), 'actions' => [['label' => __('Reply'), 'url' => route('tenant.reviews'), 'data' => [], 'tone' => 'primary', 'link' => true]]])
+                ->values()->all();
+        }));
         // Sprint 121.1: on "Bring customers back".
         $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('reviews', 30, [
             'title' => __('Review requests'), 'why' => __('After each visit WURK asks happy customers for a review — good reviews bring new customers and remind old ones.'),
