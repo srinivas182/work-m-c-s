@@ -10,7 +10,8 @@
       "secondary": "#D8C3A5",
       "font_pairing": "atelier",
       "corners": "square",
-      "style": "luxury"
+      "style": "luxury",
+      "ground": "ivory"
     },
     "menus": {
       "header": [

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { contrast } from '@/design-system/brand/contrast';
-import { FONT_PAIRINGS, STYLES, siteTheme } from './theme';
+import { FONT_PAIRINGS, GROUND_TONES, STYLES, siteTheme } from './theme';
+import type { Ground } from './types';
 
 const css = readFileSync('modules/Website/resources/js/site/font-fallbacks.css', 'utf8');
 const defined = new Set([...css.matchAll(/font-family: '([^']+)'/g)].map((m) => m[1]));
@@ -78,4 +79,38 @@ describe('styles (Sprint 20.1)', () => {
       expect(v['--s-bg']).toContain('#0d0d0f');
     },
   );
+});
+
+describe('backgrounds (Sprint 136)', () => {
+  const bg = (style: 'luxury' | 'minimal' | 'bold' | 'dark', ground: Ground | null) =>
+    (
+      siteTheme({
+        primary: '#1E3D2F',
+        secondary: '#E9B44C',
+        font_pairing: STYLES[style].font_pairing,
+        corners: STYLES[style].corners,
+        style,
+        ground,
+        logo: null,
+        favicon: null,
+      }) as Record<string, string>
+    )['--s-bg'];
+
+  it('gives every background its own ground, in any light style', () => {
+    const grounds = Object.keys(GROUND_TONES) as Ground[];
+    expect(new Set(grounds.map((g) => bg('minimal', g)))).toHaveProperty('size', grounds.length);
+    expect(bg('luxury', 'sage')).toContain(GROUND_TONES.sage.bg[1]);
+    expect(bg('bold', null)).not.toContain(GROUND_TONES.sage.bg[1]);
+  });
+
+  it('keeps every ground light enough for dark text', () => {
+    for (const [name, g] of Object.entries(GROUND_TONES)) {
+      expect(contrast(g.bg[1], '#1f1f1f'), name).toBeGreaterThan(12);
+      expect(contrast(g.surface2[1], '#1f1f1f'), name).toBeGreaterThan(10);
+    }
+  });
+
+  it('leaves the dark style on its charcoal', () => {
+    expect(bg('dark', 'sky')).toBe(bg('dark', null));
+  });
 });

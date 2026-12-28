@@ -15,8 +15,8 @@ import { generatePalette } from '@/design-system/brand/palette';
 import AppShell from '@/layouts/AppShell';
 import { PhotoPicker } from '../editor/PhotoPicker';
 import { SiteRenderer } from '../site/SiteRenderer';
-import { FONT_PAIRINGS, STYLES } from '../site/theme';
-import type { Branding as BrandingValue, ContentDocument, SiteStyle } from '../site/types';
+import { FONT_PAIRINGS, GROUND_TONES, STYLES } from '../site/theme';
+import type { Branding as BrandingValue, ContentDocument, Ground, SiteStyle } from '../site/types';
 import { __ } from '@/i18n';
 
 interface Props {
@@ -310,6 +310,57 @@ export default function Branding({
                 </div>
               </CardContent>
             </Card>
+            {data.style !== 'dark' && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>{__('Background')}</CardTitle>
+                  <CardDescription>
+                    {__('The colour behind your pages. Text stays easy to read on every one.')}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div
+                    role="radiogroup"
+                    aria-label={__('Background')}
+                    className="grid grid-cols-3 gap-2 sm:grid-cols-4"
+                  >
+                    {(
+                      [
+                        [null, __('Style’s own')],
+                        ...(
+                          Object.entries(GROUND_TONES) as [
+                            Ground,
+                            { label: string; bg: [number, string] },
+                          ][]
+                        ).map(([k, g]) => [k, __(g.label)]),
+                      ] as [Ground | null, string][]
+                    ).map(([key, label]) => {
+                      const selected = (data.ground ?? null) === key;
+                      const swatch = key
+                        ? GROUND_TONES[key].bg[1]
+                        : 'linear-gradient(135deg,#fbf8f3,#f8f5f0)';
+                      return (
+                        <button
+                          key={key ?? 'own'}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => set('ground', key)}
+                          className={`grid gap-1.5 rounded-xl border p-2 text-left text-xs font-medium ${selected ? 'border-primary ring-primary/30 ring-2' : 'border-border'}`}
+                        >
+                          <span
+                            aria-hidden
+                            className="border-border h-8 rounded-md border"
+                            style={{ background: swatch }}
+                          />
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
             <Card>
               <CardHeader>
                 <CardTitle>{__('Corners')}</CardTitle>

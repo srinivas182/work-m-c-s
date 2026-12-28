@@ -10,7 +10,8 @@
       "secondary": "#FFB703",
       "font_pairing": "bold",
       "corners": "round",
-      "style": "bold"
+      "style": "bold",
+      "ground": "bone"
     },
     "menus": {
       "header": [

@@ -10,7 +10,8 @@
       "secondary": "#E8A93A",
       "font_pairing": "bakehouse",
       "corners": "round",
-      "style": "minimal"
+      "style": "minimal",
+      "ground": "butter"
     },
     "menus": {
       "header": [

@@ -63,7 +63,7 @@ interface Props {
   };
   pages: PageRow[];
   menus: { header: MenuRow[]; footer: MenuRow[] };
-  branding: { primary: string; secondary: string | null; font_pairing: string; corners: string };
+  branding: { primary: string; secondary: string | null; font_pairing: string; corners: string; ground?: string | null };
   versions: { id: string; number: number; note: string | null; created_at: string }[];
   fontPairings: Record<string, { label: string }>;
   /** Sprint 20.3: the design's photo places and HQ's demo photos. */

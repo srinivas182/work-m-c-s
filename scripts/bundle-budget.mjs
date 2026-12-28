@@ -16,11 +16,13 @@ const HEAVY = {
     'Website/resources/js/pages/Editor.tsx': 216,
     'Website/resources/js/pages/Branding.tsx': 80,
     'Platform/resources/js/pages/DesignSystem.tsx': 80,
-    'Website/resources/js/pages/Preview.tsx': 56,
-    'Website/resources/js/pages/TemplatePreview.tsx': 56,
+    'Website/resources/js/pages/Preview.tsx': 58,
+    'Website/resources/js/pages/TemplatePreview.tsx': 58,
     // Sprint 80: Easy edit draws the whole website with every section type, like Preview, plus its forms.
-    'Website/resources/js/pages/EasyEdit.tsx': 66,
+    'Website/resources/js/pages/EasyEdit.tsx': 68,
 };
+// Sprint 135–136: +2 KB (previews and Easy edit) for nine more hero layouts (session, trust, showreel, counsel, plans, express,
+// finder, launch, paths) and the page backgrounds — previews only, never the back office's first load.
 // Sprint 133: +6 KB (the editor too) for the industry redesign (21 designs: new hero layouts, room showcase, photo mosaic) that every preview
 // renders — previews and the editor only, never the back office's first load.
 // 122.7: +1 KB for the cart count, the product page islands' hooks and the booking form's thank-you wording.

@@ -10,7 +10,8 @@
       "secondary": "#FACC15",
       "font_pairing": "bold",
       "corners": "round",
-      "style": "bold"
+      "style": "bold",
+      "ground": "white"
     },
     "menus": {
       "header": [

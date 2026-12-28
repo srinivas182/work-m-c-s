@@ -92,6 +92,14 @@ it('previews a design in each of its three styles, which owners can choose and k
         ->and(app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round'])['style'])->toBe('minimal');
     expect(fn () => app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round', 'style' => 'gaudy']))->toThrow(ValidationException::class);
 
+    // Sprint 136: a design's own background — only real ones; none keeps the style's ground.
+    expect(app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round', 'ground' => 'sage'])['ground'])->toBe('sage')
+        ->and(app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round'])['ground'])->toBeNull();
+    expect(fn () => app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round', 'ground' => 'neon']))->toThrow(ValidationException::class);
+    foreach (Branding::GROUNDS as $g) {
+        expect((string) file_get_contents(base_path('modules/Website/resources/js/site/theme.ts')))->toMatch("/\\n  {$g}: \\{\\n    label:/");
+    }
+
     // The renderer's presets (site/theme.ts) are the same as the server's.
     $ts = (string) file_get_contents(base_path('modules/Website/resources/js/site/theme.ts'));
     foreach (Branding::STYLE_PRESETS as $style => $preset) {

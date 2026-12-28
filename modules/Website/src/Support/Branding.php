@@ -20,6 +20,9 @@ final class Branding
     /** One design, four looks (Sprint 20.1; Dark added in Sprint 43): luxury, modern minimal, bold, dark. */
     public const STYLES = ['luxury', 'minimal', 'bold', 'dark'];
 
+    /** Sprint 136: page backgrounds (the same as GROUND_TONES in site/theme.ts); null keeps the style's own ground. */
+    public const GROUNDS = ['ivory', 'sand', 'bone', 'white', 'stone', 'sage', 'mint', 'sky', 'blush', 'lilac', 'butter', 'clay'];
+
     /** What choosing a style sets (the owner may change fonts and corners after); the same as STYLES in site/theme.ts. */
     public const STYLE_PRESETS = [
         'luxury' => ['font_pairing' => 'elegant', 'corners' => 'square'],
@@ -28,28 +31,29 @@ final class Branding
         'dark' => ['font_pairing' => 'bold', 'corners' => 'soft'],
     ];
 
-    /** @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, logo: string|null, favicon: string|null} */
+    /** @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, ground: string|null, logo: string|null, favicon: string|null} */
     public function defaults(): array
     {
-        return ['primary' => '#6D4AFF', 'secondary' => null, 'font_pairing' => 'modern', 'corners' => 'soft', 'style' => 'minimal', 'logo' => null, 'favicon' => null];
+        return ['primary' => '#6D4AFF', 'secondary' => null, 'font_pairing' => 'modern', 'corners' => 'soft', 'style' => 'minimal', 'ground' => null, 'logo' => null, 'favicon' => null];
     }
 
     /**
      * @param  array<string, mixed>  $input
-     * @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, logo: string|null, favicon: string|null}
+     * @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, ground: string|null, logo: string|null, favicon: string|null}
      *
      * @throws ValidationException
      */
     public function validate(array $input): array
     {
         $hex = 'regex:/^#[0-9A-Fa-f]{6}$/';
-        /** @var array{primary: string, secondary?: string|null, font_pairing: string, corners: string, style?: string|null} $data */
+        /** @var array{primary: string, secondary?: string|null, font_pairing: string, corners: string, style?: string|null, ground?: string|null} $data */
         $data = Validator::make($input, [
             'primary' => ['required', $hex],
             'secondary' => ['nullable', $hex],
             'font_pairing' => ['required', Rule::in(array_keys((array) config('website.font_pairings')))],
             'corners' => ['required', Rule::in((array) config('website.corner_styles'))],
             'style' => ['nullable', Rule::in(self::STYLES)], // 20.1: a design's three looks
+            'ground' => ['nullable', Rule::in(self::GROUNDS)], // 136: the page background
             // Only photos this business uploaded — never an image hosted elsewhere.
             'logo' => ['nullable', 'string', 'max:500', fn ($attr, $value, $fail) => $this->ownAsset($value) || $fail('Upload the logo here.')],
             'favicon' => ['nullable', 'string', 'max:500', fn ($attr, $value, $fail) => $this->ownAsset($value) || $fail('Upload the icon here.')],
@@ -61,6 +65,7 @@ final class Branding
             'font_pairing' => $data['font_pairing'],
             'corners' => $data['corners'],
             'style' => in_array($data['style'] ?? null, self::STYLES, true) ? (string) $data['style'] : 'minimal',
+            'ground' => in_array($data['ground'] ?? null, self::GROUNDS, true) ? (string) $data['ground'] : null,
             'logo' => isset($data['logo']) && $data['logo'] !== '' ? (string) $data['logo'] : null,
             'favicon' => isset($data['favicon']) && $data['favicon'] !== '' ? (string) $data['favicon'] : null,
         ];
@@ -83,12 +88,12 @@ final class Branding
      * Colours, fonts and corners only — what a template carries (never a logo or icon).
      *
      * @param  array<string, mixed>  $input
-     * @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string}
+     * @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, ground: string|null}
      */
     public function validateColoursAndType(array $input): array
     {
         $clean = $this->validate([...$input, 'logo' => null, 'favicon' => null]);
 
-        return ['primary' => $clean['primary'], 'secondary' => $clean['secondary'], 'font_pairing' => $clean['font_pairing'], 'corners' => $clean['corners'], 'style' => $clean['style']];
+        return ['primary' => $clean['primary'], 'secondary' => $clean['secondary'], 'font_pairing' => $clean['font_pairing'], 'corners' => $clean['corners'], 'style' => $clean['style'], 'ground' => $clean['ground']];
     }
 }

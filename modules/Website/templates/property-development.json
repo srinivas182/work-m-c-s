@@ -10,7 +10,8 @@
       "secondary": "#E8A87C",
       "font_pairing": "banquet",
       "corners": "soft",
-      "style": "luxury"
+      "style": "luxury",
+      "ground": "clay"
     },
     "menus": {
       "header": [
