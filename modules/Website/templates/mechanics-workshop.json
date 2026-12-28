@@ -1,16 +1,16 @@
 {
   "category": "car-mechanics",
   "key": "mechanics-workshop",
-  "name": "Workshop & service centre",
+  "name": "Mechanic & car service",
   "position": 1,
-  "description": "Signature job card: a service workshop — the price of a service, the guarantee and the turnaround on a job card beside the photo, services and repairs, diagnostics, fleet accounts and a booking form that asks for your car.",
+  "description": "A workshop and service centre: “What does your car need?” choices that open the booking, fixed service prices with Book buttons, how the job card works (photos, approve extra work line by line), track my job and reviews.",
   "definition": {
     "branding": {
-      "primary": "#B45309",
-      "secondary": "#F59E0B",
-      "font_pairing": "technical",
-      "corners": "square",
-      "style": "dark"
+      "primary": "#1D4ED8",
+      "secondary": "#F97316",
+      "font_pairing": "bold",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -38,13 +38,18 @@
           "label": "About",
           "type": "page",
           "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
         {
-          "label": "Track my job",
-          "type": "link",
-          "href": "/track"
+          "label": "Services",
+          "type": "page",
+          "page": "services"
         },
         {
           "label": "FAQs",
@@ -55,6 +60,11 @@
           "label": "Book",
           "type": "page",
           "page": "booking"
+        },
+        {
+          "label": "Track my job",
+          "type": "link",
+          "href": "/track"
         },
         {
           "label": "Privacy policy",
@@ -80,7 +90,7 @@
         "slug": "home",
         "is_home": true,
         "seo_title": "Car service and repairs — {{business}}",
-        "seo_description": "RMI-accredited workshop: services that keep your warranty, brakes, clutches, diagnostics and fleet accounts. Fixed quotes and a 12-month guarantee.",
+        "seo_description": "Services, brakes and diagnostics for all makes. Fixed prices, photos of anything we find, and a 12-month guarantee.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -112,180 +122,222 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
-                "heading": "Your car, fixed honestly.",
-                "text": "Services, repairs and diagnostics for every make — a fixed quote before we touch a spanner, photos of anything that needs replacing, and your car back the same day for most services.",
+                "layout": "picker",
+                "heading": "Car serviced today. Price agreed before we start.",
+                "text": "All makes and models in Midrand. We keep your service book valid, send photos of anything we find, and never do extra work without your OK.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
-                "secondaryLabel": "See service prices",
+                "secondaryLabel": "See prices",
                 "secondaryHref": "/services",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/mechanics-workshop/hero-1600.webp",
-                    "alt": "Our technician tightening a part on the bench"
+                    "alt": "A mechanic working under a car"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Workshop · Germiston"
+                "kicker": "Workshop · Midrand",
+                "factsLabel": "What does your car need?"
               }
             },
             {
-              "id": "makes",
-              "type": "Marquee",
+              "id": "facts",
+              "type": "Stats",
               "version": 1,
               "props": {
+                "heading": "Why drivers choose us",
+                "note": "",
                 "items": [
                   {
-                    "text": "Toyota"
+                    "value": "Stamped",
+                    "label": "service book, warranty-safe"
                   },
                   {
-                    "text": "VW"
+                    "value": "12 months",
+                    "label": "guarantee on parts & labour"
                   },
                   {
-                    "text": "Nissan"
+                    "value": "17:00",
+                    "label": "ready, most services"
                   },
                   {
-                    "text": "Ford"
-                  },
-                  {
-                    "text": "Hyundai"
-                  },
-                  {
-                    "text": "Isuzu"
-                  },
-                  {
-                    "text": "Suzuki"
-                  },
-                  {
-                    "text": "Kia"
-                  },
-                  {
-                    "text": "Renault"
-                  },
-                  {
-                    "text": "Mahindra"
+                    "value": "Photos",
+                    "label": "of anything we find"
                   }
                 ]
               }
             },
             {
               "id": "services",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fixed prices for most cars.",
+                "intro": "Prices for a typical hatchback or sedan, including VAT. Your quote confirms the price for your car.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Minor service",
+                    "description": "Oil, filters, checks and a stamped service book.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Services"
+                  },
+                  {
+                    "name": "Major service",
+                    "description": "Everything in a minor service plus plugs, fuel filter and more.",
+                    "duration": "4 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Services"
+                  },
+                  {
+                    "name": "Brakes",
+                    "description": "Pads and discs, front or back, with a road test.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Repairs"
+                  },
+                  {
+                    "name": "Clutch",
+                    "description": "Supplied and fitted.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false,
+                    "group": "Repairs"
+                  },
+                  {
+                    "name": "Diagnostics",
+                    "description": "Computer scan and a written report.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false,
+                    "group": "Checks"
+                  },
+                  {
+                    "name": "Pre-purchase inspection",
+                    "description": "Buying a used car? We check it first.",
+                    "duration": "1½ hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Checks"
+                  }
+                ],
+                "layout": "bookable",
+                "kicker": "Services & prices",
+                "bookHref": "/booking"
+              }
+            },
+            {
+              "id": "jobcard",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your job card, on your phone",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Drop off",
+                    "text": "Or we collect within 10 km."
+                  },
+                  {
+                    "title": "Photos & quote",
+                    "text": "We send photos of anything we find, with a price."
+                  },
+                  {
+                    "title": "You approve",
+                    "text": "Line by line — nothing extra without your OK."
+                  },
+                  {
+                    "title": "Collect",
+                    "text": "Invoice, service book and keys."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "track",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Track your car.",
+                "text": "Enter your job number and the last digits of your phone or registration to see where your car is, approve extra work line by line and see photos — no phone calls needed.",
+                "buttonLabel": "Track my job",
+                "buttonHref": "/track",
+                "kicker": "Car in with us?",
+                "image": "/images/templates/mechanics-workshop/report-1600.webp",
+                "imageAlt": "A mechanic writing up a job card on a tablet"
+              }
+            },
+            {
+              "id": "work",
               "type": "ServiceCards",
               "version": 1,
               "props": {
                 "kicker": "What we do",
-                "heading": "Everything your car needs, under one roof",
-                "intro": "Prices are a guide for a hatchback or sedan, including labour; parts are quoted before we start.",
+                "heading": "One workshop for the whole car.",
+                "intro": "",
                 "items": [
                   {
                     "title": "Services",
-                    "text": "Minor and major, to manufacturer schedule.",
+                    "text": "Minor and major services for all makes.",
                     "image": "/images/templates/mechanics-workshop/engine-1600.webp",
-                    "imageAlt": "Hands checking hoses on an engine",
+                    "imageAlt": "Engine work in the bay",
                     "price": 0,
                     "linkHref": "/services"
                   },
                   {
-                    "title": "Repairs",
-                    "text": "Brakes, clutches, suspension, cooling and more.",
-                    "image": "/images/templates/mechanics-workshop/under-1600.webp",
-                    "imageAlt": "Working on the underside of a car on the lift",
+                    "title": "Brakes & suspension",
+                    "text": "Pads, discs, shocks and alignment.",
+                    "image": "/images/templates/mechanics-workshop/wheel-1600.webp",
+                    "imageAlt": "Removing a wheel to check the brakes",
                     "price": 0,
                     "linkHref": "/repairs"
                   },
                   {
                     "title": "Diagnostics",
-                    "text": "A computer scan and a plain-English report.",
-                    "image": "/images/templates/mechanics-workshop/engine2-1600.webp",
-                    "imageAlt": "Tightening a bolt in the engine bay",
+                    "text": "Warning lights read and explained.",
+                    "image": "/images/templates/mechanics-workshop/diag-1600.webp",
+                    "imageAlt": "A diagnostic tablet plugged into a car",
                     "price": 0,
                     "linkHref": "/diagnostics"
                   }
-                ]
-              }
-            },
-            {
-              "id": "promise",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "How we work",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "wallet",
-                    "title": "A quote first",
-                    "text": "In writing, before any work starts — no surprises."
-                  },
-                  {
-                    "icon": "camera",
-                    "title": "Photos of every part",
-                    "text": "Sent on WhatsApp before we replace anything."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "12-month guarantee",
-                    "text": "On parts and labour, nationwide."
-                  }
                 ],
-                "layout": "numbered",
-                "kicker": "Our promise"
+                "layout": "mosaic"
               }
             },
             {
-              "id": "why",
+              "id": "honest",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your service stamp stays valid",
-                "text": "We service to the manufacturer’s schedule with OEM-quality parts and stamp your book, so your warranty and resale value are protected — at independent-workshop prices. We’re RMI accredited and our technicians are qualified on petrol and diesel.",
-                "image": "/images/templates/mechanics-workshop/bay-1600.webp",
-                "imageAlt": "A technician working on a car in the workshop",
+                "heading": "No surprises on the bill",
+                "text": "Find something during the service? We stop, send you photos and a price on your job card, and wait for your yes. You can approve one item and decline another.",
+                "image": "/images/templates/mechanics-workshop/bonnet-1600.webp",
+                "imageAlt": "Two mechanics under an open bonnet",
                 "imageSide": "left",
-                "buttonLabel": "About the workshop",
-                "buttonHref": "/about",
+                "buttonLabel": "How it works",
+                "buttonHref": "/services",
                 "layout": "overlap",
-                "kicker": "Dealer quality",
-                "image2": "/images/templates/mechanics-workshop/pair-1600.webp",
-                "image2Alt": "Two technicians working on an engine together"
-              }
-            },
-            {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "Since 2006",
-                "note": "",
-                "items": [
-                  {
-                    "value": "18,000+",
-                    "label": "cars serviced"
-                  },
-                  {
-                    "value": "9",
-                    "label": "qualified technicians"
-                  },
-                  {
-                    "value": "12 mo",
-                    "label": "guarantee on our work"
-                  },
-                  {
-                    "value": "4.8",
-                    "label": "average Google rating"
-                  }
-                ]
+                "kicker": "Our promise",
+                "image2": "/images/templates/mechanics-workshop/keys-1600.webp",
+                "image2Alt": "Car keys handed back"
               }
             },
             {
@@ -296,45 +348,8 @@
                 "heading": "Drivers say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
+                "layout": "cards",
                 "kicker": "Reviews"
-              }
-            },
-            {
-              "id": "workshop",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Inside the workshop",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/mechanics-workshop/floor-1600.webp",
-                    "alt": "The workshop floor with lifts and tool boards"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-workshop/pair-1600.webp",
-                    "alt": "Two technicians working on an engine together"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-workshop/engine-1600.webp",
-                    "alt": "Hands checking hoses on an engine"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-workshop/under-1600.webp",
-                    "alt": "Working on the underside of a car on the lift"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-workshop/team-1600.webp",
-                    "alt": "The workshop team in their overalls"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-workshop/front-1600.webp",
-                    "alt": "The workshop entrance from the street"
-                  }
-                ],
-                "layout": "strip",
-                "kicker": "The workshop"
               }
             },
             {
@@ -342,24 +357,24 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
                     "question": "Will a service here keep my warranty?",
-                    "answer": "Yes — we use OEM-quality parts, follow the manufacturer’s schedule and stamp your book."
+                    "answer": "Yes — we use approved parts and stamp your book."
                   },
                   {
-                    "question": "Can I wait for my car?",
-                    "answer": "For a minor service, yes: there’s Wi-Fi and coffee. Most cars are ready the same day."
+                    "question": "Do you collect my car?",
+                    "answer": "Free within 10 km."
                   },
                   {
-                    "question": "Do you fetch and deliver?",
-                    "answer": "Free within 10 km of the workshop for services over R2,000."
+                    "question": "Can I see what you found?",
+                    "answer": "Yes — photos on your job card."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Warranty, waiting and collection.",
+                "kicker": "Questions",
+                "intro": "Warranty, collection and job cards.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
               }
@@ -370,13 +385,15 @@
               "version": 1,
               "props": {
                 "heading": "Book your service today.",
-                "text": "Choose a day; we’ll confirm on WhatsApp within the hour.",
+                "text": "Most services ready by 17:00 — collection within 10 km is free.",
                 "buttonLabel": "Book a service",
                 "buttonHref": "/booking",
                 "layout": "photo",
-                "kicker": "Booking",
-                "image": "/images/templates/mechanics-workshop/keys-1600.webp",
-                "imageAlt": "Handing back the keys after a service"
+                "kicker": "Book",
+                "image": "/images/templates/mechanics-workshop/happy-1600.webp",
+                "imageAlt": "A happy customer collecting her car",
+                "secondaryLabel": "Track my job",
+                "secondaryHref": "/track"
               }
             },
             {
@@ -385,7 +402,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -393,7 +410,7 @@
       },
       {
         "key": "services",
-        "title": "Services",
+        "title": "Services & prices",
         "slug": "services",
         "is_home": false,
         "seo_title": null,
@@ -417,115 +434,115 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
-                "heading": "Services",
-                "text": "Minor and major services to the manufacturer’s schedule — book stamped, warranty kept.",
+                "layout": "picker",
+                "heading": "Services & prices",
+                "text": "Fixed prices for services, brakes and checks.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/mechanics-workshop/engine-1600.webp",
-                    "alt": "Hands checking hoses on an engine"
+                    "alt": "Engine work in the bay"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
-              "id": "prices",
+              "id": "services",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Service prices",
-                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
-                "note": "",
+                "heading": "All services",
+                "intro": "",
+                "note": "Prices for a hatchback or sedan; SUVs and bakkies may cost more.",
                 "items": [
                   {
                     "name": "Minor service",
-                    "description": "Oil, filter, plugs check, 30-point inspection.",
+                    "description": "Oil, filters, checks and a stamped service book.",
                     "duration": "2 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Services"
                   },
                   {
                     "name": "Major service",
-                    "description": "Minor service plus air, fuel and cabin filters, plugs.",
+                    "description": "Everything in a minor service plus plugs, fuel filter and more.",
                     "duration": "4 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Services"
                   },
                   {
-                    "name": "Diesel service",
-                    "description": "For bakkies and SUVs, with fuel filter.",
-                    "duration": "4 hrs",
+                    "name": "Brakes",
+                    "description": "Pads and discs, front or back, with a road test.",
+                    "duration": "2 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Repairs"
                   },
                   {
-                    "name": "Timing belt & water pump",
-                    "description": "Most four-cylinder engines.",
+                    "name": "Clutch",
+                    "description": "Supplied and fitted.",
                     "duration": "1 day",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Repairs"
                   },
                   {
-                    "name": "Brake fluid flush",
-                    "description": "Every two years, or 40,000 km.",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Aircon regas",
-                    "description": "Leak test and regas.",
+                    "name": "Diagnostics",
+                    "description": "Computer scan and a written report.",
                     "duration": "1 hr",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Checks"
+                  },
+                  {
+                    "name": "Pre-purchase inspection",
+                    "description": "Buying a used car? We check it first.",
+                    "duration": "1½ hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Checks"
+                  },
+                  {
+                    "name": "Shocks (pair)",
+                    "description": "Supplied and fitted.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Repairs"
+                  },
+                  {
+                    "name": "Aircon re-gas",
+                    "description": "Test and re-gas.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false,
+                    "group": "Checks"
                   }
                 ],
-                "layout": "board",
-                "kicker": "Price list"
-              }
-            },
-            {
-              "id": "visit",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "Your service, step by step",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Book",
-                    "text": "Online or on WhatsApp."
-                  },
-                  {
-                    "title": "Check-in",
-                    "text": "We note the mileage and your concerns."
-                  },
-                  {
-                    "title": "Quote",
-                    "text": "Anything extra is photographed and quoted first."
-                  },
-                  {
-                    "title": "Collect",
-                    "text": "Book stamped, car washed."
-                  }
-                ]
+                "layout": "bookable",
+                "kicker": "Prices",
+                "bookHref": "/booking"
               }
             },
             {
@@ -534,7 +551,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -566,97 +583,81 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
+                "layout": "picker",
                 "heading": "Repairs",
-                "text": "Brakes, clutches, suspension, cooling and exhausts — quoted before we start.",
+                "text": "Brakes, clutches, suspension and cooling.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-workshop/under-1600.webp",
-                    "alt": "Working on the underside of a car on the lift"
+                    "src": "/images/templates/mechanics-workshop/wheel-1600.webp",
+                    "alt": "Removing a wheel to check the brakes"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
-              "id": "prices",
-              "type": "ServicesPrices",
+              "id": "rep",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Common repairs",
-                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
-                "note": "",
+                "heading": "What we repair",
+                "intro": "",
                 "items": [
                   {
-                    "name": "Front brake pads",
-                    "description": "Pads fitted, discs checked.",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
+                    "icon": "shield",
+                    "title": "Brakes",
+                    "text": "Pads, discs and fluid."
                   },
                   {
-                    "name": "Brake pads & discs",
-                    "description": "Front axle.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
+                    "icon": "car",
+                    "title": "Clutch & gearbox",
+                    "text": "Supplied and fitted."
                   },
                   {
-                    "name": "Clutch kit",
-                    "description": "Supplied and fitted, most hatchbacks.",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
+                    "icon": "check",
+                    "title": "Suspension",
+                    "text": "Shocks and bushes."
                   },
                   {
-                    "name": "Shocks",
-                    "description": "Per pair, fitted.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Radiator",
-                    "description": "Supplied and fitted, with coolant.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "CV joint",
-                    "description": "Per side.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
+                    "icon": "droplets",
+                    "title": "Cooling",
+                    "text": "Radiators and water pumps."
                   }
-                ],
-                "layout": "columns",
-                "kicker": "Price guide"
+                ]
               }
             },
             {
-              "id": "parts",
-              "type": "Text",
+              "id": "lift",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your choice of parts",
-                "text": "We quote two options where we can — original parts, and quality pattern parts with the same guarantee — and we give you the old parts back in a box if you’d like to see them."
+                "heading": "Done properly, on the lift",
+                "text": "Every repair is road-tested before we hand back your keys, with a 12-month guarantee on parts and labour.",
+                "image": "/images/templates/mechanics-workshop/lift-1600.webp",
+                "imageAlt": "Cars on lifts in the workshop",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -665,7 +666,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -697,69 +698,50 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
+                "layout": "picker",
                 "heading": "Diagnostics",
-                "text": "A warning light on? We scan, test and explain — in plain English.",
+                "text": "Warning lights read, explained and priced.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-workshop/engine2-1600.webp",
-                    "alt": "Tightening a bolt in the engine bay"
+                    "src": "/images/templates/mechanics-workshop/diag-1600.webp",
+                    "alt": "A diagnostic tablet plugged into a car"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
               "id": "scan",
-              "type": "FeatureGrid",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "What a diagnostic includes",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "eye",
-                    "title": "Computer scan",
-                    "text": "Every module, with fault codes saved."
-                  },
-                  {
-                    "icon": "car",
-                    "title": "Road test",
-                    "text": "With a technician, to hear what you hear."
-                  },
-                  {
-                    "icon": "message",
-                    "title": "A written report",
-                    "text": "What’s urgent, what can wait, and what it costs."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "R450, credited to the repair"
-              }
-            },
-            {
-              "id": "lights",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Common warning lights",
-                "text": "Check engine, ABS, airbag, battery and oil-pressure lights all have different causes and some mean stop now. If the oil or temperature light comes on, pull over safely and call us — we’ll arrange a tow."
+                "heading": "More than a code",
+                "text": "A scan tells us where to look; a good mechanic finds the cause. You get a written report and a quote on your job card.",
+                "image": "/images/templates/mechanics-workshop/report-1600.webp",
+                "imageAlt": "A mechanic writing up a job card on a tablet",
+                "imageSide": "right",
+                "buttonLabel": "Book diagnostics",
+                "buttonHref": "/booking?service=Diagnostics"
               }
             },
             {
@@ -768,7 +750,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -776,7 +758,7 @@
       },
       {
         "key": "fleet",
-        "title": "Fleet accounts",
+        "title": "Fleet",
         "slug": "fleet",
         "is_home": false,
         "seo_title": null,
@@ -800,82 +782,67 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
-                "heading": "Fleet & taxi accounts",
-                "text": "Bakkies, delivery vans and taxis — serviced fast, invoiced monthly.",
-                "primaryLabel": "Ask about an account",
+                "layout": "picker",
+                "heading": "Fleet servicing",
+                "text": "Bakkies, vans and company cars — kept on the road.",
+                "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-workshop/team-1600.webp",
-                    "alt": "The workshop team in their overalls"
+                    "src": "/images/templates/mechanics-workshop/floor-1600.webp",
+                    "alt": "The workshop floor"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
-              "id": "plans",
-              "type": "Packages",
+              "id": "fleet",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Fleet plans",
+                "heading": "For fleets",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Small fleet",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "2–5 vehicles\nPriority bookings\nMonthly statement",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask about it",
-                    "buttonHref": "/booking"
+                    "icon": "calendar",
+                    "title": "Booked in for you",
+                    "text": "Reminders when services are due."
                   },
                   {
-                    "name": "Business fleet",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "6–20 vehicles\nCollection and delivery\nService reminders by vehicle",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask about it",
-                    "buttonHref": "/booking"
+                    "icon": "wallet",
+                    "title": "Monthly invoice",
+                    "text": "One statement for all vehicles."
                   },
                   {
-                    "name": "Taxi owners",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Saturday and early slots\nDiesel and petrol Quantums\nSame-day turnaround",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask about it",
-                    "buttonHref": "/booking"
+                    "icon": "truck",
+                    "title": "Collection",
+                    "text": "We collect and return."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Job cards",
+                    "text": "Approve work per vehicle online."
                   }
                 ]
-              }
-            },
-            {
-              "id": "why",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Why fleets use us",
-                "text": "A vehicle off the road costs you money every hour. Fleet clients get priority slots, a courtesy bakkie when we have one, and a monthly statement that shows every vehicle’s service history."
               }
             },
             {
@@ -884,7 +851,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -916,32 +883,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
-                "heading": "About the workshop",
-                "text": "A family workshop in Germiston since 2006.",
+                "layout": "picker",
+                "heading": "About {{business}}",
+                "text": "A family workshop in Midrand since 2010.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-workshop/front-1600.webp",
-                    "alt": "The workshop entrance from the street"
+                    "src": "/images/templates/mechanics-workshop/team-1600.webp",
+                    "alt": "The workshop team"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
@@ -950,48 +921,47 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "My father fixed cars under a tree in Katlehong. I trained at the dealership, then opened this workshop so people could get dealer-quality work without dealer prices — and be told the truth about their car.",
-                "signature": "Thabo Mokoena, owner",
+                "text": "We opened with two bays and a rule: show the customer before you charge the customer. Fourteen years and six bays later, every job card still comes with photos.",
+                "signature": "Sipho & Danie, owners",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "workshop",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "The team",
-                "intro": "Qualified technicians, most with us for over ten years.",
-                "people": [],
-                "layout": "portraits",
-                "kicker": "People"
-              }
-            },
-            {
-              "id": "accreditations",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Accredited",
+                "heading": "The workshop",
                 "intro": "",
-                "items": [
+                "images": [
                   {
-                    "name": "RMI",
-                    "logo": "",
-                    "detail": "Accredited member"
+                    "src": "/images/templates/mechanics-workshop/floor-1600.webp",
+                    "alt": "The workshop floor"
                   },
                   {
-                    "name": "MIWA",
-                    "logo": "",
-                    "detail": "Motor Industry Workshop Association"
+                    "src": "/images/templates/mechanics-workshop/front-1600.webp",
+                    "alt": "The workshop from the street"
                   },
                   {
-                    "name": "Bosch Car Service",
-                    "logo": "",
-                    "detail": "Diagnostic partner"
+                    "src": "/images/templates/mechanics-workshop/lift-1600.webp",
+                    "alt": "Cars on lifts in the workshop"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-workshop/pair-1600.webp",
+                    "alt": "Two mechanics checking an engine"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-workshop/under-1600.webp",
+                    "alt": "Working under a car on the lift"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-workshop/engine2-1600.webp",
+                    "alt": "Under the bonnet"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Workshop"
               }
             },
             {
@@ -1000,7 +970,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -1032,32 +1002,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "ledger",
+                "layout": "picker",
                 "heading": "FAQs",
-                "text": "Warranties, quotes, waiting and payment.",
+                "text": "Warranty, collection, job cards and payment.",
                 "primaryLabel": "Book a service",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Minor service from R1,450"
+                    "text": "Minor service"
                   },
                   {
-                    "text": "12-month guarantee on our work"
+                    "text": "Major service"
                   },
                   {
-                    "text": "Most services same day"
+                    "text": "Brakes"
+                  },
+                  {
+                    "text": "Diagnostics"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-workshop/floor-1600.webp",
-                    "alt": "The workshop floor with lifts and tool boards"
+                    "src": "/images/templates/mechanics-workshop/bay-1600.webp",
+                    "alt": "A car in the service bay"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
@@ -1068,27 +1042,27 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Will a service here keep my warranty?",
-                    "answer": "Yes — manufacturer schedule, OEM-quality parts, book stamped."
+                    "question": "Will my warranty stay valid?",
+                    "answer": "Yes — approved parts and a stamped book."
                   },
                   {
-                    "question": "Do you quote before you start?",
-                    "answer": "Always, in writing, with photos of any worn part."
+                    "question": "How do I approve extra work?",
+                    "answer": "On your job card, line by line."
                   },
                   {
-                    "question": "Can I wait?",
-                    "answer": "For a minor service, yes."
+                    "question": "Can I track my car?",
+                    "answer": "Yes — on our Track my job page."
                   },
                   {
-                    "question": "Do you collect my car?",
-                    "answer": "Free within 10 km for services over R2,000."
+                    "question": "Do you collect?",
+                    "answer": "Free within 10 km."
                   },
                   {
-                    "question": "How can I pay?",
-                    "answer": "Card, EFT or SnapScan on collection."
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or a payment link."
                   },
                   {
-                    "question": "What’s your guarantee?",
+                    "question": "Is there a guarantee?",
                     "answer": "12 months on parts and labour."
                   }
                 ]
@@ -1100,7 +1074,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -1128,59 +1102,16 @@
               }
             },
             {
-              "id": "quote",
-              "type": "QuoteForm",
+              "id": "book-online",
+              "type": "BookOnline",
               "version": 1,
               "props": {
+                "mode": "appointments",
                 "heading": "Book a service",
-                "intro": "Tell us about your car — we confirm the day on WhatsApp within the hour.",
-                "services": [
-                  {
-                    "name": "Minor service"
-                  },
-                  {
-                    "name": "Major service"
-                  },
-                  {
-                    "name": "Repair"
-                  },
-                  {
-                    "name": "Diagnostic"
-                  },
-                  {
-                    "name": "Fleet account"
-                  }
-                ],
-                "detailsLabel": "Anything we should know? Noises, warning lights…",
-                "submitLabel": "Book my service",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Make and model",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Registration",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "Mileage",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "Preferred day",
-                    "type": "date",
-                    "choices": "",
-                    "required": "no"
-                  }
-                ]
+                "intro": "Choose a service and a drop-off time.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
               }
             },
             {
@@ -1188,21 +1119,12 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Talk to the workshop",
-                "intro": "WhatsApp is fastest.",
+                "heading": "Contact",
+                "intro": "Call or WhatsApp the workshop.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -1211,7 +1133,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Services, repairs and diagnostics for every make — fixed quotes before we start, a 12-month guarantee on our work and your car back the same day for most services."
+                "text": "All makes and models in Midrand — service book stamped, photos of anything we find, and never extra work without your OK."
               }
             }
           ]
@@ -1219,33 +1141,85 @@
       }
     ],
     "sample": {
-      "business": "Mokoena Motor Works",
-      "place": "Germiston",
+      "business": "Gear Up Auto",
+      "place": "Midrand",
       "blocks": {
         "home:services": {
           "items": [
             {
-              "title": "Services",
-              "text": "Minor and major, to manufacturer schedule.",
-              "image": "/images/templates/mechanics-workshop/engine-1600.webp",
-              "imageAlt": "Hands checking hoses on an engine",
+              "name": "Minor service",
+              "description": "Oil, filters, checks and a stamped service book.",
+              "duration": "2 hrs",
+              "price": 165000,
+              "from": true,
+              "group": "Services"
+            },
+            {
+              "name": "Major service",
+              "description": "Everything in a minor service plus plugs, fuel filter and more.",
+              "duration": "4 hrs",
+              "price": 345000,
+              "from": true,
+              "group": "Services"
+            },
+            {
+              "name": "Brakes",
+              "description": "Pads and discs, front or back, with a road test.",
+              "duration": "2 hrs",
               "price": 145000,
+              "from": true,
+              "group": "Repairs"
+            },
+            {
+              "name": "Clutch",
+              "description": "Supplied and fitted.",
+              "duration": "1 day",
+              "price": 650000,
+              "from": true,
+              "group": "Repairs"
+            },
+            {
+              "name": "Diagnostics",
+              "description": "Computer scan and a written report.",
+              "duration": "1 hr",
+              "price": 55000,
+              "from": false,
+              "group": "Checks"
+            },
+            {
+              "name": "Pre-purchase inspection",
+              "description": "Buying a used car? We check it first.",
+              "duration": "1½ hrs",
+              "price": 85000,
+              "from": false,
+              "group": "Checks"
+            }
+          ]
+        },
+        "home:work": {
+          "items": [
+            {
+              "title": "Services",
+              "text": "Minor and major services for all makes.",
+              "image": "/images/templates/mechanics-workshop/engine-1600.webp",
+              "imageAlt": "Engine work in the bay",
+              "price": 165000,
               "linkHref": "/services"
             },
             {
-              "title": "Repairs",
-              "text": "Brakes, clutches, suspension, cooling and more.",
-              "image": "/images/templates/mechanics-workshop/under-1600.webp",
-              "imageAlt": "Working on the underside of a car on the lift",
-              "price": 65000,
+              "title": "Brakes & suspension",
+              "text": "Pads, discs, shocks and alignment.",
+              "image": "/images/templates/mechanics-workshop/wheel-1600.webp",
+              "imageAlt": "Removing a wheel to check the brakes",
+              "price": 145000,
               "linkHref": "/repairs"
             },
             {
               "title": "Diagnostics",
-              "text": "A computer scan and a plain-English report.",
-              "image": "/images/templates/mechanics-workshop/engine2-1600.webp",
-              "imageAlt": "Tightening a bolt in the engine bay",
-              "price": 45000,
+              "text": "Warning lights read and explained.",
+              "image": "/images/templates/mechanics-workshop/diag-1600.webp",
+              "imageAlt": "A diagnostic tablet plugged into a car",
+              "price": 55000,
               "linkHref": "/diagnostics"
             }
           ]
@@ -1253,270 +1227,158 @@
         "home:reviews": {
           "items": [
             {
-              "quote": "They sent me a photo of my worn brake pads before replacing them. That’s why I keep coming back.",
-              "name": "Nomvula K.",
-              "detail": "Polo Vivo, Primrose",
-              "rating": 5
-            },
-            {
-              "quote": "Quote was R3,200, invoice was R3,200. Car was ready by four.",
-              "name": "Pieter V.",
-              "detail": "Hilux, Bedfordview",
-              "rating": 5
-            },
-            {
-              "quote": "They look after our six delivery bakkies and we’ve never missed a delivery day.",
+              "quote": "They sent photos of my worn brake pads and I approved them from my desk.",
               "name": "Lerato M.",
-              "detail": "Fleet client, Germiston",
+              "detail": "Midrand · Service",
+              "rating": 5
+            },
+            {
+              "quote": "Service book stamped, car washed, ready at four. Easy.",
+              "name": "Pieter V.",
+              "detail": "Kyalami · Major service",
+              "rating": 5
+            },
+            {
+              "quote": "Honest diagnosis — it was a sensor, not the gearbox.",
+              "name": "Ahmed K.",
+              "detail": "Halfway House · Diagnostics",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
-        "services:prices": {
+        "services:services": {
           "items": [
             {
               "name": "Minor service",
-              "description": "Oil, filter, plugs check, 30-point inspection.",
+              "description": "Oil, filters, checks and a stamped service book.",
               "duration": "2 hrs",
-              "price": 145000,
-              "from": true
+              "price": 165000,
+              "from": true,
+              "group": "Services"
             },
             {
               "name": "Major service",
-              "description": "Minor service plus air, fuel and cabin filters, plugs.",
+              "description": "Everything in a minor service plus plugs, fuel filter and more.",
               "duration": "4 hrs",
-              "price": 295000,
-              "from": true
+              "price": 345000,
+              "from": true,
+              "group": "Services"
             },
             {
-              "name": "Diesel service",
-              "description": "For bakkies and SUVs, with fuel filter.",
-              "duration": "4 hrs",
-              "price": 340000,
-              "from": true
+              "name": "Brakes",
+              "description": "Pads and discs, front or back, with a road test.",
+              "duration": "2 hrs",
+              "price": 145000,
+              "from": true,
+              "group": "Repairs"
             },
             {
-              "name": "Timing belt & water pump",
-              "description": "Most four-cylinder engines.",
+              "name": "Clutch",
+              "description": "Supplied and fitted.",
               "duration": "1 day",
-              "price": 480000,
-              "from": true
+              "price": 650000,
+              "from": true,
+              "group": "Repairs"
             },
             {
-              "name": "Brake fluid flush",
-              "description": "Every two years, or 40,000 km.",
-              "duration": "45 min",
+              "name": "Diagnostics",
+              "description": "Computer scan and a written report.",
+              "duration": "1 hr",
               "price": 55000,
-              "from": false
+              "from": false,
+              "group": "Checks"
             },
             {
-              "name": "Aircon regas",
-              "description": "Leak test and regas.",
+              "name": "Pre-purchase inspection",
+              "description": "Buying a used car? We check it first.",
+              "duration": "1½ hrs",
+              "price": 85000,
+              "from": false,
+              "group": "Checks"
+            },
+            {
+              "name": "Shocks (pair)",
+              "description": "Supplied and fitted.",
+              "duration": "2 hrs",
+              "price": 280000,
+              "from": true,
+              "group": "Repairs"
+            },
+            {
+              "name": "Aircon re-gas",
+              "description": "Test and re-gas.",
               "duration": "1 hr",
               "price": 85000,
-              "from": false
+              "from": false,
+              "group": "Checks"
             }
           ]
         },
         "services:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
-        },
-        "repairs:prices": {
-          "items": [
-            {
-              "name": "Front brake pads",
-              "description": "Pads fitted, discs checked.",
-              "duration": "1 hr",
-              "price": 65000,
-              "from": true
-            },
-            {
-              "name": "Brake pads & discs",
-              "description": "Front axle.",
-              "duration": "2 hrs",
-              "price": 195000,
-              "from": true
-            },
-            {
-              "name": "Clutch kit",
-              "description": "Supplied and fitted, most hatchbacks.",
-              "duration": "1 day",
-              "price": 450000,
-              "from": true
-            },
-            {
-              "name": "Shocks",
-              "description": "Per pair, fitted.",
-              "duration": "2 hrs",
-              "price": 190000,
-              "from": true
-            },
-            {
-              "name": "Radiator",
-              "description": "Supplied and fitted, with coolant.",
-              "duration": "3 hrs",
-              "price": 240000,
-              "from": true
-            },
-            {
-              "name": "CV joint",
-              "description": "Per side.",
-              "duration": "2 hrs",
-              "price": 125000,
-              "from": true
-            }
-          ]
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "repairs:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "diagnostics:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
-        },
-        "fleet:plans": {
-          "items": [
-            {
-              "name": "Small fleet",
-              "price": 0,
-              "from": false,
-              "inclusions": "2–5 vehicles\nPriority bookings\nMonthly statement",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Ask about it",
-              "buttonHref": "/booking"
-            },
-            {
-              "name": "Business fleet",
-              "price": 0,
-              "from": false,
-              "inclusions": "6–20 vehicles\nCollection and delivery\nService reminders by vehicle",
-              "validUntil": "",
-              "highlight": true,
-              "buttonLabel": "Ask about it",
-              "buttonHref": "/booking"
-            },
-            {
-              "name": "Taxi owners",
-              "price": 0,
-              "from": false,
-              "inclusions": "Saturday and early slots\nDiesel and petrol Quantums\nSame-day turnaround",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Ask about it",
-              "buttonHref": "/booking"
-            }
-          ]
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "fleet:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
-        },
-        "about:team": {
-          "people": [
-            {
-              "name": "Thabo Mokoena",
-              "role": "Owner & master technician",
-              "bio": "Twenty years on petrol and diesel.",
-              "photo": "/images/templates/mechanics-workshop/hero-1600.webp"
-            },
-            {
-              "name": "Sbu Dlamini",
-              "role": "Diagnostics",
-              "bio": "Our scanner whisperer.",
-              "photo": "/images/templates/mechanics-workshop/bay-1600.webp"
-            },
-            {
-              "name": "Andile Zulu",
-              "role": "Service advisor",
-              "bio": "Your WhatsApp, your quote, your updates.",
-              "photo": "/images/templates/mechanics-workshop/pair-1600.webp"
-            }
-          ]
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "about:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "faqs:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "booking:contact": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "071 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": ""
-        },
-        "booking:hours": {
-          "hours": [
-            {
-              "opens": "07:30",
-              "closes": "17:30"
-            },
-            {
-              "opens": "07:30",
-              "closes": "17:30"
-            },
-            {
-              "opens": "07:30",
-              "closes": "17:30"
-            },
-            {
-              "opens": "07:30",
-              "closes": "17:30"
-            },
-            {
-              "opens": "07:30",
-              "closes": "17:30"
-            },
-            {
-              "opens": "08:00",
-              "closes": "13:00"
-            },
-            {
-              "opens": "",
-              "closes": ""
-            }
-          ]
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za"
         },
         "booking:footer": {
-          "address": "22 Victoria Street, Germiston",
-          "phone": "011 000 0054",
-          "whatsapp": "071 000 0054",
-          "email": "workshop@mokoenamotors.co.za",
-          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–13:00"
+          "address": "New Road, Midrand",
+          "phone": "011 000 0733",
+          "whatsapp": "087 000 0733",
+          "email": "workshop@gearupauto.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 08:00–12:00"
         },
         "home:promo": {
-          "text": "Winter check: free battery and brake test with every service this month."
+          "text": "Free collection and drop-off within 10 km."
         }
       }
     }
