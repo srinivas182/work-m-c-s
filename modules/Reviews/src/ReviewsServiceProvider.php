@@ -59,7 +59,16 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
             'title' => __('Review requests'), 'why' => __('After each visit WURK asks happy customers for a review — good reviews bring new customers and remind old ones.'),
             'url' => fn (): ?string => Route::has('tenant.reviews') ? route('tenant.reviews') : null, 'on' => fn (): bool => app(Reviews::class)->settings()['requests_on'],
             'result' => fn (): ?string => ($n = Review::query()->count()) > 0 ? trans_choice('{1} :count review|[2,*] :count reviews', $n, ['count' => $n]) : null,
-            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'reviews'), 'suggest' => fn (?string $industry): bool => true]));
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'reviews'), 'suggest' => fn (?string $industry): bool => true,
+            'step' => __('2 to 26 hours after each visit: “How was it?” — happy customers go to your Google page, unhappy ones tell you privately'), // 145
+            'enable' => function (?string $by): bool {
+                if (! Gate::allows('reviews.manage')) {
+                    return false;
+                }
+                app(Reviews::class)->saveSettings(true, app(Reviews::class)->settings()['google_url'], $by);
+
+                return true;
+            }]));
         // STOP to the business's WhatsApp number: no more review requests to that customer.
         Event::listen(WhatsAppReceived::class, fn (WhatsAppReceived $e) => strtoupper(trim($e->text)) === 'STOP' ? $this->app->make(Reviews::class)->stop('+'.ltrim($e->from, '+')) : null);
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {

@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Wurk\Campaigns\Assistant\CreateCouponTool;
 use Wurk\Campaigns\Assistant\DraftCampaignTool;
@@ -59,7 +60,16 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
             'url' => fn (): ?string => Route::has('tenant.campaigns') ? route('tenant.campaigns') : null,
             'on' => fn (): bool => collect(app(Journeys::class)->all())->contains('on', true),
             'result' => fn (): ?string => ($n = (int) collect(app(Journeys::class)->all())->sum('reached')) > 0 ? trans_choice('{1} :count customer reached|[2,*] :count customers reached', $n, ['count' => $n]) : null,
-            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing'), 'suggest' => fn (?string $industry): bool => true]));
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing'), 'suggest' => fn (?string $industry): bool => true,
+            'step' => __('Then, each morning: “Time to rebook” when they’re due, “We miss you” after 60 days away, and a birthday treat'), // 145
+            'enable' => function (?string $by): bool {
+                if (! Gate::allows('campaigns.manage')) {
+                    return false;
+                }
+                app(Journeys::class)->enableAll();
+
+                return true;
+            }]));
         // Recently deleted (16.6b): draft campaigns.
         $this->callAfterResolving(RecentlyDeleted::class, function (RecentlyDeleted $d): void {
             $table = fn () => DB::connection(app(TenantContext::class)->connectionName())->table('campaigns')->where('tenant_id', app(TenantContext::class)->id());
