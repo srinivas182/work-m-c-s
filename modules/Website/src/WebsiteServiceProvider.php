@@ -68,6 +68,7 @@ use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\DescribePhotosCommand;
 use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\FooterLinksCommand;
+use Wurk\Website\Console\HeadlineTestsCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
 use Wurk\Website\Console\InstallTemplatesCommand;
 use Wurk\Website\Console\PublishScheduledCommand;
@@ -107,7 +108,9 @@ use Wurk\Website\Support\CoexistenceSync;
 use Wurk\Website\Support\DesignSampleSites;
 use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
+use Wurk\Website\Support\FastReply;
 use Wurk\Website\Support\FooterLinks;
+use Wurk\Website\Support\HeadlineTests;
 use Wurk\Website\Support\LaunchChecklist;
 use Wurk\Website\Support\LaunchSignal;
 use Wurk\Website\Support\MediaPhotos;
@@ -178,6 +181,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Set up by talking', 'route' => 'tenant.website.setup', 'icon' => 'mic', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 99],
+            ['label' => 'Local pages', 'route' => 'tenant.website.local', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 141
             ['label' => 'Share your website', 'route' => 'tenant.website.share', 'icon' => 'share-2', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
             ['label' => 'Blog posts', 'route' => 'tenant.website.posts', 'icon' => 'newspaper', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 32
             ['label' => 'Pages', 'route' => 'tenant.website.pages', 'icon' => 'globe', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100],
@@ -258,6 +262,14 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
                 ->map(fn (ReceptionistConversation $c) => ['id' => 'chat:'.$c->id, 'kind' => __('Chat waiting'), 'title' => $c->name ?: __('A customer'),
                     'detail' => __('Waiting since :time', ['time' => $c->last_message_at->diffForHumans()]), 'at' => $c->last_message_at->toIso8601String(),
                     'url' => route('tenant.website.chats', ['open' => $c->id]), 'actions' => [['label' => __('Answer'), 'url' => route('tenant.website.chats', ['open' => $c->id]), 'data' => [], 'tone' => 'primary', 'link' => true]]])->all());
+            // 138: website enquiries nobody has opened after the owner's chosen minutes — answer while they're still keen.
+            $wait = app(FastReply::class)->settings()['minutes'];
+            foreach (Enquiry::query()->where('status', 'new')->where('created_at', '<=', now()->subMinutes($wait))->latest('created_at')->limit(5)->get() as $e) {
+                $open = route('tenant.website.enquiries', ['open' => $e->id]);
+                $items[] = ['id' => 'enquiry:'.$e->id, 'kind' => __('Enquiry waiting'), 'title' => $e->name,
+                    'detail' => __('Waiting since :time', ['time' => $e->created_at->diffForHumans()]).($e->service !== null ? ' · '.$e->service : ''), 'at' => $e->created_at->toIso8601String(),
+                    'url' => $open, 'actions' => [['label' => __('Answer'), 'url' => $open, 'data' => [], 'tone' => 'primary', 'link' => true]]];
+            }
             $photos = collect(app(LaunchChecklist::class)->steps())->firstWhere('key', 'photos');
             if (is_array($photos) && ! $photos['done'] && Page::query()->exists()) {
                 $items[] = ['id' => 'photos', 'kind' => __('Website'), 'title' => (string) $photos['label'], 'detail' => __('Customers trust real photos of your business.'),
@@ -319,6 +331,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
             $ownDomain = is_string(request()->attributes->get(CustomDomains::REQUEST_HOST)); // 73: the visitor stays on the business's own domain
             if ($ownDomain || str_ends_with($host, '.'.$root) && ! in_array($host, [strtolower((string) config('wurk.domains.app')), strtolower((string) config('wurk.domains.admin'))], true)) {
                 app(SiteVisits::class)->convert(request(), $e->sourceType, $e->sourceId);
+                app(HeadlineTests::class)->recordLead(request()); // 137: counted for the headline this visitor saw
             }
         });
         $this->callAfterResolving(BusinessReports::class, function (BusinessReports $r): void {
@@ -370,6 +383,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('website:describe-photos')->dailyAt('02:20')->onOneServer()->withoutOverlapping(); // 82
             $schedule->command('website:publish-scheduled')->everyFiveMinutes()->onOneServer()->withoutOverlapping(); // 81
+            $schedule->command('website:headline-tests')->dailyAt('07:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 137
             $schedule->command('website:render-products')->weeklyOn(1, '03:40')->onOneServer()->withoutOverlapping(); // 89: often bought together
             $schedule->command('website:write-posts')->weeklyOn(1, '06:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 32
             $schedule->command('website:rerender-dated')->dailyAt('00:05')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
@@ -378,7 +392,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, RenderProductsCommand::class, FooterLinksCommand::class, RetireSampleClaimsCommand::class, DescribePhotosCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, HeadlineTestsCommand::class, RenderProductsCommand::class, FooterLinksCommand::class, RetireSampleClaimsCommand::class, DescribePhotosCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

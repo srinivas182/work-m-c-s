@@ -25,6 +25,9 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string|null $lead_id
  * @property list<array{q: string, a: string}>|null $answers
  * @property Carbon|null $marketing_consent_at
+ * @property Carbon|null $answered_at first answered by the business (Sprint 138)
+ * @property string|null $auto_reply email | whatsapp | both — the instant reply the visitor got
+ * @property Carbon|null $nudged_at when the team was reminded someone is waiting
  */
 final class Enquiry extends Model
 {
@@ -37,6 +40,6 @@ final class Enquiry extends Model
 
     protected function casts(): array
     {
-        return ['answers' => 'array', 'consented_at' => 'datetime', 'created_at' => 'datetime'];
+        return ['answers' => 'array', 'consented_at' => 'datetime', 'created_at' => 'datetime', 'answered_at' => 'datetime', 'nudged_at' => 'datetime'];
     }
 }

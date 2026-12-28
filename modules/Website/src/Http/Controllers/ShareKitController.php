@@ -23,7 +23,7 @@ final class ShareKitController
         return Inertia::render('Website::ShareKit', [
             'items' => array_map(fn (array $i) => [...$i, 'links' => array_combine(ShareKit::SOURCES, array_map(fn (string $s) => ShareKit::tagged($i['url'], $s), ShareKit::SOURCES))], $this->kit->items()),
             'posters' => array_map(fn (string $k) => ['kind' => $k, 'label' => ShareKit::POSTERS[$k]], $this->kit->posterKinds()),
-            'sizes' => [['key' => 'a4', 'label' => 'A4 poster'], ['key' => 'a5', 'label' => 'A5 poster'], ['key' => 'tent', 'label' => 'Table card (fold in half)']],
+            'sizes' => array_map(fn (string $k) => ['key' => $k, 'label' => ShareKit::PRINTABLES[$k]], array_keys(ShareKit::PRINTABLES)),
         ]);
     }
 

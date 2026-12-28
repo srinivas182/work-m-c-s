@@ -59,6 +59,7 @@ final class EasyEditController
                 'photos' => route('tenant.website.photos', [], false),
                 'advanced' => route('tenant.website.editor', ['page' => $model->id], false),
                 'check' => route('tenant.website.check', [], false),
+                'headlines' => route('tenant.website.headlines', [], false), // 137
                 'live' => route('tenant.website.preview', ['page' => $model->is_home ? '' : $model->slug, 'mode' => 'published'], false),
             ],
         ]);

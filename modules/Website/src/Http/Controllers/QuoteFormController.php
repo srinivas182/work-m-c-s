@@ -20,7 +20,7 @@ use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Website\Mail\EnquiryMail;
 use Wurk\Website\Models\Enquiry;
 use Wurk\Website\Models\Site;
-use Wurk\Website\Support\ChatBot;
+use Wurk\Website\Support\FastReply;
 use Wurk\Website\Support\Uploads\FormFiles;
 
 /**
@@ -101,7 +101,8 @@ final class QuoteFormController
                 ? app(LeadBook::class)->enquiry($contact, $what, $kind === 'quote' && ($data['service'] ?? null) !== null ? 'quote' : 'form', $note === '' ? null : $note)
                 : null;
             $enquiry->update(['contact_id' => $contact, 'lead_id' => $lead]);
-            app(ChatBot::class)->autoReply($data['email'] ?? null, $data['name'], app(TenantContext::class)->current()->displayName()); // optional (Settings → Messages to customers)
+            // 138: an instant reply to the visitor, the team's phones told at once, and a reminder if nobody opens it.
+            app(FastReply::class)->received($enquiry->refresh(), app(TenantContext::class)->current()->displayName());
             foreach ($files as $f) {
                 app(FormFiles::class)->store($f, $enquiry->id); // encrypted; held until scanned clean
             }

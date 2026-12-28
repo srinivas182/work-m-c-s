@@ -32,12 +32,23 @@ final class RetentionToolsRegistry implements RetentionTools
                 $on = (bool) ($t['on'])();
                 $out[] = ['key' => (string) $key, 'title' => (string) $t['title'], 'why' => (string) $t['why'], 'url' => is_string($url) && $url !== '' ? $url : null,
                     'on' => $on, 'result' => isset($t['result']) ? ($t['result'])() : null,
-                    'suggested' => ! $on && isset($t['suggest']) && (bool) ($t['suggest'])($industry)];
+                    'suggested' => ! $on && isset($t['suggest']) && (bool) ($t['suggest'])($industry),
+                    'canEnable' => ! $on && isset($t['enable']), 'step' => isset($t['step']) ? (string) $t['step'] : null];
             } catch (Throwable $e) {
                 report($e);
             }
         }
 
         return $out;
+    }
+
+    public function enable(string $key, ?string $by): bool
+    {
+        $t = $this->tools[$key]['tool'] ?? null;
+        if ($t === null || ! isset($t['enable']) || (isset($t['applies']) && ! (bool) ($t['applies'])())) {
+            return false;
+        }
+
+        return (bool) ($t['enable'])($by);
     }
 }

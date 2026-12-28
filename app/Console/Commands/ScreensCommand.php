@@ -37,6 +37,7 @@ final class ScreensCommand extends Command
     public const NOT_SCREENS = [
         'website.template-preview.book.services' => 'JSON: a preview’s sample services (70)', 'website.template-preview.book.times' => 'JSON: sample times (70)',
         'website.template-preview.book.tables.times' => 'JSON: sample table times (70)', 'website.template-preview.book.classes' => 'JSON: sample classes (70)',
+        'tenant.website.headlines' => 'JSON: the hooks and headline test for Easy edit (137)',
         'shop.public.cart.resume' => 'JSON: a saved cart for the cart page (124.1)', 'shop.public.cart.stop' => 'stops a shopper’s cart reminders (124.2) — a one-tap action, not a page to visit',
         'agents.link' => 'redirects to signup with the agent', 'referrals.link' => 'redirects to the site with the referrer',
         'campaigns.link' => 'redirects to the campaign link', 'campaigns.open' => 'tracking pixel', 'my.open' => 'redirects to the business',

@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { CheckCircle2, Circle } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -20,6 +21,8 @@ interface Tool {
   on: boolean;
   result: string | null;
   suggested: boolean;
+  canEnable: boolean;
+  step: string | null;
 }
 
 /**
@@ -29,6 +32,13 @@ interface Tool {
 export default function Retention({ tools }: { tools: Tool[] }) {
   const on = tools.filter((t) => t.on).length;
   const ordered = [...tools].sort((a, b) => Number(b.suggested) - Number(a.suggested));
+  const steps = tools.filter((t) => t.step !== null);
+  const enable = (key: string) =>
+    router.post(
+      `${window.location.pathname.replace(/\/$/, '')}`,
+      { key },
+      { preserveScroll: true },
+    );
   return (
     <AppShell title={__('Bring customers back')}>
       <Head title={__('Bring customers back')} />
@@ -39,6 +49,45 @@ export default function Retention({ tools }: { tools: Tool[] }) {
             'It costs far less to keep a customer than to find a new one. Switch on what suits your business — each one works by itself once it’s on.',
           )}
         />
+        {steps.length > 0 && (
+          <Card aria-labelledby="journey">
+            <CardHeader>
+              <CardTitle id="journey">{__('After every visit')}</CardTitle>
+              <CardDescription>
+                {__(
+                  'What each customer gets after they’ve been — by itself, once it’s on. Only customers who agreed get marketing messages.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4">
+              <ol className="grid gap-3">
+                {steps.map((t) => (
+                  <li key={t.key} className="flex items-start gap-3">
+                    {t.on ? (
+                      <CheckCircle2
+                        aria-hidden
+                        className="text-success-11 mt-0.5 size-5 shrink-0"
+                      />
+                    ) : (
+                      <Circle aria-hidden className="text-fg-muted mt-0.5 size-5 shrink-0" />
+                    )}
+                    <span className="grid gap-0.5">
+                      <span className="font-medium">
+                        {t.title} <span className="sr-only">{t.on ? __('(on)') : __('(off)')}</span>
+                      </span>
+                      <span className="text-fg-muted text-sm">{t.step}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {steps.some((t) => t.canEnable) && (
+                <Button className="w-fit" onClick={() => enable('journey')}>
+                  {__('Switch on the whole journey')}
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        )}
         <p className="text-fg-muted text-sm">
           {__(':on of :total are on', { on, total: tools.length })}
         </p>
@@ -58,11 +107,20 @@ export default function Retention({ tools }: { tools: Tool[] }) {
             </CardHeader>
             <CardContent className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm font-medium">{t.result ?? ''}</span>
-              {t.url && (
-                <Button size="sm" variant={t.on ? 'secondary' : 'primary'} asChild>
-                  <Link href={t.url}>{t.on ? __('Open') : __('Switch it on')}</Link>
-                </Button>
-              )}
+              <span className="flex flex-wrap gap-2">
+                {t.canEnable && (
+                  <Button size="sm" onClick={() => enable(t.key)}>
+                    {__('Switch it on')}
+                  </Button>
+                )}
+                {t.url && (
+                  <Button size="sm" variant={t.on || t.canEnable ? 'secondary' : 'primary'} asChild>
+                    <Link href={t.url}>
+                      {t.on || t.canEnable ? __('Open') : __('Switch it on')}
+                    </Link>
+                  </Button>
+                )}
+              </span>
             </CardContent>
           </Card>
         ))}

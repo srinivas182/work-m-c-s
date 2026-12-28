@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HookPicker } from '../easy/HookPicker';
 import { SectionForm } from '../easy/SectionForm';
 import { SiteCheck } from '../easy/SiteCheck';
 import {
@@ -72,6 +73,7 @@ interface Props {
     advanced: string;
     check: string;
     live: string;
+    headlines: string;
   };
 }
 
@@ -423,6 +425,26 @@ export default function EasyEdit(props: Props) {
         >
           {editingBlock && (
             <div className="grid gap-5 p-6">
+              {editingBlock.type === 'Hero' && page.is_home && (
+                <HookPicker
+                  url={urls.headlines}
+                  blockId={editingBlock.id}
+                  canTest={canPublish && live}
+                  testHint={
+                    canPublish
+                      ? __('To test two headlines, publish this page first.')
+                      : __('Ask someone who can publish to start a headline test.')
+                  }
+                  onUse={(words) =>
+                    change(
+                      replaceProps(doc, editingBlock.id, {
+                        ...(upgradeBlock(editingBlock) ?? {}),
+                        ...words,
+                      }),
+                    )
+                  }
+                />
+              )}
               {BLOCKS[editingBlock.type] ? (
                 <SectionForm
                   fields={BLOCKS[editingBlock.type]?.fields as Record<string, Field>}

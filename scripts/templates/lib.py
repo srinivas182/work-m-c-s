@@ -179,6 +179,15 @@ def image_text(id, heading, text, image, side='right', button=('', '')):
                buttonLabel=button[0], buttonHref=button[1])
 
 
+def estimate(t, page, id, heading, rows, extras=(), unit='', intro='', note='', cta=('Send me this quote', '/booking')):
+    """Sprint 143: the instant estimate. Owners start at "Ask us" (hidden until they add prices); the example shows prices."""
+    b = blk(id, 'Estimate', heading=heading, intro=intro, items=[{'name': n, 'price': 0} for n, _ in rows], unit=unit,
+            extras=[{'name': n, 'price': 0} for n, _ in extras], note=note or 'An estimate from our usual prices. We confirm the exact price before we start.',
+            ctaLabel=cta[0], ctaHref=cta[1])
+    t.sb(page, id, items=[{'name': n, 'price': int(r * 100)} for n, r in rows], extras=[{'name': n, 'price': int(r * 100)} for n, r in extras])
+    return b
+
+
 def cta(id, heading, text, label, href):
     return blk(id, 'CallToAction', heading=heading, text=text, buttonLabel=label, buttonHref=href)
 

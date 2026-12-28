@@ -13,6 +13,7 @@ import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
 import { generatePalette } from '@/design-system/brand/palette';
 import AppShell from '@/layouts/AppShell';
+import { LogoColours, LogoMaker } from '../editor/LogoMaker';
 import { PhotoPicker } from '../editor/PhotoPicker';
 import { SiteRenderer } from '../site/SiteRenderer';
 import { FONT_PAIRINGS, GROUND_TONES, STYLES } from '../site/theme';
@@ -176,6 +177,31 @@ export default function Branding({
                     <p role="alert" className="text-danger-11 text-sm">
                       {errors.logo}
                     </p>
+                  )}
+                  {!data.logo && (
+                    <LogoMaker
+                      photosUrl={photosUrl}
+                      input={{
+                        name: businessName,
+                        primary: data.primary,
+                        secondary: data.secondary,
+                        font:
+                          FONT_PAIRINGS[data.font_pairing]?.display ??
+                          FONT_PAIRINGS.modern?.display ??
+                          'sans-serif',
+                      }}
+                      onSaved={(logo, icon) =>
+                        setData((d) => ({ ...d, logo, favicon: d.favicon ?? icon }))
+                      }
+                    />
+                  )}
+                  {data.logo && (
+                    <LogoColours
+                      logo={data.logo}
+                      onPick={(primary, secondary) =>
+                        setData((d) => ({ ...d, primary, secondary }))
+                      }
+                    />
                   )}
                 </div>
                 <div className="grid gap-1.5">

@@ -17,6 +17,8 @@ use Wurk\Website\Http\Controllers\DraftController;
 use Wurk\Website\Http\Controllers\EasyEditController;
 use Wurk\Website\Http\Controllers\EditorController;
 use Wurk\Website\Http\Controllers\EnquiriesController;
+use Wurk\Website\Http\Controllers\HeadlineTestController;
+use Wurk\Website\Http\Controllers\LocalPagesController;
 use Wurk\Website\Http\Controllers\MediaController;
 use Wurk\Website\Http\Controllers\MenusController;
 use Wurk\Website\Http\Controllers\PagesController;
@@ -93,6 +95,15 @@ Route::tenant(function (): void {
         // 80: Easy edit (tap the words on the page) and "Check my site".
         Route::get('/easy/{page?}', [EasyEditController::class, 'show'])->whereUlid('page')->name('easy');
         Route::get('/check', [EasyEditController::class, 'check'])->middleware('throttle:30,1,website-check')->name('check');
+        // 141: local pages ("Box braids in Soweto").
+        Route::get('/local', [LocalPagesController::class, 'show'])->name('local');
+        Route::post('/local', [LocalPagesController::class, 'build'])->middleware(['permission:website.publish', 'throttle:6,1,website-local'])->name('local.build');
+        Route::delete('/local', [LocalPagesController::class, 'clear'])->middleware('permission:website.publish')->name('local.clear');
+        // 137: "Pick a hook" and "Test two headlines".
+        Route::get('/headlines', [HeadlineTestController::class, 'show'])->name('headlines');
+        Route::post('/headlines', [HeadlineTestController::class, 'start'])->middleware(['permission:website.publish', 'throttle:10,1,website-headlines'])->name('headlines.start');
+        Route::post('/headlines/{test}/stop', [HeadlineTestController::class, 'stop'])->middleware('permission:website.publish')->whereUlid('test')->name('headlines.stop');
+        Route::post('/headlines/{test}/keep', [HeadlineTestController::class, 'keep'])->middleware(['permission:website.publish', 'throttle:10,1,website-headlines'])->whereUlid('test')->name('headlines.keep');
         Route::get('/pages/{page}/draft', [DraftController::class, 'show'])->name('draft');
         Route::put('/pages/{page}/draft', [DraftController::class, 'save'])->middleware('throttle:120,1,website-draft')->name('draft.save');
         Route::get('/pages/{page}/versions', [DraftController::class, 'versions'])->name('versions');
@@ -124,6 +135,7 @@ Route::tenant(function (): void {
         Route::put('/chats/{chat}', [WebsiteChatController::class, 'status'])->name('chats.status');
         Route::get('/enquiries', [EnquiriesController::class, 'index'])->name('enquiries');
         Route::put('/enquiries/settings', [EnquiriesController::class, 'settings'])->name('enquiries.settings');
+        Route::put('/enquiries/fast-reply', [EnquiriesController::class, 'fastReply'])->name('enquiries.fast-reply'); // 138
         Route::get('/enquiries/{enquiry}/files/{file}', [EnquiriesController::class, 'file'])->middleware('throttle:60,1,enquiry-files')->name('enquiries.file');
         Route::put('/enquiries/{enquiry}', [EnquiriesController::class, 'status'])->name('enquiries.status');
         Route::get('/menus', [MenusController::class, 'show'])->name('menus');

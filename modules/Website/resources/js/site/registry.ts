@@ -32,6 +32,7 @@ import { Video } from './blocks/Video';
 import { Listings } from './blocks/Listings';
 import { Logos } from './blocks/Logos';
 import { Stats } from './blocks/Stats';
+import { Estimate } from './blocks/Estimate';
 import { Savings } from './blocks/Savings';
 import { Steps } from './blocks/Steps';
 import { Statement } from './blocks/Statement';
@@ -71,6 +72,7 @@ export const BLOCKS: Record<string, AnyBlock> = Object.fromEntries(
     ServiceAreas,
     QuoteForm,
     Savings,
+    Estimate,
     Form,
     BookOnline,
     ProductGrid,

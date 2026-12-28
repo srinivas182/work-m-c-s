@@ -19,6 +19,7 @@ Route::tenant(function (): void {
         Route::post('/coach/{note}/helpful', [CoachController::class, 'helpful'])->whereUlid('note')->name('tenant.coach.helpful');
         Route::get('/prices', [PricesController::class, 'show'])->name('tenant.prices');
         Route::get('/bring-customers-back', RetentionController::class)->name('tenant.retention'); // 121.1
+        Route::post('/bring-customers-back', [RetentionController::class, 'enable'])->middleware('throttle:20,1,retention-enable')->name('tenant.retention.enable'); // 145
         Route::post('/today/ready/{key}/skip', [QuickWinsController::class, 'skip'])->where('key', '[a-z_]{1,30}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.ready.skip'); // 115.1
         Route::post('/today/wins/{key}', [QuickWinsController::class, 'done'])->where('key', '[a-z_]{1,40}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.wins.done'); // 85
     });

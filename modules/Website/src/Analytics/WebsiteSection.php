@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Models\Enquiry;
 
 /** Reports → Website (Sprint 15.2): visitors, page views, top pages, where visitors came from, and what they bought or booked. */
 final readonly class WebsiteSection
@@ -28,6 +29,15 @@ final readonly class WebsiteSection
         if ($now['conversions'] > 0 && ($best = array_key_first($now['converting'])) !== null) {
             $highlights[] = "Visitors from {$best} made the most orders and bookings.";
         }
+        // Sprint 146: website enquiries, and how fast they were answered.
+        $enquiries = fn (CarbonImmutable $a, CarbonImmutable $b) => Enquiry::query()->where('created_at', '>=', $a)->where('created_at', '<', $b);
+        [$asked, $askedBefore] = [$enquiries($p->from, $p->to)->count(), $enquiries($p->previousFrom(), $p->previousTo())->count()];
+        $answered = $enquiries($p->from, $p->to)->whereNotNull('answered_at')->get(['created_at', 'answered_at']);
+        if ($answered->isNotEmpty()) {
+            $mins = (int) round($answered->sum(fn (Enquiry $e) => max(0, $e->created_at->diffInMinutes($e->answered_at, true))) / $answered->count());
+            $highlights[] = $mins <= 60 ? "You answered website enquiries in {$mins} minutes on average — keep it up."
+                : 'You took about '.(int) round($mins / 60).' hours on average to answer website enquiries — answering within the hour wins more of them.';
+        }
         $rows = [];
         foreach ($now['sources'] as $source => $visitors) {
             $rows[] = [$source, (string) $visitors, (string) ($now['converting'][$source] ?? 0)];
@@ -39,6 +49,7 @@ final readonly class WebsiteSection
                 ['label' => 'Visitors', 'value' => $now['visitors'], 'previous' => $before['visitors'], 'format' => 'count'],
                 ['label' => 'Page views', 'value' => $now['views'], 'previous' => $before['views'], 'format' => 'count'],
                 ['label' => 'Orders and bookings from the site', 'value' => $now['conversions'], 'previous' => $before['conversions'], 'format' => 'count'],
+                ['label' => 'Enquiries', 'value' => $asked, 'previous' => $askedBefore, 'format' => 'count'], // 146
             ],
             'chart' => null,
             'rows' => ['columns' => ['Where visitors came from', 'Visitors', 'Orders and bookings'], 'data' => $rows],

@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Console\FollowUpsCommand;
@@ -24,6 +25,7 @@ use Wurk\Crm\Contracts\Takings;
 use Wurk\Crm\Growth\BirthdayFinder;
 use Wurk\Crm\Growth\WinBackFinder;
 use Wurk\Crm\Models\Contact;
+use Wurk\Crm\Models\Lead;
 use Wurk\Crm\Reports\CustomersSection;
 use Wurk\Crm\Reports\LeadsSection;
 use Wurk\Crm\Search\LeadSearch;
@@ -46,6 +48,7 @@ use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
+use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\ReportPeriod;
@@ -71,6 +74,22 @@ final class CrmServiceProvider extends ModuleServiceProvider
 
     public function boot(): void
     {
+        // 142: leads whose follow-up day has come, on Home — the ones the person may see.
+        $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('lead_follow_ups', function (): array {
+            if (! Gate::allows('leads.view') || ! Route::has('tenant.leads.show')) {
+                return [];
+            }
+
+            $leads = Lead::query()->whereNull('closed_at')->whereNotNull('follow_up_at')->where('follow_up_at', '<=', now()->endOfDay())->orderBy('follow_up_at')->limit(5)->get();
+            $names = Contact::query()->whereIn('id', $leads->pluck('contact_id'))->pluck('name', 'id');
+
+            return $leads
+                ->map(fn (Lead $l) => ['id' => 'lead:'.$l->id, 'kind' => __('Follow up'), 'title' => (string) ($names[$l->contact_id] ?? $l->title),
+                    'detail' => $l->title.' · '.($l->follow_up_at?->isPast() && ! $l->follow_up_at->isToday() ? __('due :ago', ['ago' => $l->follow_up_at->diffForHumans()]) : __('due today')),
+                    'at' => (string) $l->follow_up_at?->toIso8601String(), 'url' => route('tenant.leads.show', $l->id),
+                    'actions' => [['label' => __('Open'), 'url' => route('tenant.leads.show', $l->id), 'data' => [], 'tone' => 'primary', 'link' => true]]])
+                ->values()->all();
+        }));
         // 125.2: new customers day by day on the business's home.
         $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('crm.new', 30, 'New customers', 'count',
             fn (): bool => app(TenantContext::class)->has() && Gate::allows('contacts.view'),

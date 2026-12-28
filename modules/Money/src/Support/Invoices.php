@@ -14,6 +14,7 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Credits\Contracts\InsufficientCredits;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Money\Mail\InvoiceMail;
@@ -165,7 +166,35 @@ final readonly class Invoices
             }
         });
         $this->audit->record('money.invoice_paid', 'invoice', $invoice->id, ['how' => $how]);
+        $this->receipt($invoice->refresh());
     }
+
+    /**
+     * Sprint 144: the customer's receipt the moment an invoice is paid — by email (free, in the business's look) with the
+     * link to the paid invoice, so quote → job → invoice → payment ends with a "thank you, we got it".
+     */
+    public function receipt(Invoice $invoice): void
+    {
+        if ($invoice->status !== 'paid' || $invoice->customer_email === null || $invoice->customer_email === '') {
+            return;
+        }
+        try {
+            app(MessageTemplates::class)->email('money.receipt', $invoice->customer_email, [
+                'client' => trim(explode(' ', $invoice->customer_name)[0] ?? $invoice->customer_name), 'business' => $this->context->current()->displayName(),
+                'amount' => self::rand($invoice->total_cents), 'invoice' => $invoice->label(), 'when' => ($invoice->paid_at ?? now())->format('j M Y'), 'link' => $this->link($invoice),
+            ]);
+        } catch (Throwable $e) {
+            report($e); // a receipt never undoes a payment
+        }
+    }
+
+    /** Sprint 144: the receipt's standard wording (Settings → Messages to customers). */
+    public const RECEIPT = [
+        'group' => 'Invoices and quotes', 'label' => 'Receipt when an invoice is paid', 'placeholders' => ['client', 'business', 'amount', 'invoice', 'when', 'link'], 'required' => ['link'],
+        'subject' => 'Receipt for {invoice} — {business}', 'text' => 'Hi {client}, thank you — {business} received your payment of {amount} for {invoice} on {when}. Your paid invoice: {link}',
+        'sample' => ['client' => 'Thandi', 'business' => 'Fix It Plumbing', 'amount' => 'R1 250.00', 'invoice' => 'INV-0012', 'when' => '3 May 2027', 'link' => 'https://fixit.wurk.co.za/invoice/…'],
+        'channels' => ['email'],
+    ];
 
     /** How a paid invoice can be paid back: online payments only through the provider; others by hand (25.5). */
     public const REFUND_BY_HAND = ['cash', 'card_machine', 'qr', 'eft', 'mobile_money'];
@@ -224,6 +253,7 @@ final readonly class Invoices
         if ($result['paid'] && $result['amount_cents'] >= $invoice->total_cents) {
             $invoice->update(['status' => 'paid', 'paid_at' => now(), 'paid_how' => 'online']);
             $this->audit->record('money.invoice_paid', 'invoice', $invoice->id, ['how' => 'online']);
+            $this->receipt($invoice->refresh());
         }
 
         return $invoice->refresh();

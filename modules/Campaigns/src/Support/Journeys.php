@@ -59,6 +59,16 @@ final readonly class Journeys
         ]);
     }
 
+    /** Sprint 145: every journey on, by email, with the wording the owner already has (or WURK's). */
+    public function enableAll(): void
+    {
+        foreach ($this->all() as $j) {
+            if (! $j['on']) {
+                $this->save((string) $j['key'], ['on' => true, 'channel' => (string) $j['channel'], 'subject' => (string) $j['subject'], 'body' => (string) $j['body'], 'days' => $j['days'] === null ? null : (int) $j['days']]);
+            }
+        }
+    }
+
     /** Today's run for this business: one campaign per journey that's on and has someone new to reach. Returns how many customers. */
     public function run(): int
     {

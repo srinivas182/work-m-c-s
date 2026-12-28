@@ -10,8 +10,8 @@
       "secondary": "#EAB308",
       "font_pairing": "clean",
       "corners": "soft",
-      "style": "luxury",
-      "ground": "mint"
+      "ground": "mint",
+      "style": "luxury"
     },
     "menus": {
       "header": [

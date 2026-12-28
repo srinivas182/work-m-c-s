@@ -11,6 +11,12 @@ import {
   quoteHref,
   rands,
 } from '@modules/Website/resources/js/site/savings';
+import {
+  estimateHref,
+  estimateRange,
+  estimateSummary,
+  type EstimateItem,
+} from '@modules/Website/resources/js/site/estimate';
 
 const ACTIVE = ['w-5', 'bg-[var(--s-brand)]'];
 const INACTIVE = ['w-1.5', 'bg-[var(--s-border)]'];
@@ -2563,6 +2569,12 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
     if (note && !note.value)
       note.value = `My electricity bill is about ${rands(Number(bill))} a month.`;
   }
+  // Sprint 143: the instant estimate's “Send me this quote” (?est=…) puts the choice and the estimate in the message.
+  const est = (q.get('est') ?? '').trim().slice(0, 300);
+  if (est) {
+    const note = root.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (note && !note.value) note.value = est;
+  }
   if (!arrive && !leave && !guests) return;
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];
@@ -2699,8 +2711,52 @@ function savings(root: HTMLElement): void {
   update();
 }
 
+/** Sprint 143: the instant estimate — the choice updates the price range and the quote button's message. */
+function estimate(root: HTMLElement): void {
+  const parse = (v: string | undefined): EstimateItem[] => {
+    try {
+      return (JSON.parse(v ?? '[]') as [string, number][]).map(([name, price]) => ({
+        name,
+        price,
+      }));
+    } catch {
+      return [];
+    }
+  };
+  const items = parse(root.dataset.items);
+  const extras = parse(root.dataset.extras);
+  const unit = root.dataset.unit ?? '';
+  const base = (
+    root.querySelector<HTMLAnchorElement>('[data-es-cta]')?.getAttribute('href') ??
+    root.dataset.href ??
+    '#quote'
+  )
+    .replace(/([?&])est=[^&#]*&?/, '$1')
+    .replace(/[?&](#|$)/, '$1');
+  const update = () => {
+    const service = Number(
+      root.querySelector<HTMLInputElement>('[data-es-service]:checked')?.value ?? 0,
+    );
+    const qty = Number(root.querySelector<HTMLInputElement>('[data-es-qty]')?.value ?? 1);
+    const picked = [...root.querySelectorAll<HTMLInputElement>('[data-es-extra]:checked')].map(
+      (x) => Number(x.value),
+    );
+    const choice = { service, qty, extras: picked };
+    const r = estimateRange(items, extras, choice);
+    const amount = root.querySelector<HTMLElement>('[data-es-amount]');
+    if (amount) amount.textContent = `${rands(r.low)}–${rands(r.high)}`;
+    root
+      .querySelector<HTMLAnchorElement>('[data-es-cta]')
+      ?.setAttribute('href', estimateHref(base, estimateSummary(items, extras, choice, unit)));
+  };
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+  update();
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
   savings,
+  estimate,
   'open-now': openNow,
   'product-filter': (root) => productFilter(root),
   prefill: (root) => prefill(root),
