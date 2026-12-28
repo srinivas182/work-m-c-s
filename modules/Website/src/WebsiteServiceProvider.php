@@ -181,6 +181,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Set up by talking', 'route' => 'tenant.website.setup', 'icon' => 'mic', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 99],
+            ['label' => 'Local pages', 'route' => 'tenant.website.local', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 141
             ['label' => 'Share your website', 'route' => 'tenant.website.share', 'icon' => 'share-2', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
             ['label' => 'Blog posts', 'route' => 'tenant.website.posts', 'icon' => 'newspaper', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 32
             ['label' => 'Pages', 'route' => 'tenant.website.pages', 'icon' => 'globe', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100],

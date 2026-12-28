@@ -18,6 +18,7 @@ use Wurk\Website\Http\Controllers\EasyEditController;
 use Wurk\Website\Http\Controllers\EditorController;
 use Wurk\Website\Http\Controllers\EnquiriesController;
 use Wurk\Website\Http\Controllers\HeadlineTestController;
+use Wurk\Website\Http\Controllers\LocalPagesController;
 use Wurk\Website\Http\Controllers\MediaController;
 use Wurk\Website\Http\Controllers\MenusController;
 use Wurk\Website\Http\Controllers\PagesController;
@@ -94,6 +95,10 @@ Route::tenant(function (): void {
         // 80: Easy edit (tap the words on the page) and "Check my site".
         Route::get('/easy/{page?}', [EasyEditController::class, 'show'])->whereUlid('page')->name('easy');
         Route::get('/check', [EasyEditController::class, 'check'])->middleware('throttle:30,1,website-check')->name('check');
+        // 141: local pages ("Box braids in Soweto").
+        Route::get('/local', [LocalPagesController::class, 'show'])->name('local');
+        Route::post('/local', [LocalPagesController::class, 'build'])->middleware(['permission:website.publish', 'throttle:6,1,website-local'])->name('local.build');
+        Route::delete('/local', [LocalPagesController::class, 'clear'])->middleware('permission:website.publish')->name('local.clear');
         // 137: "Pick a hook" and "Test two headlines".
         Route::get('/headlines', [HeadlineTestController::class, 'show'])->name('headlines');
         Route::post('/headlines', [HeadlineTestController::class, 'start'])->middleware(['permission:website.publish', 'throttle:10,1,website-headlines'])->name('headlines.start');
