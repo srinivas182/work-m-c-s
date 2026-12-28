@@ -504,97 +504,125 @@
   "mechanics-panel-auto-electrical": {
     "front": {
       "shows": "Front-end repair (landscape)",
-      "search": "african mechanic truck radiator"
+      "search": "car front end repair"
     },
     "wiring": {
       "shows": "Wiring (landscape)",
-      "search": "mechanic hands engine wiring"
+      "search": "car wiring check"
     },
     "panel": {
       "shows": "Panel work (portrait)",
-      "search": "mechanic red car front panel"
+      "search": "panel beater door"
     },
     "wheel": {
-      "shows": "Repairs in progress (landscape)",
-      "search": "mechanics fitting wheel workshop"
+      "shows": "Repairs (landscape)",
+      "search": "car repairs progress"
     },
     "engine": {
       "shows": "Under the bonnet (landscape)",
-      "search": "mechanic hands engine"
+      "search": "under bonnet"
     },
     "fleet": {
-      "shows": "Fleet vehicles (landscape)",
-      "search": "white vans parked fleet"
+      "shows": "Fleet (landscape)",
+      "search": "fleet vehicles"
     },
     "headlight": {
       "shows": "Lights (landscape)",
-      "search": "car headlight close up"
+      "search": "car headlight"
     },
     "taillight": {
       "shows": "Rear lights (landscape)",
-      "search": "car tail light glowing"
+      "search": "car taillight"
     },
     "dash": {
-      "shows": "The dashboard (portrait)",
-      "search": "car dashboard interior"
+      "shows": "Dashboard (portrait)",
+      "search": "car dashboard"
     },
     "console": {
-      "shows": "The console (portrait)",
-      "search": "car centre console interior"
+      "shows": "Console (portrait)",
+      "search": "car console"
     },
     "roadside": {
-      "shows": "Roadside help (landscape)",
-      "search": "african roadside car repair"
+      "shows": "Towing (landscape)",
+      "search": "roadside help car"
     },
     "happy": {
       "shows": "A happy customer (portrait)",
-      "search": "happy black man driving car"
+      "search": "happy customer car"
+    },
+    "bodywork": {
+      "shows": "Underneath the car (landscape)",
+      "search": "mechanic underneath car"
+    },
+    "engine3": {
+      "shows": "Engine bay (landscape)",
+      "search": "technician engine bay"
     }
   },
   "mechanics-workshop": {
     "hero": {
       "shows": "A mechanic at work (portrait)",
-      "search": "african mechanic workshop"
+      "search": "mechanic under car"
     },
     "pair": {
       "shows": "Two mechanics (landscape)",
-      "search": "two african mechanics engine"
+      "search": "mechanics engine"
     },
     "engine": {
       "shows": "Engine work (landscape)",
-      "search": "mechanic hands engine"
+      "search": "mechanic engine bay"
     },
     "engine2": {
       "shows": "Under the bonnet (portrait)",
-      "search": "mechanic engine bay close up"
+      "search": "under bonnet mechanic"
     },
     "bay": {
       "shows": "In the bay (portrait)",
-      "search": "black mechanic garage"
+      "search": "car service bay"
     },
     "under": {
       "shows": "Under the car (landscape)",
-      "search": "mechanic under car wrench"
+      "search": "car lift mechanic"
     },
     "floor": {
       "shows": "The workshop (landscape)",
-      "search": "auto workshop lifts tools"
+      "search": "workshop floor cars"
     },
     "front": {
       "shows": "Our workshop (portrait)",
-      "search": "garage entrance street"
+      "search": "workshop front"
     },
     "team": {
       "shows": "The team (landscape)",
-      "search": "african mechanics team overalls"
+      "search": "mechanics team"
     },
     "happy": {
       "shows": "A happy customer (landscape)",
-      "search": "happy driver thumbs up"
+      "search": "customer collecting car"
     },
     "keys": {
       "shows": "Keys handed back (landscape)",
-      "search": "car key handover"
+      "search": "car keys handover"
+    },
+    "diag": {
+      "shows": "Diagnostics (landscape)",
+      "search": "car diagnostic tablet"
+    },
+    "report": {
+      "shows": "The job card (portrait)",
+      "search": "mechanic tablet job card"
+    },
+    "lift": {
+      "shows": "On the lifts (landscape)",
+      "search": "cars on lifts workshop"
+    },
+    "wheel": {
+      "shows": "Brakes (landscape)",
+      "search": "mechanic wheel brakes"
+    },
+    "bonnet": {
+      "shows": "Repairs (landscape)",
+      "search": "mechanics open bonnet"
     }
   },
   "professional-advisory": {
@@ -1654,51 +1682,63 @@
   "carwash-drive-in": {
     "hero": {
       "shows": "Rinsing a car (landscape)",
-      "search": "black man pressure washing car"
+      "search": "car wash rinse"
     },
     "foam": {
       "shows": "Snow foam (landscape)",
-      "search": "car snow foam wash"
+      "search": "car snow foam"
     },
     "spray": {
       "shows": "Foam going on (landscape)",
-      "search": "spraying foam car wash"
+      "search": "car foam spray"
     },
     "rinse": {
       "shows": "The rinse (landscape)",
-      "search": "pressure washer car rinse"
+      "search": "car rinse"
     },
     "side": {
       "shows": "Hand wash (landscape)",
-      "search": "car wash worker white car"
+      "search": "hand wash car"
     },
     "kneel": {
       "shows": "Wheels (landscape)",
-      "search": "washing car wheels hand"
+      "search": "car wheels cleaning"
     },
     "front": {
       "shows": "The bonnet (landscape)",
-      "search": "washing car bonnet"
+      "search": "car bonnet wipe"
     },
     "studio": {
       "shows": "The wash bay (landscape)",
-      "search": "car wash bay foam"
+      "search": "car wash bay"
     },
     "bonnet": {
       "shows": "Wipe down (landscape)",
-      "search": "drying car after wash"
+      "search": "car wipe down"
     },
     "wide": {
       "shows": "Rinse bay (portrait)",
-      "search": "car wash rinse bay"
+      "search": "car rinse bay"
     },
     "bay": {
       "shows": "Ready to go (landscape)",
-      "search": "clean car wash bay"
+      "search": "clean car ready"
     },
     "shine": {
       "shows": "The shine (portrait)",
-      "search": "shiny car tail light"
+      "search": "car shine reflection"
+    },
+    "steam": {
+      "shows": "Detailing (landscape)",
+      "search": "car steam detailing"
+    },
+    "washbay": {
+      "shows": "The studio (landscape)",
+      "search": "car wash studio dark"
+    },
+    "lights": {
+      "shows": "Studio lights (landscape)",
+      "search": "car detailing studio lights"
     }
   },
   "carwash-detailing": {

@@ -1,33 +1,33 @@
 {
   "category": "car-mechanics",
   "key": "mechanics-panel-auto-electrical",
-  "name": "Panel beater & auto electrician",
+  "name": "Panel beater & auto body",
   "position": 2,
-  "description": "Signature diptych: a panel shop and auto electrician — two photos side by side, insurance claims handled for you, dents, resprays, wiring and batteries, how a claim works and a quote from photos.",
+  "description": "A panel beater and auto body shop: insurance claims handled, a quote from photos, the repair process step by step, private repairs, paint guarantee and track my job.",
   "definition": {
     "branding": {
-      "primary": "#0E7490",
-      "secondary": "#F43F5E",
-      "font_pairing": "modern",
-      "corners": "soft",
-      "style": "bold"
+      "primary": "#DC2626",
+      "secondary": "#1F2937",
+      "font_pairing": "technical",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
         {
-          "label": "Panel & paint",
+          "label": "Insurance claims",
           "type": "page",
-          "page": "panel"
+          "page": "insurance"
+        },
+        {
+          "label": "Private repairs",
+          "type": "page",
+          "page": "private"
         },
         {
           "label": "Auto electrical",
           "type": "page",
           "page": "electrical"
-        },
-        {
-          "label": "Insurance claims",
-          "type": "page",
-          "page": "insurance"
         },
         {
           "label": "Our work",
@@ -38,13 +38,18 @@
           "label": "About",
           "type": "page",
           "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
         {
-          "label": "Track my job",
-          "type": "link",
-          "href": "/track"
+          "label": "Insurance",
+          "type": "page",
+          "page": "insurance"
         },
         {
           "label": "FAQs",
@@ -52,9 +57,14 @@
           "page": "faqs"
         },
         {
-          "label": "Quote",
+          "label": "Get a quote",
           "type": "page",
           "page": "quote"
+        },
+        {
+          "label": "Track my job",
+          "type": "link",
+          "href": "/track"
         },
         {
           "label": "Privacy policy",
@@ -79,8 +89,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Panel beater and auto electrician | {{business}}",
-        "seo_description": "Insurance-approved panel beater and auto electrician: dents, resprays with computer-matched paint, wiring, batteries and alternators. Quotes from photos.",
+        "seo_title": "Panel beaters — {{business}}",
+        "seo_description": "Insurance-approved panel beating and collision repairs. Quote from photos, claim handled, courtesy car, lifetime paint guarantee.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -89,7 +99,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -100,171 +110,171 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
-                "heading": "Back on the road looking like nothing happened.",
-                "text": "Panel beating, spray painting and auto electrical repairs — we handle your insurance claim from assessment to collection, and match your paint by computer.",
+                "layout": "care",
+                "heading": "Had an accident? We handle the claim and the repair.",
+                "text": "Dents, scratches or major collision repairs. Send photos for a quick quote, and we’ll deal with your insurer, the assessor and a courtesy car.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
-                "secondaryLabel": "How a claim works",
+                "secondaryLabel": "Insurance claims",
                 "secondaryHref": "/insurance",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/wiring-1600.webp",
-                    "alt": "Hands tracing wiring in an engine bay"
+                    "text": "Insurance-approved repairer"
                   },
                   {
+                    "text": "Lifetime guarantee on paintwork"
+                  },
+                  {
+                    "text": "Courtesy car for insurance repairs"
+                  }
+                ],
+                "images": [
+                  {
                     "src": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
-                    "alt": "A technician working on a vehicle’s front end"
+                    "alt": "A front-end being repaired"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Panel & auto electrical · Pinetown"
+                "kicker": "Panel beating · Auto body — Gqeberha"
+              }
+            },
+            {
+              "id": "claim",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Insurance claim? Leave it to us.",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send photos",
+                    "text": "From your phone, any angle."
+                  },
+                  {
+                    "title": "We call your insurer",
+                    "text": "And book the assessor."
+                  },
+                  {
+                    "title": "Courtesy car",
+                    "text": "While we repair, for insured claims."
+                  },
+                  {
+                    "title": "Repaired & guaranteed",
+                    "text": "Colour-matched, with a lifetime paint guarantee."
+                  }
+                ]
               }
             },
             {
               "id": "work",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "Dents"
-                  },
-                  {
-                    "text": "Scratches"
-                  },
-                  {
-                    "text": "Resprays"
-                  },
-                  {
-                    "text": "Bumpers"
-                  },
-                  {
-                    "text": "Windscreens"
-                  },
-                  {
-                    "text": "Wiring"
-                  },
-                  {
-                    "text": "Batteries"
-                  },
-                  {
-                    "text": "Alternators"
-                  },
-                  {
-                    "text": "Alarms"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "services",
               "type": "ServiceCards",
               "version": 1,
               "props": {
-                "kicker": "Two trades, one workshop",
-                "heading": "Body and electrics, done right",
-                "intro": "Small dents from R1,200 per panel; resprays from R2,800 per panel. Insurance work at your insurer’s agreed rates.",
-                "items": [
-                  {
-                    "title": "Panel beating",
-                    "text": "Dents, bumpers and accident repairs.",
-                    "image": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
-                    "imageAlt": "Repairing the front panel of a red car",
-                    "price": 0,
-                    "linkHref": "/panel"
-                  },
-                  {
-                    "title": "Spray painting",
-                    "text": "Computer-matched paint, baked on.",
-                    "image": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
-                    "imageAlt": "Two technicians refitting a wheel after repairs",
-                    "price": 0,
-                    "linkHref": "/panel"
-                  },
-                  {
-                    "title": "Auto electrical",
-                    "text": "Wiring, starters, alternators, alarms.",
-                    "image": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-                    "imageAlt": "Checking connections under the bonnet",
-                    "price": 0,
-                    "linkHref": "/electrical"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "claims",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Insurance? We do the paperwork",
+                "kicker": "What we repair",
+                "heading": "From a scratch to a write-off rebuild.",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "check",
-                    "title": "Approved by insurers",
-                    "text": "On the panel of the major insurers."
+                    "title": "Collision repairs",
+                    "text": "Chassis straightening and panel replacement.",
+                    "image": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
+                    "imageAlt": "A front-end being repaired",
+                    "price": 0,
+                    "linkHref": "/insurance"
                   },
                   {
-                    "icon": "camera",
-                    "title": "Assessed on site",
-                    "text": "Your assessor comes to us."
+                    "title": "Dents & scratches",
+                    "text": "Smart repairs, often in a day.",
+                    "image": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
+                    "imageAlt": "Panel work on a door",
+                    "price": 0,
+                    "linkHref": "/private"
+                  },
+                  {
+                    "title": "Lights & electrics",
+                    "text": "Headlights, sensors and wiring after a knock.",
+                    "image": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
+                    "imageAlt": "A new headlight fitted",
+                    "price": 0,
+                    "linkHref": "/private"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "trust",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why insurers and drivers trust us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Insurance-approved",
+                    "text": "Accredited by major insurers."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Lifetime paint guarantee",
+                    "text": "In writing."
+                  },
+                  {
+                    "icon": "palette",
+                    "title": "Computer colour-matching",
+                    "text": "Invisible repairs."
                   },
                   {
                     "icon": "car",
-                    "title": "Courtesy car",
-                    "text": "For claims, while yours is with us."
+                    "title": "Courtesy cars",
+                    "text": "For insured repairs."
+                  },
+                  {
+                    "icon": "camera",
+                    "title": "Progress photos",
+                    "text": "On your job card."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "On time",
+                    "text": "A date you can plan around."
                   }
                 ],
                 "layout": "numbered",
-                "kicker": "Claims"
+                "kicker": "Trust"
               }
             },
             {
-              "id": "paint",
+              "id": "track",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Track your car.",
+                "text": "Enter your job number and the last digits of your phone or registration to see where your car is, approve extra work line by line and see photos — no phone calls needed.",
+                "buttonLabel": "Track my job",
+                "buttonHref": "/track",
+                "kicker": "Car with us?",
+                "image": "/images/templates/mechanics-panel-auto-electrical/engine3-1600.webp",
+                "imageAlt": "A technician working in the engine bay"
+              }
+            },
+            {
+              "id": "private",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Paint you can’t tell from the factory",
-                "text": "We scan your car’s colour with a spectrophotometer, mix it in our own paint room and bake it on in a heated booth — so the repaired panel weathers like the rest of the car. Paint carries a lifetime guarantee for as long as you own the car.",
-                "image": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
-                "imageAlt": "A headlight, restored and refitted",
-                "imageSide": "right",
-                "buttonLabel": "Panel & paint",
-                "buttonHref": "/panel",
+                "heading": "Paying privately?",
+                "text": "Small dents and scratches often cost less than your excess. Send photos and we’ll give you a private price — many smart repairs are done in a day.",
+                "image": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
+                "imageAlt": "Repairs in progress",
+                "imageSide": "left",
+                "buttonLabel": "Private repairs",
+                "buttonHref": "/private",
                 "layout": "overlap",
-                "kicker": "The paint shop",
+                "kicker": "Private repairs",
                 "image2": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
-                "image2Alt": "A rear light glowing after a wiring repair"
-              }
-            },
-            {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "The workshop",
-                "note": "",
-                "items": [
-                  {
-                    "value": "6,500+",
-                    "label": "cars repaired"
-                  },
-                  {
-                    "value": "5",
-                    "label": "insurers we’re approved by"
-                  },
-                  {
-                    "value": "Lifetime",
-                    "label": "guarantee on paint"
-                  },
-                  {
-                    "value": "3 days",
-                    "label": "average dent repair"
-                  }
-                ]
+                "image2Alt": "A repaired rear light"
               }
             },
             {
@@ -275,47 +285,8 @@
                 "heading": "Customers say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "band",
+                "layout": "cards",
                 "kicker": "Reviews"
-              }
-            },
-            {
-              "id": "recent",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Recent work",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
-                    "alt": "Repairing the front panel of a red car"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
-                    "alt": "A headlight, restored and refitted"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-                    "alt": "Checking connections under the bonnet"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/fleet-1600.webp",
-                    "alt": "A row of white vans ready for collection"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
-                    "alt": "A rear light glowing after a wiring repair"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
-                    "alt": "Two technicians refitting a wheel after repairs"
-                  }
-                ],
-                "layout": "editorial",
-                "kicker": "Recent work",
-                "linkLabel": "See more",
-                "linkHref": "/work"
               }
             },
             {
@@ -323,24 +294,24 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
-                    "question": "Can I choose my own panel beater for an insurance claim?",
-                    "answer": "Usually, yes — tell your insurer you’d like to use us; we’re approved by the major ones."
+                    "question": "Can I choose my own panel beater?",
+                    "answer": "Usually, yes — ask your insurer to send the assessor to us."
                   },
                   {
-                    "question": "Can you quote from photos?",
-                    "answer": "For most dents and scratches, yes. Send four photos: the damage close up, and the car from each side."
+                    "question": "How long do repairs take?",
+                    "answer": "From a day for dents to two weeks for major repairs."
                   },
                   {
-                    "question": "Do you come out for flat batteries?",
-                    "answer": "Yes, within 15 km of Pinetown on weekdays."
+                    "question": "Do I get a courtesy car?",
+                    "answer": "For insured repairs, yes."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Claims, quotes and call-outs.",
+                "kicker": "Questions",
+                "intro": "Insurers, timing and courtesy cars.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
               }
@@ -350,14 +321,16 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Send us four photos — get a quote today.",
-                "text": "The damage close up, and the car from each side.",
-                "buttonLabel": "Get a quote from photos",
+                "heading": "Get a quote from photos.",
+                "text": "Send three or four photos — we reply within two hours in working hours.",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "layout": "photo",
                 "kicker": "Quote",
                 "image": "/images/templates/mechanics-panel-auto-electrical/happy-1600.webp",
-                "imageAlt": "A driver smiling behind the wheel"
+                "imageAlt": "A happy customer with her repaired car",
+                "secondaryLabel": "Track my job",
+                "secondaryHref": "/track"
               }
             },
             {
@@ -365,270 +338,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "panel",
-        "title": "Panel & paint",
-        "slug": "panel",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Get a quote from photos",
-                "buttonHref": "/quote",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "diptych",
-                "heading": "Panel beating & spray painting",
-                "text": "Dents, bumpers, scratches and accident damage — repaired and colour-matched.",
-                "primaryLabel": "Get a quote from photos",
-                "primaryHref": "/quote",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
-                    "alt": "Repairing the front panel of a red car"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
-                    "alt": "Two technicians refitting a wheel after repairs"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "prices",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Price guide",
-                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Dent repair",
-                    "description": "Per panel, no respray needed.",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Scratch & respray",
-                    "description": "Per panel, colour-matched.",
-                    "duration": "2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Bumper repair & paint",
-                    "description": "Plastic welding where possible.",
-                    "duration": "2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Headlight restoration",
-                    "description": "Both lights, sealed.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Full respray",
-                    "description": "Same colour, most hatchbacks.",
-                    "duration": "2 weeks",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Prices"
-              }
-            },
-            {
-              "id": "match",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "How we match your paint",
-                "text": "Your paint code is a starting point, not the answer: sun and age change every car. We scan the panel next to the repair and tint the mix until it matches — then blend into the neighbouring panels so there’s no line."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "electrical",
-        "title": "Auto electrical",
-        "slug": "electrical",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Get a quote from photos",
-                "buttonHref": "/quote",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "diptych",
-                "heading": "Auto electrical",
-                "text": "Batteries, starters, alternators, wiring, lights and alarms — found and fixed.",
-                "primaryLabel": "Get a quote from photos",
-                "primaryHref": "/quote",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-                    "alt": "Checking connections under the bonnet"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/dash-1600.webp",
-                    "alt": "A dashboard and instrument cluster"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "prices",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Price guide",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Electrical fault finding",
-                    "description": "First hour, credited to the repair.",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Battery",
-                    "description": "Supplied and fitted, with a free test.",
-                    "duration": "20 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Alternator",
-                    "description": "Rebuilt or replaced.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Starter motor",
-                    "description": "Rebuilt or replaced.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Alarm & immobiliser",
-                    "description": "Supplied and fitted, insurance approved.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Reverse camera",
-                    "description": "Supplied and fitted.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "columns",
-                "kicker": "Prices"
-              }
-            },
-            {
-              "id": "callout",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Flat battery? We come to you",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "truck",
-                    "title": "Mobile call-out",
-                    "text": "Within 15 km of Pinetown."
-                  },
-                  {
-                    "icon": "clock",
-                    "title": "Within the hour",
-                    "text": "On most weekday mornings."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Tested, not guessed",
-                    "text": "We test the charging system before selling a battery."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Call-outs"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -649,7 +360,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -660,22 +371,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "care",
                 "heading": "Insurance claims",
-                "text": "From the accident to the keys — we deal with your insurer.",
+                "text": "We deal with your insurer, the assessor and the paperwork.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/roadside-1600.webp",
-                    "alt": "Helping a driver at the roadside"
+                    "text": "Insurance-approved"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/console-1600.webp",
-                    "alt": "A car’s centre console and gear lever"
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
+                    "alt": "A front-end being repaired"
                   }
                 ],
                 "autoplay": false,
@@ -683,7 +400,7 @@
               }
             },
             {
-              "id": "claim",
+              "id": "steps",
               "type": "Steps",
               "version": 1,
               "props": {
@@ -692,19 +409,23 @@
                 "items": [
                   {
                     "title": "Report it",
-                    "text": "Call your insurer and ask for {{business}}."
+                    "text": "To your insurer, and tell them you’d like us."
                   },
                   {
                     "title": "Assessment",
-                    "text": "The assessor sees your car at our workshop."
+                    "text": "The assessor sees the car here."
+                  },
+                  {
+                    "title": "Approval",
+                    "text": "We start as soon as it’s approved."
                   },
                   {
                     "title": "Repair",
-                    "text": "We order parts and keep you updated on WhatsApp."
+                    "text": "With progress photos."
                   },
                   {
                     "title": "Collect",
-                    "text": "Paint guaranteed for as long as you own the car."
+                    "text": "Clean, checked and guaranteed."
                   }
                 ]
               }
@@ -715,7 +436,7 @@
               "version": 1,
               "props": {
                 "heading": "Your excess",
-                "text": "You pay only your excess to us on collection — the rest is settled by your insurer. If the damage is small, we’ll tell you honestly whether it’s cheaper to pay privately."
+                "text": "You pay your excess to us when you collect. We’ll tell you the amount upfront."
               }
             },
             {
@@ -723,8 +444,119 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "private",
+        "title": "Private repairs",
+        "slug": "private",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Private repairs",
+                "text": "Dents, scratches, bumpers and lights — priced from photos.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Insurance-approved"
+                  },
+                  {
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
+                    "alt": "Panel work on a door"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "smart",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Smart repairs",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "sparkles",
+                    "title": "Scratches",
+                    "text": "Polished or resprayed."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Dents",
+                    "text": "Paintless where possible."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Bumpers",
+                    "text": "Repaired, not replaced."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Lights",
+                    "text": "Restored or replaced."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "lights",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Lights and sensors",
+                "text": "After a knock, parking sensors and lights often need resetting. We test everything before you collect.",
+                "image": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
+                "imageAlt": "A new headlight fitted",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -745,7 +577,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -756,22 +588,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "care",
                 "heading": "Our work",
-                "text": "Repairs from the last few months.",
+                "text": "Recent repairs, from scratches to rebuilds.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
-                    "alt": "A headlight, restored and refitted"
+                    "text": "Insurance-approved"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
-                    "alt": "A rear light glowing after a wiring repair"
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
+                    "alt": "Repairs in progress"
                   }
                 ],
                 "autoplay": false,
@@ -783,42 +621,36 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Recent work",
+                "heading": "Recent repairs",
                 "intro": "",
                 "images": [
                   {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
+                    "alt": "A front-end being repaired"
+                  },
+                  {
                     "src": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
-                    "alt": "Repairing the front panel of a red car"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
-                    "alt": "A headlight, restored and refitted"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
-                    "alt": "A rear light glowing after a wiring repair"
-                  },
-                  {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-                    "alt": "Checking connections under the bonnet"
+                    "alt": "Panel work on a door"
                   },
                   {
                     "src": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
-                    "alt": "Two technicians refitting a wheel after repairs"
+                    "alt": "Repairs in progress"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/fleet-1600.webp",
-                    "alt": "A row of white vans ready for collection"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
+                    "alt": "A new headlight fitted"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
-                    "alt": "A technician working on a vehicle’s front end"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
+                    "alt": "A repaired rear light"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/dash-1600.webp",
-                    "alt": "A dashboard and instrument cluster"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/bodywork-1600.webp",
+                    "alt": "A technician working underneath a car"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery"
               }
             },
             {
@@ -826,8 +658,119 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "electrical",
+        "title": "Auto electrical",
+        "slug": "electrical",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Auto electrical",
+                "text": "Wiring, lights, sensors and batteries.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Insurance-approved"
+                  },
+                  {
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/wiring-1600.webp",
+                    "alt": "Wiring being checked"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "elec",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "We fix",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Lights",
+                    "text": "Head, tail and indicators."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Sensors",
+                    "text": "Parking and safety sensors."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Batteries",
+                    "text": "Tested and replaced."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Wiring",
+                    "text": "Faults traced and repaired."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "dash",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Warning lights after a repair?",
+                "text": "We scan and reset systems after every repair, so you don’t drive away with a dashboard full of lights.",
+                "image": "/images/templates/mechanics-panel-auto-electrical/dash-1600.webp",
+                "imageAlt": "The dashboard",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -848,7 +791,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -859,22 +802,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "care",
                 "heading": "About {{business}}",
-                "text": "Two brothers, two trades, one workshop — since 2011.",
+                "text": "A family body shop in Gqeberha since 2005.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/fleet-1600.webp",
-                    "alt": "A row of white vans ready for collection"
+                    "text": "Insurance-approved"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/happy-1600.webp",
-                    "alt": "A driver smiling behind the wheel"
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
+                    "alt": "Under the bonnet"
                   }
                 ],
                 "autoplay": false,
@@ -887,34 +836,35 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I’m the panel beater, my brother Sifiso is the auto electrician. Customers kept needing both after an accident, so we put them under one roof — one quote, one guarantee, one place to collect your car.",
-                "signature": "Bongani Mthembu, co-owner",
+                "text": "We started repairing taxis in a single bay. Today we’re approved by most major insurers — and every repair still gets a final check from one of the family.",
+                "signature": "The Naidoo family",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "shop",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Approved",
+                "heading": "The shop",
                 "intro": "",
-                "items": [
+                "images": [
                   {
-                    "name": "SAMBRA",
-                    "logo": "",
-                    "detail": "Accredited body repairer"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
+                    "alt": "Under the bonnet"
                   },
                   {
-                    "name": "RMI",
-                    "logo": "",
-                    "detail": "Member"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/console-1600.webp",
+                    "alt": "The console"
                   },
                   {
-                    "name": "Insurer panels",
-                    "logo": "",
-                    "detail": "Approved by five major insurers"
+                    "src": "/images/templates/mechanics-panel-auto-electrical/fleet-1600.webp",
+                    "alt": "Fleet vehicles waiting"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/roadside-1600.webp",
+                    "alt": "Help at the roadside"
                   }
                 ]
               }
@@ -924,8 +874,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -946,7 +896,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -957,22 +907,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "care",
                 "heading": "FAQs",
-                "text": "Claims, paint, batteries and call-outs.",
+                "text": "Insurers, timing, guarantees and tracking.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/console-1600.webp",
-                    "alt": "A car’s centre console and gear lever"
+                    "text": "Insurance-approved"
                   },
                   {
-                    "src": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-                    "alt": "Checking connections under the bonnet"
+                    "text": "Lifetime paint guarantee"
+                  },
+                  {
+                    "text": "Courtesy cars"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-panel-auto-electrical/taillight-1600.webp",
+                    "alt": "A repaired rear light"
                   }
                 ],
                 "autoplay": false,
@@ -987,28 +943,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Can I choose you for my insurance claim?",
-                    "answer": "Usually yes — ask your insurer for {{business}}."
+                    "question": "Do you work with my insurer?",
+                    "answer": "With most major insurers."
                   },
                   {
-                    "question": "Do you quote from photos?",
-                    "answer": "For most dents and scratches."
+                    "question": "How long will it take?",
+                    "answer": "We give you a date after the assessment."
                   },
                   {
-                    "question": "Do you give a courtesy car?",
-                    "answer": "For insurance claims, yes."
+                    "question": "Is the paint guaranteed?",
+                    "answer": "For life, in writing."
                   },
                   {
-                    "question": "How long does paint take?",
-                    "answer": "Two days per panel, including curing."
+                    "question": "Can I track the repair?",
+                    "answer": "Yes — on our Track my job page."
                   },
                   {
-                    "question": "Do you come out for batteries?",
-                    "answer": "Within 15 km on weekdays."
+                    "question": "Do you tow?",
+                    "answer": "Yes, we arrange towing."
                   },
                   {
-                    "question": "What’s the guarantee?",
-                    "answer": "Lifetime on paint, 12 months on electrical work."
+                    "question": "Can I pay privately?",
+                    "answer": "Yes — often cheaper than your excess."
                   }
                 ]
               }
@@ -1018,8 +974,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -1027,7 +983,7 @@
       },
       {
         "key": "quote",
-        "title": "Quote",
+        "title": "Get a quote",
         "slug": "quote",
         "is_home": false,
         "seo_title": null,
@@ -1040,7 +996,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote from photos",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -1052,22 +1008,19 @@
               "version": 1,
               "props": {
                 "heading": "Get a quote from photos",
-                "intro": "Four photos: the damage close up, and the car from each side.",
+                "intro": "Add three or four photos of the damage — we reply within two hours in working hours.",
                 "services": [
-                  {
-                    "name": "Dent or scratch"
-                  },
-                  {
-                    "name": "Accident repair"
-                  },
                   {
                     "name": "Insurance claim"
                   },
                   {
-                    "name": "Electrical fault"
+                    "name": "Private repair"
                   },
                   {
-                    "name": "Battery"
+                    "name": "Dent or scratch"
+                  },
+                  {
+                    "name": "Lights or electrics"
                   }
                 ],
                 "detailsLabel": "What happened?",
@@ -1076,7 +1029,7 @@
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Make and model",
+                    "label": "Car (make, model, year)",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
@@ -1085,11 +1038,17 @@
                     "label": "Photos of the damage",
                     "type": "file",
                     "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Is it an insurance claim?",
+                    "type": "yesno",
+                    "choices": "",
                     "required": "no"
                   },
                   {
-                    "label": "Is this an insurance claim?",
-                    "type": "yesno",
+                    "label": "Insurer (if claiming)",
+                    "type": "short",
                     "choices": "",
                     "required": "no"
                   }
@@ -1101,8 +1060,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Talk to us",
-                "intro": "WhatsApp photos for the fastest quote.",
+                "heading": "Rather talk?",
+                "intro": "Call or WhatsApp during working hours.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1114,8 +1073,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Panel beating, spray painting and auto electrical work in Pinetown — approved by the major insurers, with a lifetime guarantee on paint."
+                "layout": "signature",
+                "text": "Insurance-approved panel beaters in Gqeberha — dents, scratches and collision repairs, with the claim handled for you."
               }
             }
           ]
@@ -1123,205 +1082,120 @@
       }
     ],
     "sample": {
-      "business": "Voltz Panel & Auto Electrical",
-      "place": "Pinetown",
+      "business": "Prime Body Repairs",
+      "place": "Gqeberha",
       "blocks": {
-        "home:services": {
+        "home:work": {
           "items": [
             {
-              "title": "Panel beating",
-              "text": "Dents, bumpers and accident repairs.",
+              "title": "Collision repairs",
+              "text": "Chassis straightening and panel replacement.",
+              "image": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
+              "imageAlt": "A front-end being repaired",
+              "price": 0,
+              "linkHref": "/insurance"
+            },
+            {
+              "title": "Dents & scratches",
+              "text": "Smart repairs, often in a day.",
               "image": "/images/templates/mechanics-panel-auto-electrical/panel-1600.webp",
-              "imageAlt": "Repairing the front panel of a red car",
-              "price": 120000,
-              "linkHref": "/panel"
+              "imageAlt": "Panel work on a door",
+              "price": 0,
+              "linkHref": "/private"
             },
             {
-              "title": "Spray painting",
-              "text": "Computer-matched paint, baked on.",
-              "image": "/images/templates/mechanics-panel-auto-electrical/wheel-1600.webp",
-              "imageAlt": "Two technicians refitting a wheel after repairs",
-              "price": 280000,
-              "linkHref": "/panel"
-            },
-            {
-              "title": "Auto electrical",
-              "text": "Wiring, starters, alternators, alarms.",
-              "image": "/images/templates/mechanics-panel-auto-electrical/engine-1600.webp",
-              "imageAlt": "Checking connections under the bonnet",
-              "price": 45000,
-              "linkHref": "/electrical"
+              "title": "Lights & electrics",
+              "text": "Headlights, sensors and wiring after a knock.",
+              "image": "/images/templates/mechanics-panel-auto-electrical/headlight-1600.webp",
+              "imageAlt": "A new headlight fitted",
+              "price": 0,
+              "linkHref": "/private"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "They dealt with my insurer, gave me a courtesy car and the bumper looks brand new.",
-              "name": "Ayesha P.",
-              "detail": "Insurance claim, Westville",
+              "quote": "They dealt with my insurer from start to finish — I just collected my car.",
+              "name": "Nomsa P.",
+              "detail": "Walmer · Insurance claim",
               "rating": 5
             },
             {
-              "quote": "Two other places couldn’t find why my battery kept dying. Voltz found a faulty relay in an hour.",
-              "name": "Musa N.",
-              "detail": "Auto electrical, Pinetown",
+              "quote": "You can’t see where the dent was. Done in a day.",
+              "name": "Grant L.",
+              "detail": "Summerstrand · Dent repair",
               "rating": 5
             },
             {
-              "quote": "Fixed the scratch on my door — I honestly can’t see where it was.",
-              "name": "Grace T.",
-              "detail": "Spray painting, Kloof",
+              "quote": "Photos on the job card every day. Very reassuring.",
+              "name": "Ayesha M.",
+              "detail": "Newton Park · Collision",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
-          "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
-        },
-        "panel:prices": {
-          "items": [
-            {
-              "name": "Dent repair",
-              "description": "Per panel, no respray needed.",
-              "duration": "1 day",
-              "price": 120000,
-              "from": true
-            },
-            {
-              "name": "Scratch & respray",
-              "description": "Per panel, colour-matched.",
-              "duration": "2 days",
-              "price": 280000,
-              "from": true
-            },
-            {
-              "name": "Bumper repair & paint",
-              "description": "Plastic welding where possible.",
-              "duration": "2 days",
-              "price": 240000,
-              "from": true
-            },
-            {
-              "name": "Headlight restoration",
-              "description": "Both lights, sealed.",
-              "duration": "2 hrs",
-              "price": 65000,
-              "from": false
-            },
-            {
-              "name": "Full respray",
-              "description": "Same colour, most hatchbacks.",
-              "duration": "2 weeks",
-              "price": 2800000,
-              "from": true
-            }
-          ]
-        },
-        "panel:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
-          "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
-        },
-        "electrical:prices": {
-          "items": [
-            {
-              "name": "Electrical fault finding",
-              "description": "First hour, credited to the repair.",
-              "duration": "1 hr",
-              "price": 45000,
-              "from": false
-            },
-            {
-              "name": "Battery",
-              "description": "Supplied and fitted, with a free test.",
-              "duration": "20 min",
-              "price": 145000,
-              "from": true
-            },
-            {
-              "name": "Alternator",
-              "description": "Rebuilt or replaced.",
-              "duration": "3 hrs",
-              "price": 220000,
-              "from": true
-            },
-            {
-              "name": "Starter motor",
-              "description": "Rebuilt or replaced.",
-              "duration": "3 hrs",
-              "price": 190000,
-              "from": true
-            },
-            {
-              "name": "Alarm & immobiliser",
-              "description": "Supplied and fitted, insurance approved.",
-              "duration": "3 hrs",
-              "price": 260000,
-              "from": true
-            },
-            {
-              "name": "Reverse camera",
-              "description": "Supplied and fitted.",
-              "duration": "2 hrs",
-              "price": 180000,
-              "from": true
-            }
-          ]
-        },
-        "electrical:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         },
         "insurance:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
+        },
+        "private:footer": {
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         },
         "work:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
+        },
+        "electrical:footer": {
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         },
         "about:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         },
         "faqs:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         },
         "quote:contact": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "072 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": ""
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za"
         },
         "quote:footer": {
-          "address": "8 Josiah Gumede Road, Pinetown",
-          "phone": "031 000 0054",
-          "whatsapp": "072 000 0054",
-          "email": "quotes@voltzpanel.co.za",
+          "address": "Korsten, Gqeberha",
+          "phone": "041 000 0734",
+          "whatsapp": "088 000 0734",
+          "email": "quotes@primebody.co.za",
           "hours": "Mon–Fri 07:30–17:00\nSat 08:00–12:00"
         }
       }
