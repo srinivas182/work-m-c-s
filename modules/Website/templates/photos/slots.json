@@ -3518,10 +3518,6 @@
     }
   },
   "rentals-management": {
-    "hero": {
-      "shows": "Your property manager (portrait)",
-      "search": "black businesswoman laptop coffee"
-    },
     "manager": {
       "shows": "Rentals manager (portrait)",
       "search": "black businesswoman walking coffee"

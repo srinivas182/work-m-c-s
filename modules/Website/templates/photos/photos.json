@@ -3508,13 +3508,6 @@
   },
   {
     "template": "rentals-management",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6000134/pexels-photo-6000134.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6000134/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "rentals-management",
     "slot": "manager",
     "link": "https://images.pexels.com/photos/6000131/pexels-photo-6000131.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6000131/",

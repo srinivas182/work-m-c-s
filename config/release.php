@@ -59,5 +59,6 @@ return [
         '1.0.0-rc.39' => ['website:install-templates'], // Sprints 133–134a: the 21 redesigned designs (stays, salons, food, trades, health, retail, car services), the two replaced ones retired, the solar calculator, takeaway order box and boutique sizes
         '1.0.0-rc.40' => ['website:install-templates'], // Sprint 135a: consultant & coach, advisory practice and agency redesigned (session, trust and showreel openings)
         '1.0.0-rc.41' => ['website:install-templates'], // Sprint 135b: attorneys, accounting & tax and business registration redesigned (counsel, plans and express openings); memberships strips and the coach's welcome video place
+        '1.0.0-rc.42' => ['website:install-templates'], // Sprint 135c: estate agency, new development and rentals redesigned (finder, launch and paths openings)
     ],
 ];

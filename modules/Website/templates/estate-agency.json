@@ -3,14 +3,14 @@
   "key": "estate-agency",
   "name": "Estate agency",
   "position": 1,
-  "description": "Signature search: an estate agency — a wide photo of a home with a property search resting on it, featured homes, selling with a free valuation, buying costs explained, suburb guides and the agents.",
+  "description": "An estate agency: a search card (buy or rent, area, beds, budget) beside a tall photo, featured homes, a free valuation in three questions, selling and buying explained, suburb guides and the agents.",
   "definition": {
     "branding": {
-      "primary": "#0B1F33",
-      "secondary": "#C9A227",
-      "font_pairing": "editorial",
-      "corners": "soft",
-      "style": "luxury"
+      "primary": "#1E3D2F",
+      "secondary": "#E9B44C",
+      "font_pairing": "brasserie",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -100,7 +100,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Find your place in Fourways.",
                 "text": "Homes to buy and rent in Fourways, Lonehill and Dainfern — with agents who live here, know every complex and tell you honestly what a home is worth.",
                 "primaryLabel": "Search homes",
@@ -109,19 +109,16 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/estate-agency/hero-1600.webp",
-                    "alt": "A modern home with a timber deck and a green lawn"
+                    "src": "/images/templates/estate-agency/front-1600.webp",
+                    "alt": "A contemporary home with a covered patio"
                   }
                 ],
                 "autoplay": false,
@@ -180,7 +177,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why sell with {{business}}",
+                "heading": "Why sell with Kaya",
                 "intro": "",
                 "items": [
                   {
@@ -209,7 +206,7 @@
               "version": 1,
               "props": {
                 "heading": "Agents who live where they sell",
-                "text": "Every Thula agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.",
+                "text": "Every Kaya agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.",
                 "image": "/images/templates/estate-agency/agent-1600.webp",
                 "imageAlt": "Our agent holding up the keys to a sold home",
                 "imageSide": "left",
@@ -226,24 +223,68 @@
               "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Last year",
+                "heading": "What you can count on",
                 "note": "",
                 "items": [
                   {
-                    "value": "186",
-                    "label": "homes sold"
+                    "value": "48 hrs",
+                    "label": "free written valuation"
                   },
                   {
-                    "value": "47 days",
-                    "label": "average time to sell"
+                    "value": "Sunday",
+                    "label": "show days"
                   },
                   {
-                    "value": "97%",
-                    "label": "of asking price achieved"
+                    "value": "1 agent",
+                    "label": "from listing to transfer"
                   },
                   {
-                    "value": "4.9",
-                    "label": "average Google rating"
+                    "value": "Bond",
+                    "label": "help at no cost"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "What’s your home worth?",
+                "intro": "Three quick questions — we’ll send a written valuation within 48 hours, free.",
+                "services": [
+                  {
+                    "name": "Sell my home"
+                  },
+                  {
+                    "name": "Rent it out"
+                  },
+                  {
+                    "name": "Just curious"
+                  }
+                ],
+                "detailsLabel": "Anything else we should know?",
+                "submitLabel": "Get my free valuation",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Address or complex",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Bedrooms",
+                    "type": "choice",
+                    "choices": "1, 2, 3, 4, 5+",
+                    "required": "no"
+                  },
+                  {
+                    "label": "When might you move?",
+                    "type": "choice",
+                    "choices": "Now, In 3–6 months, Not sure yet",
+                    "required": "no"
                   }
                 ]
               }
@@ -367,7 +408,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Homes for sale & to rent",
                 "text": "Every home we have on the market, newest first.",
                 "primaryLabel": "Search homes",
@@ -376,13 +417,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -485,7 +523,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Selling your home",
                 "text": "A realistic price, proper marketing and buyers who can afford it.",
                 "primaryLabel": "Get a free valuation",
@@ -494,13 +532,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -587,7 +622,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Buying a home",
                 "text": "From your first viewing to the day you get the keys.",
                 "primaryLabel": "Search homes",
@@ -596,13 +631,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -690,7 +722,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Area guides",
                 "text": "Schools, security and what homes really sell for, suburb by suburb.",
                 "primaryLabel": "Search homes",
@@ -699,13 +731,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -819,7 +848,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "Our agents",
                 "text": "Seven agents, each living in the suburb they sell.",
                 "primaryLabel": "Search homes",
@@ -828,13 +857,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -923,8 +949,8 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
-                "heading": "About {{business}}",
+                "layout": "finder",
+                "heading": "About Kaya",
                 "text": "An independent agency in Fourways since 2009.",
                 "primaryLabel": "Search homes",
                 "primaryHref": "/properties",
@@ -932,13 +958,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -957,7 +980,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "Thula means “quiet”. We started the agency because buying and selling a home shouldn’t be noisy — no pressure, no inflated valuations, just good advice from neighbours who know the market.",
+                "text": "Kaya means “quiet”. We started the agency because buying and selling a home shouldn’t be noisy — no pressure, no inflated valuations, just good advice from neighbours who know the market.",
                 "signature": "Lindiwe Dube, principal",
                 "linkLabel": "",
                 "linkHref": ""
@@ -1028,7 +1051,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "search",
+                "layout": "finder",
                 "heading": "FAQs",
                 "text": "Valuations, commission, bonds and transfer.",
                 "primaryLabel": "Search homes",
@@ -1037,13 +1060,10 @@
                 "secondaryHref": "/valuation",
                 "facts": [
                   {
-                    "text": "PPRA-registered agents"
-                  },
-                  {
                     "text": "Free valuation in 48 hours"
                   },
                   {
-                    "text": "Show days every Sunday"
+                    "text": "Agents who live where they sell"
                   }
                 ],
                 "images": [
@@ -1197,7 +1217,7 @@
       }
     ],
     "sample": {
-      "business": "Thula Properties",
+      "business": "Kaya Properties",
       "place": "Fourways",
       "blocks": {
         "home:featured": {
@@ -1283,7 +1303,7 @@
               "rating": 5
             },
             {
-              "quote": "As first-time buyers we didn’t know about transfer costs. Thula explained everything before we signed.",
+              "quote": "As first-time buyers we didn’t know about transfer costs. Kaya explained everything before we signed.",
               "name": "Kagiso & Mpho",
               "detail": "Bought in Fourways",
               "rating": 5
@@ -1301,7 +1321,7 @@
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "properties:all": {
@@ -1396,28 +1416,28 @@
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "sell:footer": {
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "buy:footer": {
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "areas:footer": {
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "agents:team": {
@@ -1446,21 +1466,21 @@
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "about:footer": {
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "faqs:footer": {
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         },
         "valuation:contact": {
@@ -1473,7 +1493,7 @@
           "address": "Shop 12, Fourways Crossing, Fourways",
           "phone": "011 000 0056",
           "whatsapp": "082 000 0056",
-          "email": "hello@thulaproperties.co.za",
+          "email": "hello@kayahomes.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
         }
       }

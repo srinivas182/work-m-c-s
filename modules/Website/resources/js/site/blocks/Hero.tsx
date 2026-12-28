@@ -47,7 +47,10 @@ export type HeroLayout =
   | 'showreel'
   | 'counsel'
   | 'plans'
-  | 'express';
+  | 'express'
+  | 'finder'
+  | 'paths'
+  | 'launch';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -124,6 +127,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   counsel: 1,
   plans: 1,
   express: 1,
+  finder: 1,
+  paths: 2,
+  launch: 1,
 };
 
 function AddPhotos({
@@ -1929,6 +1935,258 @@ function Express({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: 
 }
 
 /**
+ * Signature — finder (Sprint 135c): the estate agency's opening — the promise and a search card (buy or rent, area,
+ * bedrooms, budget) on the left that opens the listings with them chosen, a “Selling?” link to the valuation, and a
+ * tall photo on the right with the facts as chips (“Just sold in Lonehill”, “Agents who live here”).
+ */
+function Finder({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const field =
+    'min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 text-[var(--s-fg)]';
+  const label =
+    'grid gap-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase';
+  const id = useId();
+  return (
+    <section className="s-hero-finder overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)]">
+            {p.text}
+          </p>
+          <form
+            method="get"
+            action={site.editing ? undefined : p.primaryHref}
+            aria-label="Search properties"
+            className="mt-8 grid gap-3 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] p-4 shadow-xl shadow-black/5 sm:grid-cols-3 sm:p-5"
+          >
+            <fieldset className="sm:col-span-3">
+              <legend className="sr-only">I want to</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {['Buy', 'Rent'].map((d, i) => (
+                  <label key={d} className="relative">
+                    <input
+                      type="radio"
+                      name="deal"
+                      value={d}
+                      defaultChecked={i === 0}
+                      disabled={site.editing}
+                      className="peer sr-only"
+                      id={`${id}-${d}`}
+                    />
+                    <span className="grid min-h-11 place-items-center rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] font-semibold peer-checked:border-[var(--s-brand)] peer-checked:bg-[var(--s-brand)] peer-checked:text-[var(--s-on-brand)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--s-brand)]">
+                      {d}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className={label}>
+              Area
+              <input
+                type="text"
+                name="area"
+                placeholder="e.g. Lonehill"
+                className={field}
+                disabled={site.editing}
+              />
+            </label>
+            <label className={label}>
+              Bedrooms
+              <select name="beds" className={field} defaultValue="" disabled={site.editing}>
+                <option value="">Any</option>
+                {['1+', '2+', '3+', '4+'].map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={label}>
+              Budget
+              <select name="budget" className={field} defaultValue="" disabled={site.editing}>
+                <option value="">Any</option>
+                {['R1.5m', 'R2.5m', 'R4m', 'R6m+'].map((b) => (
+                  <option key={b} value={b}>
+                    Up to {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="submit"
+              disabled={site.editing}
+              className="s-btn min-h-12 rounded-[calc(var(--s-radius)*0.6)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)] sm:col-span-3"
+            >
+              {p.primaryLabel || 'Search homes'}
+            </button>
+          </form>
+          {p.secondaryLabel && (
+            <a
+              href={site.editing ? undefined : p.secondaryHref}
+              className="s-link-arrow s-btn mt-5 inline-flex min-h-12 items-center gap-3 font-semibold text-[var(--s-fg)]"
+            >
+              {p.secondaryLabel}
+              <span aria-hidden className="s-arrow">
+                →
+              </span>
+            </a>
+          )}
+        </div>
+        <div className="relative mx-auto w-full max-w-[520px]">
+          {heroImg(
+            photo,
+            'aspect-[4/5] w-full rounded-[calc(var(--s-radius)*1.6)] object-cover',
+            '(min-width: 1024px) 42vw, 92vw',
+          )}
+          {p.facts[0]?.text && (
+            <p className="s-care-card absolute top-5 -left-3 sm:-left-8">{p.facts[0]?.text}</p>
+          )}
+          {p.facts[1]?.text && (
+            <p className="s-care-card absolute -right-3 bottom-6 sm:-right-6">{p.facts[1]?.text}</p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — paths (Sprint 135c): the rental agency's opening — the promise, then two big photo cards side by side:
+ * the main button (“I'm a landlord”) and the second link (“I'm looking to rent”), each a door into its own journey;
+ * the facts sit beneath as reassurance.
+ */
+function Paths({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const doors = [
+    { label: p.primaryLabel, href: p.primaryHref, photo: photos[0] },
+    { label: p.secondaryLabel, href: p.secondaryHref, photo: photos[1] },
+  ].filter((d) => d.label);
+  return (
+    <section className="s-hero-paths px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+        </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6">
+          {doors.map((d, i) => (
+            <li key={i}>
+              <a
+                href={site.editing ? undefined : d.href}
+                className="group relative block overflow-hidden rounded-[calc(var(--s-radius)*1.5)]"
+              >
+                {heroImg(
+                  d.photo,
+                  'aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]',
+                  '(min-width: 640px) 46vw, 92vw',
+                  2,
+                )}
+                <span
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-8">
+                  <span className="font-[family-name:var(--s-font-display)] text-2xl font-semibold sm:text-3xl">
+                    {d.label}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-xl text-neutral-950 transition group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {p.facts.length > 0 && (
+          <ul
+            aria-label="Quick facts"
+            className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold"
+          >
+            {p.facts.map((f, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span aria-hidden className="text-[var(--s-brand-text)]">
+                  ✓
+                </span>
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — launch (Sprint 135c): the new development's opening — the name and promise over a wide photo, the
+ * buttons, and beneath it a row of tiles for each unit type (the facts: “Studios”, “1-bedroom”…) that open the units
+ * page with that type chosen — like a launch brochure's cover.
+ */
+function Launch({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-launch px-3 pt-3 pb-14 sm:px-5 sm:pt-5 sm:pb-20">
+      <div className="relative isolate overflow-hidden rounded-[calc(var(--s-radius)*1.5)] text-white">
+        {heroImg(photo, 'absolute inset-0 -z-20 size-full object-cover', '100vw')}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/35 to-black/10"
+        />
+        <div className="mx-auto flex min-h-[520px] max-w-6xl flex-col justify-end px-5 pt-24 pb-12 sm:min-h-[min(calc(100svh-12rem),680px)] sm:px-8 sm:pb-16">
+          <Kicker className="text-white">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 max-w-4xl text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">{p.text}</p>
+          <SignatureActions p={p} site={site} onPhoto />
+        </div>
+      </div>
+      {p.facts.length > 0 && (
+        <nav
+          aria-label={p.factsLabel || 'Choose a unit'}
+          className="relative z-10 mx-auto -mt-8 max-w-5xl px-2 sm:px-6"
+        >
+          <ul
+            className={`grid gap-2 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-2 shadow-2xl shadow-black/10 sm:gap-3 sm:p-3 ${LAUNCH_COLS[Math.min(p.facts.length, 4)] ?? ''}`}
+          >
+            {p.facts.map((f, i) => (
+              <li key={i}>
+                <a
+                  href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                  className="group flex min-h-16 items-center justify-between gap-3 rounded-[calc(var(--s-radius)*0.7)] px-4 py-3 transition hover:bg-[var(--s-brand-softer)]"
+                >
+                  <span className="grid">
+                    <span className="font-semibold">{f.text}</span>
+                    <span className="text-xs text-[var(--s-fg-muted)]">
+                      {p.factsLabel || 'See plans & prices'}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="text-[var(--s-brand-text)] transition group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </section>
+  );
+}
+
+const LAUNCH_COLS: Record<number, string> = {
+  2: 'grid-cols-2',
+  3: 'grid-cols-2 sm:grid-cols-3',
+  4: 'grid-cols-2 lg:grid-cols-4',
+};
+
+/**
  * “Delivery or collect?” (Sprint 134a): the takeaway's first question, with the street or suburb, opening the menu
  * (?mode=&address=) — a plain GET form; checkout starts with both chosen.
  */
@@ -2772,6 +3030,21 @@ export const Hero: BlockDefinition<HeroProps> = {
           label: 'Signature — words beside a photo, with three numbered steps across the foot',
         },
         {
+          value: 'finder',
+          label:
+            'Signature — a property search card (buy or rent, area, beds, budget) beside a tall photo',
+        },
+        {
+          value: 'paths',
+          label:
+            'Signature — two big photo cards: the main button and the second link (landlords / tenants)',
+        },
+        {
+          value: 'launch',
+          label:
+            'Signature — a launch: the name over a wide photo, with tiles for each choice beneath (developments)',
+        },
+        {
           value: 'coast',
           label: 'Signature — words with a booking card beside two photos (self-catering units)',
         },
@@ -2902,6 +3175,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'counsel') return <Counsel p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'plans') return <Plans p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'express') return <Express p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'finder') return <Finder p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'paths') return <Paths p={p} site={site} photos={photos} />;
+    if (p.layout === 'launch') return <Launch p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

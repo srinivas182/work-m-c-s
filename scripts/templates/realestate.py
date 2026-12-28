@@ -1,4 +1,8 @@
-"""Real estate — Signature (Sprint 56): estate agency, new development, rentals & property management.
+"""Real estate — Sprint 135c redesign (first built in Sprint 56): estate agency, new development, rentals & management.
+
+Sprint 135c: new openings — finder (a search card beside a tall photo), launch (the development over a wide photo with
+unit tiles) and paths (landlord and tenant doors) — new colours and type, a three-question valuation on the agency home,
+and no invented portfolio figures (homes sold, percentages, ratings) in what owners start with.
 
 Judged against the ThemeForest real-estate leaders (Houzez, RealHomes, WP Residence, Homeo): a big search bar over a
 photo, featured listings in cards, agents, a mortgage calculator and testimonials. Their weaknesses for our market:
@@ -13,17 +17,17 @@ from lib import *
 
 # ───────────────────────── Estate agency — Signature search ─────────────────────────
 t = T('real-estate', 'estate-agency', 'Estate agency', 1,
-      'Signature search: an estate agency — a wide photo of a home with a property search resting on it, featured homes, '
-      'selling with a free valuation, buying costs explained, suburb guides and the agents.',
-      '#0B1F33', '#C9A227', 'editorial', 'soft')
-t.branding['style'] = 'luxury'
+      'An estate agency: a search card (buy or rent, area, beds, budget) beside a tall photo, featured homes, a free '
+      'valuation in three questions, selling and buying explained, suburb guides and the agents.',
+      '#1E3D2F', '#E9B44C', 'brasserie', 'round')
+t.branding['style'] = 'minimal'
 t.signature = True
 t.footer_layout = 'signature'
 t.footer_text = 'Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price.'
 t.button = ('Free valuation', '/valuation')
-t.sample('Thula Properties', 'Fourways')
+t.sample('Kaya Properties', 'Fourways')
 t.footer_contact = dict(address='Shop 12, Fourways Crossing, Fourways', phone='011 000 0056', whatsapp='082 000 0056',
-                        email='hello@thulaproperties.co.za', hours='Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00')
+                        email='hello@kayahomes.co.za', hours='Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00')
 a_hero = t.img('hero', 'A modern home with a timber deck and a green lawn', 'A home for sale (landscape)', 'modern house deck lawn', 'house')
 a_side = t.img('side', 'A modern home seen across its garden', 'A home for sale (landscape)', 'modern dark house garden', 'house')
 a_lawn = t.img('lawn', 'A family home with a wide lawn and trees', 'A family home (landscape)', 'modern house lawn trees', 'house')
@@ -47,25 +51,28 @@ LISTED = [
     ('Two-bedroom garden apartment, pets allowed', a_kitchen, 'rent', 14500, 'Broadacres', 2, 2, 1, 96, 'available'),
     ('Five-bedroom family home on a large stand', a_side, 'sale', 6800000, 'Dainfern Valley', 5, 5, 4, 610, 'available'),
 ]
-FACTS_A = ('PPRA-registered agents', 'Free valuation in 48 hours', 'Show days every Sunday')
+FACTS_A = ('Free valuation in 48 hours', 'Agents who live where they sell')
 t.page('home', 'Home', [
-    sig(hero('search', 'Find your place in Fourways.', 'Homes to buy and rent in Fourways, Lonehill and Dainfern — with agents who live here, know every complex and tell you honestly what a home is worth.',
-             ('Search homes', '/properties'), ('Selling? Get a free valuation', '/valuation'), [a_hero], facts=FACTS_A),
+    sig(hero('finder', 'Find your place in Fourways.', 'Homes to buy and rent in Fourways, Lonehill and Dainfern — with agents who live here, know every complex and tell you honestly what a home is worth.',
+             ('Search homes', '/properties'), ('Selling? Get a free valuation', '/valuation'), [a_front], facts=FACTS_A),
         kicker='Estate agency · Fourways'),
     marquee('suburbs', ['Fourways', 'Lonehill', 'Dainfern', 'Broadacres', 'Craigavon', 'Cedar Lakes', 'Douglasdale', 'Riversands']),
     sig(homes(t, 'home', 'featured', 'Featured homes', LISTED, intro='New this week, and the homes buyers are asking about.', button=('All properties', '/properties')),
         layout='feature', kicker='For sale & to rent'),
-    sig(features('why', 'Why sell with Thula', [('star', 'Priced right', 'A valuation from recent sales in your complex, not a guess.'),
+    sig(features('why', 'Why sell with Kaya', [('star', 'Priced right', 'A valuation from recent sales in your complex, not a guess.'),
                                                 ('camera', 'Marketed properly', 'Professional photos, a video walk-through and every portal.'),
                                                 ('users', 'Buyers ready to go', 'Bond pre-approved buyers on our list, waiting.')]), layout='numbered', kicker='Selling'),
-    sig(image_text('agents', 'Agents who live where they sell', 'Every Thula agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.', a_agent, side='left',
+    sig(image_text('agents', 'Agents who live where they sell', 'Every Kaya agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.', a_agent, side='left',
                    button=('Meet the agents', '/agents')),
         layout='overlap', kicker='The team', image2=a_keys['src'], image2Alt=a_keys['alt']),
-    stats('numbers', 'Last year', [('186', 'homes sold'), ('47 days', 'average time to sell'), ('97%', 'of asking price achieved'), ('4.9', 'average Google rating')]),
+    stats('numbers', 'What you can count on', [('48 hrs', 'free written valuation'), ('Sunday', 'show days'), ('1 agent', 'from listing to transfer'), ('Bond', 'help at no cost')]),
+    quote('What’s your home worth?', 'Three quick questions — we’ll send a written valuation within 48 hours, free.', ['Sell my home', 'Rent it out', 'Just curious'],
+          questions=[('Address or complex', 'short', '', 'yes'), ('Bedrooms', 'choice', ['1', '2', '3', '4', '5+'], 'no'), ('When might you move?', 'choice', ['Now', 'In 3–6 months', 'Not sure yet'], 'no')],
+          details='Anything else we should know?', submit='Get my free valuation'),
     steps('sell', 'Selling with us', [('Valuation', 'Free, written, within 48 hours.'), ('Marketing', 'Photos, video, portals and show days.'),
                                       ('Offers', 'Checked for bond approval before you sign.'), ('Transfer', 'We work with your conveyancer to the end.')]),
     sig(said(t, 'home', 'Clients say', [('Sold in three weeks at 98% of the asking price. Lindiwe was straight with us from day one.', 'The Naidoo family', 'Sold in Lonehill', 5),
-                                        ('As first-time buyers we didn’t know about transfer costs. Thula explained everything before we signed.', 'Kagiso & Mpho', 'Bought in Fourways', 5),
+                                        ('As first-time buyers we didn’t know about transfer costs. Kaya explained everything before we signed.', 'Kagiso & Mpho', 'Bought in Fourways', 5),
                                         ('They found us a pet-friendly rental in a week. Rare in this area.', 'Ayesha M.', 'Rented in Broadacres', 5)]), layout='spotlight', kicker='Reviews'),
     sig(faq('faq', 'Questions', [('What does a valuation cost?', 'Nothing. It’s free and there’s no obligation to sell with us.'),
                                  ('What is your commission?', 'Agreed in writing before we start — we’ll show you exactly what you’ll receive after costs.'),
@@ -73,11 +80,11 @@ t.page('home', 'Home', [
         layout='split', kicker='Good to know', intro='Valuations, commission and bonds.', linkLabel='All questions', linkHref='/faqs'),
     sig(cta('valuation', 'What’s your home worth?', 'A free written valuation within 48 hours.', 'Get a free valuation', '/valuation'),
         layout='photo', kicker='Selling', image=a_pergola['src'], imageAlt=a_pergola['alt']),
-], seo_title='Estate agents in Fourways, Lonehill and Dainfern — Thula Properties', seo_description='Homes to buy and rent in Fourways, Lonehill and Dainfern. PPRA-registered agents, a free valuation within 48 hours and honest advice on price.')
+], seo_title='Estate agents in Fourways, Lonehill and Dainfern — Kaya Properties', seo_description='Homes to buy and rent in Fourways, Lonehill and Dainfern. PPRA-registered agents, a free valuation within 48 hours and honest advice on price.')
 
 
 def ea_hero(heading, text, photo, button=('Search homes', '/properties')):
-    return sig(hero('search', heading, text, button, ('Selling? Get a free valuation', '/valuation'), images=[photo], facts=FACTS_A), kicker='Thula Properties')
+    return sig(hero('finder', heading, text, button, ('Selling? Get a free valuation', '/valuation'), images=[photo], facts=FACTS_A), kicker='Kaya Properties')
 
 
 t.page('properties', 'Properties', [
@@ -120,8 +127,8 @@ t.page('agents', 'Agents', [
 ])
 
 t.page('about', 'About', [
-    ea_hero('About Thula', 'An independent agency in Fourways since 2009.', a_pergola),
-    statement('story', 'Our story', 'Thula means “quiet”. We started the agency because buying and selling a home shouldn’t be noisy — no pressure, no inflated valuations, just good advice from neighbours who know the market.',
+    ea_hero('About Kaya', 'An independent agency in Fourways since 2009.', a_pergola),
+    statement('story', 'Our story', 'Kaya means “quiet”. We started the agency because buying and selling a home shouldn’t be noisy — no pressure, no inflated valuations, just good advice from neighbours who know the market.',
               signature='Lindiwe Dube, principal'),
     gallery('sold', 'Recently sold', [a_sold, a_hero, a_side, a_front]),
 ])
@@ -145,9 +152,9 @@ t.write()
 
 # ───────────────────────── New development — Signature runway ─────────────────────────
 t = T('real-estate', 'property-development', 'New development', 2,
-      'Signature runway: one new development — its name huge over three staggered photos, the unit types with prices, '
-      'finishes, location, how to buy (no transfer duty), building progress and a show-unit booking.',
-      '#9A3412', '#E7C9A9', 'atelier', 'square')
+      'One new development: a launch opening — the name over a wide photo with a tile for each unit type — the units with '
+      'prices, finishes, location, how to buy (no transfer duty), building progress and a show-unit booking.',
+      '#22313F', '#E8A87C', 'banquet', 'soft')
 t.branding['style'] = 'luxury'
 t.signature = True
 t.footer_layout = 'centered'
@@ -177,20 +184,22 @@ UNITS = [
     ('Type C — three bedrooms, two bathrooms, garden', d_dining, 'sale', 1895000, 'Ground floor, Block D', 3, 2, 2, 98, 'under-offer'),
     ('Type D — two-bedroom penthouse with a roof terrace', d_kitchen, 'sale', 2395000, 'Top floor, every block', 2, 2, 2, 110, 'available'),
 ]
-FACTS_D = ('No transfer duty', 'Occupation from March 2027', '10% deposit, rest on transfer')
+FACTS_D = ('1-bedroom', '2-bedroom', '3-bedroom', 'Penthouse')
 t.page('home', 'Home', [
-    sig(hero('runway', 'Mvelo Park', 'One, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre to every unit, solar backup for common areas and a park at the centre. From R1.095m, no transfer duty.',
-             ('Register interest', '/register'), ('See the units', '/units'), [d_tour, d_lounge, d_kitchen], facts=FACTS_D),
-        kicker='New development · Linbro Park'),
+    sig(hero('launch', 'Mvelo Park', 'One, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre to every unit, solar backup for common areas and a park at the centre. No transfer duty.',
+             ('Register interest', '/register'), ('Book a show-unit visit', '/show-unit'), [d_open], facts=FACTS_D),
+        kicker='New development · Linbro Park', factsLabel='See plans & prices'),
     marquee('features', ['No transfer duty', 'Fibre to every unit', 'Solar backup', 'Pet friendly', 'Clubhouse & gym', 'Park & play area', '24-hour security']),
-    sig(homes(t, 'home', 'units', 'Choose your unit', UNITS, intro='186 apartments in four blocks. 42% sold.', button=('Compare all units', '/units'), detail='/register'),
+    sig(homes(t, 'home', 'units', 'Choose your unit', UNITS, intro='Four unit types. Prices include VAT, so there’s no transfer duty.', button=('Compare all units', '/units'), detail='/register'),
         layout='rows', kicker='The units'),
     sig(features('life', 'Life at Mvelo Park', [('leaf', 'A park at the heart', 'A hectare of lawn, trees and a play area.'), ('check', 'Power that stays on', 'Solar backup for lifts, lights, gate and pumps.'),
                                                 ('shield', 'Secure and pet friendly', 'Biometric access, 24-hour guards, dogs welcome.')]), layout='numbered', kicker='The development'),
     sig(image_text('buy', 'Buying off-plan, made simple', 'Reserve your unit with a refundable R10,000, apply for your bond through our bond originator, and pay a 10% deposit into the attorney’s trust account — where it earns interest for you until transfer. No transfer duty, and no payments to the developer until it’s registered.', d_plans, side='left',
                    button=('How to buy', '/how-to-buy')),
         layout='overlap', kicker='How to buy', image2=d_couple['src'], image2Alt=d_couple['alt']),
-    stats('numbers', 'Today', [('186', 'apartments'), ('42%', 'sold'), ('Mar 2027', 'first occupation'), ('10 min', 'to Sandton')]),
+    stats('numbers', 'At a glance', [('4', 'blocks around a park'), ('No', 'transfer duty'), ('10%', 'deposit, held in trust'), ('10 min', 'to Sandton')]),
+    steps('progress', 'Building progress', [('Foundations', 'All four blocks — done.'), ('Structure', 'Blocks A and B topped out.'), ('Finishes', 'Block A kitchens and floors going in.'), ('Handover', 'Block A first, then B, C and D.')],
+          intro='Updated on the first of every month, with photos.'),
     sig(gallery('show', 'The show unit', [d_lounge, d_kitchen, d_bed, d_bath, d_open, d_dining]), layout='editorial', kicker='Show unit', linkLabel='Book a viewing', linkHref='/show-unit'),
     sig(said(t, 'home', 'Buyers say', [('We bought off-plan for the first time. The sales team explained every step and our deposit earned interest.', 'Tumi & Lerato', 'Type B, Block A', 5),
                                        ('No transfer duty made it possible for us to buy now instead of in three years.', 'Sipho K.', 'Type A, Block C', 5),
@@ -205,7 +214,7 @@ t.page('home', 'Home', [
 
 
 def dv_hero(heading, text, photos, button=('Register interest', '/register')):
-    return sig(hero('runway', heading, text, button, ('See the units', '/units'), images=photos, facts=FACTS_D), kicker='Mvelo Park Residences')
+    return sig(hero('launch', heading, text, button, ('Book a show-unit visit', '/show-unit'), images=photos[:1], facts=FACTS_D), kicker='Mvelo Park Residences', factsLabel='See plans & prices')
 
 
 t.page('units', 'Units & prices', [
@@ -267,9 +276,9 @@ t.write()
 
 # ───────────────────────── Rentals & property management — Signature practice ─────────────────────────
 t = T('real-estate', 'rentals-management', 'Rentals & property management', 3,
-      'Signature practice: a rental agency — words beside a landlord’s card of facts, homes to rent, management plans '
-      'and fees, what tenants need to apply, maintenance and an application form.',
-      '#BE123C', '#FDBA74', 'modern', 'round')
+      'A rental agency: two doors in the opening — “I’m a landlord” and “I’m looking to rent” — homes to rent, management '
+      'plans and fees, what landlords get each month, what tenants need to apply, maintenance and an application form.',
+      '#3B2F63', '#F4B860', 'homely', 'round')
 t.branding['style'] = 'minimal'
 t.signature = True
 t.footer_layout = 'columns'
@@ -278,7 +287,6 @@ t.button = ('List your property', '/landlords')
 t.sample('Keystone Rentals', 'Hatfield')
 t.footer_contact = dict(address='1084 Burnett Street, Hatfield, Pretoria', phone='012 000 0156', whatsapp='084 000 0056',
                         email='rentals@keystonerentals.co.za', hours='Mon–Fri 08:00–17:00\nSat 09:00–12:00')
-k_hero = t.img('hero', 'Our property manager working on her laptop outside the office', 'Your property manager (portrait)', 'black businesswoman laptop coffee', 'user')
 k_manager = t.img('manager', 'Our rentals manager on her way to a viewing', 'Rentals manager (portrait)', 'black businesswoman walking coffee', 'user')
 k_call = t.img('call', 'Taking a tenant’s call at her desk', 'On the phone (portrait)', 'businesswoman phone laptop', 'phone')
 k_bench = t.img('bench', 'Catching up on applications between viewings', 'Applications (landscape)', 'businesswoman laptop outdoor', 'file-text')
@@ -301,8 +309,8 @@ RENTALS = [
 ]
 FACTS_K = ('Management from 8% of rent', 'Tenants credit-checked and vetted', 'Rent in your account by the 3rd')
 t.page('home', 'Home', [
-    sig(hero('practice', 'Rent with confidence.', 'Homes to rent in Hatfield, Brooklyn and Pretoria East — and, for landlords, full management: vetted tenants, rent paid on time, inspections and repairs handled.',
-             ('List your property', '/landlords'), ('Homes to rent', '/to-rent'), [k_hero], facts=FACTS_K),
+    sig(hero('paths', 'Rent with confidence.', 'Homes to rent in Hatfield, Brooklyn and Pretoria East — and, for landlords, full management: vetted tenants, rent paid on time, inspections and repairs handled.',
+             ('I’m a landlord', '/landlords'), ('I’m looking to rent', '/to-rent'), [k_street, k_open], facts=FACTS_K),
         kicker='Rentals & management · Pretoria'),
     marquee('areas', ['Hatfield', 'Brooklyn', 'Menlo Park', 'Lynnwood', 'Garsfontein', 'Faerie Glen', 'Arcadia', 'Waterkloof']),
     sig(homes(t, 'home', 'to-rent', 'Homes to rent', RENTALS, intro='Available now and next month.', button=('All rentals', '/to-rent'), detail='/apply'),
@@ -317,7 +325,7 @@ t.page('home', 'Home', [
     sig(image_text('manager', 'One manager who knows your property', 'Every property has a named manager — not a call centre. She knows your tenant, your plumber and your lease, and sends you photos after every inspection.', k_manager, side='right',
                    button=('Management fees', '/fees')),
         layout='overlap', kicker='Your manager', image2=k_call['src'], image2Alt=k_call['alt']),
-    stats('numbers', 'Our portfolio', [('640', 'homes managed'), ('98.6%', 'rent collected on time'), ('11 days', 'average to find a tenant'), ('4.8', 'average Google rating')]),
+    steps('month', 'What landlords get every month', [('Rent paid', 'In your account by the 3rd.'), ('A statement', 'Rent, fees and repairs, line by line.'), ('Repairs handled', 'Quotes approved by you, with photos.'), ('Inspections', 'Every six months, with a photo report.')]),
     sig(said(t, 'home', 'Landlords and tenants say', [('Three years, two tenants, and I’ve never had to chase rent once.', 'Mr Pretorius', 'Landlord, Menlo Park', 5),
                                                       ('The application took a day and they explained the lease line by line.', 'Refilwe K.', 'Tenant, Hatfield', 5),
                                                       ('A burst geyser on a Sunday — fixed by Monday lunchtime, and I got the photos.', 'Dr Moodley', 'Landlord, Brooklyn', 5)]), layout='spotlight', kicker='Reviews'),
@@ -325,13 +333,13 @@ t.page('home', 'Home', [
                                  ('Who holds the deposit?', 'We do, in an interest-bearing trust account, as the Rental Housing Act requires.'),
                                  ('What do tenants need to apply?', 'ID, three months’ payslips and bank statements, and a previous landlord’s reference.')]),
         layout='split', kicker='Good to know', intro='Fees, deposits and applications.', linkLabel='All questions', linkHref='/faqs'),
-    sig(cta('list', 'Let us find your next tenant.', 'A free rental valuation and a tenant in about 11 days.', 'List your property', '/landlords'),
+    sig(cta('list', 'Let us find your next tenant.', 'A free rental valuation, and your property advertised within a week.', 'List your property', '/landlords'),
         layout='photo', kicker='Landlords', image=k_sofa['src'], imageAlt=k_sofa['alt']),
 ], seo_title='Rentals and property management in Pretoria — Keystone Rentals', seo_description='Homes to rent in Hatfield, Brooklyn and Pretoria East, and full property management for landlords from 8% — vetted tenants, rent paid on time and repairs handled.')
 
 
 def km_hero(heading, text, photo, button=('List your property', '/landlords')):
-    return sig(hero('practice', heading, text, button, ('Homes to rent', '/to-rent'), images=[photo], facts=FACTS_K), kicker='Keystone Rentals')
+    return sig(hero('paths', heading, text, ('I’m a landlord', '/landlords'), ('I’m looking to rent', '/to-rent'), images=[photo, k_open if photo is not k_open else k_lounge], facts=FACTS_K), kicker='Keystone Rentals')
 
 
 t.page('to-rent', 'To rent', [
