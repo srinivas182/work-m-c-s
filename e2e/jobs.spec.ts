@@ -12,7 +12,7 @@ test('a workshop job: quote, the customer approves part of it on their link, and
   test.setTimeout(150_000);
   const handle = await signUpBusiness(page, testInfo, 'jobs', {
     category: 'Car mechanics',
-    design: 'Workshop & service centre',
+    design: 'Mechanic & car service', // Sprint 133g: the rebuilt workshop design
   });
 
   // Jobs are on for a workshop: it's in the menu.
