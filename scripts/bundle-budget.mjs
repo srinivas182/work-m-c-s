@@ -19,7 +19,7 @@ const HEAVY = {
     'Website/resources/js/pages/Preview.tsx': 58,
     'Website/resources/js/pages/TemplatePreview.tsx': 58,
     // Sprint 80: Easy edit draws the whole website with every section type, like Preview, plus its forms.
-    'Website/resources/js/pages/EasyEdit.tsx': 68,
+    'Website/resources/js/pages/EasyEdit.tsx': 70, // 137: Pick a hook and the headline test card
 };
 // Sprint 135–136: +2 KB (previews and Easy edit) for nine more hero layouts (session, trust, showreel, counsel, plans, express,
 // finder, launch, paths) and the page backgrounds — previews only, never the back office's first load.
