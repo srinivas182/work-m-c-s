@@ -13,11 +13,11 @@ import { gzipSync } from 'node:zlib';
 const FIRST_LOAD_KB = 225; // a ceiling that only comes down (target 170)
 const PAGE_KB = 60;
 const HEAVY = {
-    'Website/resources/js/pages/Editor.tsx': 216,
+    'Website/resources/js/pages/Editor.tsx': 218, // 143: the instant estimate block
     'Website/resources/js/pages/Branding.tsx': 80,
     'Platform/resources/js/pages/DesignSystem.tsx': 80,
-    'Website/resources/js/pages/Preview.tsx': 58,
-    'Website/resources/js/pages/TemplatePreview.tsx': 58,
+    'Website/resources/js/pages/Preview.tsx': 59, // 143: the instant estimate block
+    'Website/resources/js/pages/TemplatePreview.tsx': 59,
     // Sprint 80: Easy edit draws the whole website with every section type, like Preview, plus its forms.
     'Website/resources/js/pages/EasyEdit.tsx': 70, // 137: Pick a hook and the headline test card
 };

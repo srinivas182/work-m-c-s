@@ -155,6 +155,7 @@ export function rewriteLinks(
 const PREVIEW_ISLANDS = new Set([
   'booking',
   'savings', // 134a: the solar savings calculator
+  'estimate', // 143: the instant estimate
   'lightbox',
   'before-after',
   'map',

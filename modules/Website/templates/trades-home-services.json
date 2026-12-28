@@ -10,8 +10,8 @@
       "secondary": "#F59E0B",
       "font_pairing": "bold",
       "corners": "round",
-      "style": "minimal",
-      "ground": "stone"
+      "ground": "stone",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -326,6 +326,47 @@
                 "areas": [],
                 "note": "Outside these areas? Ask — we often still help.",
                 "mapQuery": ""
+              }
+            },
+            {
+              "id": "estimate",
+              "type": "Estimate",
+              "version": 1,
+              "props": {
+                "heading": "What will it cost?",
+                "intro": "Pick the job for a price straight away — then send it to us and we confirm a time.",
+                "items": [
+                  {
+                    "name": "Call-out (first 30 min)",
+                    "price": 0
+                  },
+                  {
+                    "name": "Blocked drain",
+                    "price": 0
+                  },
+                  {
+                    "name": "Electrical COC",
+                    "price": 0
+                  },
+                  {
+                    "name": "Geyser replacement (150 L)",
+                    "price": 0
+                  }
+                ],
+                "unit": "",
+                "extras": [
+                  {
+                    "name": "After hours (nights, weekends)",
+                    "price": 0
+                  },
+                  {
+                    "name": "Each extra hour of labour",
+                    "price": 0
+                  }
+                ],
+                "note": "An estimate from our usual prices. We confirm the exact price before we start.",
+                "ctaLabel": "Send me this quote",
+                "ctaHref": "/booking"
               }
             },
             {
@@ -1305,6 +1346,36 @@
             },
             {
               "name": "Mooikloof"
+            }
+          ]
+        },
+        "home:estimate": {
+          "items": [
+            {
+              "name": "Call-out (first 30 min)",
+              "price": 45000
+            },
+            {
+              "name": "Blocked drain",
+              "price": 85000
+            },
+            {
+              "name": "Electrical COC",
+              "price": 120000
+            },
+            {
+              "name": "Geyser replacement (150 L)",
+              "price": 690000
+            }
+          ],
+          "extras": [
+            {
+              "name": "After hours (nights, weekends)",
+              "price": 30000
+            },
+            {
+              "name": "Each extra hour of labour",
+              "price": 38000
             }
           ]
         },

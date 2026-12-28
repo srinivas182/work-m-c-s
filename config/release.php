@@ -61,5 +61,6 @@ return [
         '1.0.0-rc.41' => ['website:install-templates'], // Sprint 135b: attorneys, accounting & tax and business registration redesigned (counsel, plans and express openings); memberships strips and the coach's welcome video place
         '1.0.0-rc.42' => ['website:install-templates'], // Sprint 135c: estate agency, new development and rentals redesigned (finder, launch and paths openings)
         '1.0.0-rc.43' => ['website:install-templates'], // Sprint 136: each redesigned design gets its own page background (sage, sky, butter…)
+        '1.0.0-rc.44' => ['website:install-templates'], // Sprint 143: the instant estimate on the home-services design
     ],
 ];

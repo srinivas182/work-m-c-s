@@ -79,6 +79,9 @@ t.page('home', 'Home', [
     sig(where(t, 'home', 'Do we come to you?', 'We cover Pretoria East and surrounds — usually within the hour.',
               ['Garsfontein', 'Faerie Glen', 'Moreleta Park', 'Lynnwood', 'Menlo Park', 'Waterkloof', 'Silver Lakes', 'Mooikloof'],
               note='Outside these areas? Ask — we often still help.')),
+    estimate(t, 'home', 'estimate', 'What will it cost?', [('Call-out (first 30 min)', 450), ('Blocked drain', 850), ('Electrical COC', 1200), ('Geyser replacement (150 L)', 6900)],
+             extras=[('After hours (nights, weekends)', 300), ('Each extra hour of labour', 380)],
+             intro='Pick the job for a price straight away — then send it to us and we confirm a time.'),  # 143
     sig(said(t, 'home', 'Customers say', [
         ('Geyser burst at 23:00 — they were here before midnight and it was fixed by two.', 'Thabo M.', 'Garsfontein · Emergency', 5),
         ('The quote came on WhatsApp before they started, and that’s what I paid.', 'Annelie K.', 'Faerie Glen · Blocked drain', 5),
