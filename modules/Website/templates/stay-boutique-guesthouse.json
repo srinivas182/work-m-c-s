@@ -10,6 +10,7 @@
       "secondary": "#C9A96E",
       "font_pairing": "elegant",
       "corners": "soft",
+      "ground": "sage",
       "style": "luxury"
     },
     "menus": {
@@ -123,8 +124,8 @@
               "version": 2,
               "props": {
                 "layout": "host",
-                "heading": "Six quiet rooms, breakfast under the fig tree.",
-                "text": "A restored 1920s farmhouse a short walk from town. Wake to birdsong, swim before lunch, and let us book your wine tastings.",
+                "heading": "Stellenbosch’s quietest weekend away.",
+                "text": "Six rooms in a restored 1920s farmhouse, breakfast under the fig tree and a pool for the afternoon. Book direct and we’ll reserve your wine tastings — free.",
                 "primaryLabel": "Check availability",
                 "primaryHref": "/booking",
                 "secondaryLabel": "See the rooms",
@@ -395,8 +396,8 @@
                 "buttonHref": "/booking",
                 "layout": "photo",
                 "kicker": "Book direct",
-                "image": "/images/templates/stay-boutique-guesthouse/pool-1600.webp",
-                "imageAlt": "The pool with the mountains beyond",
+                "image": "/images/templates/stay-boutique-guesthouse/entrance-1600.webp",
+                "imageAlt": "Benches at the arched entrance of an old wine estate",
                 "secondaryLabel": "Ask a question",
                 "secondaryHref": "/booking"
               }

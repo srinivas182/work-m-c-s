@@ -86,8 +86,8 @@ DAYS = [
 t.page('home', 'Home', [
     promo('promo', 'Winter special: stay four nights, pay for three — May to August.', 'Check dates', '/booking'),
     stay_hero(t, 'lodge', 'Greater Kruger · 8 suites · Fully inclusive', 'Wake up to elephants at the waterhole.',
-              'Eight thatched suites on a private reserve. Two game drives a day, dinner under the stars, and nothing to plan but your next sundowner.',
-              [hero_a], A_FACTS),
+              'Eight thatched suites on a private reserve, with every meal, drink and game drive included. Book direct for our best rate — the four-nights-for-three winter special is on now.',
+              [hero_a], A_FACTS, ('Check availability', '/booking'), ('See the suites', '/suites')),
     statement('welcome', 'Welcome', 'A small lodge on a big reserve. Eight suites, one ranger for every six guests, and a team that has lived beside these animals all their lives. You come for the Big Five; you remember the quiet.',
               link=('Our story', '/about')),
     showcase(t, 'home', 'suites', 'Stay', 'Three ways to stay, all with a view of the bush.', SUITES,
@@ -241,8 +241,8 @@ ROOMS_B = [
 
 t.page('home', 'Home', [
     promo('promo', 'Book direct for our best rate — breakfast always included.', 'Book a room', '/booking'),
-    stay_hero(t, 'host', 'Guest house · Stellenbosch', 'Six quiet rooms, breakfast under the fig tree.',
-              'A restored 1920s farmhouse a short walk from town. Wake to birdsong, swim before lunch, and let us book your wine tastings.',
+    stay_hero(t, 'host', 'Guest house · Stellenbosch', 'Stellenbosch’s quietest weekend away.',
+              'Six rooms in a restored 1920s farmhouse, breakfast under the fig tree and a pool for the afternoon. Book direct and we’ll reserve your wine tastings — free.',
               [house], B_FACTS, ('Check availability', '/booking'), ('See the rooms', '/rooms')),
     showcase(t, 'home', 'rooms', 'Rooms', 'Choose your room.', ROOMS_B,
              intro='Every room has air-conditioning, fast Wi-Fi, a good coffee machine and breakfast in the rate.',
@@ -273,7 +273,7 @@ t.page('home', 'Home', [
         ('Is breakfast included?', 'Always — cooked to order, from 07:30 to 10:00.'),
         ('How far is the airport?', '45 minutes to Cape Town International. We can arrange a transfer.')]),
         layout='split', kicker='Good to know', intro='Check-in, breakfast and getting here.', linkLabel='All questions', linkHref='/faqs'),
-    closing('book', 'Book direct', 'Your room under the fig tree is waiting.', 'Our best rate is always here — and a person answers WhatsApp within the hour.', pool_b),
+    closing('book', 'Book direct', 'Your room under the fig tree is waiting.', 'Our best rate is always here — and a person answers WhatsApp within the hour.', entrance),
 ], seo_title='Boutique guest house in Stellenbosch — The Fig Tree House', seo_description='Six quiet rooms in a restored farmhouse, a short walk from town. Breakfast included, wine tastings booked for you.')
 t.sb('home', 'hosts', signature='Anna & Marco, your hosts')
 
@@ -398,8 +398,8 @@ UNITS = [
 t.page('home', 'Home', [
     promo('promo', 'Stay 7 nights, pay for 6 — outside school holidays.', 'Check dates', '/booking'),
     stay_hero(t, 'coast', 'Umhlanga · 4 units · Self-catering', 'Wake up 20 steps from the sea.',
-              'Four self-catering units on the promenade, with ocean decks, braai areas and fast Wi-Fi. Book direct — no booking fees.',
-              [beach, unit_view], C_FACTS),
+              'Four self-catering units on the promenade, with ocean decks, braai areas and fast Wi-Fi. Book direct and save the booking-site fees — summer weekends go first.',
+              [beach, unit_view], C_FACTS, ('Check availability', '/booking'), ('See the units', '/units')),
     stats('facts', 'At a glance', [('20 m', 'to the beach'), ('2–6', 'guests per unit'), ('4', 'units'), ('Solar', 'backup power')],
           note='Free, secure parking inside the gate. Pet-friendly ground-floor units on request.'),
     showcase(t, 'home', 'units', 'Units', 'Something for every trip.', UNITS,

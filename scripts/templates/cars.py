@@ -186,7 +186,7 @@ t.page('home', 'Home', [
     steps('claim', 'Insurance claim? Leave it to us.', [('Send photos', 'From your phone, any angle.'), ('We call your insurer', 'And book the assessor.'),
                                                         ('Courtesy car', 'While we repair, for insured claims.'), ('Repaired & guaranteed', 'Colour-matched, with a lifetime paint guarantee.')]),
     sig(cards(t, 'home', 'work', 'What we repair', 'From a scratch to a write-off rebuild.', [
-        ('Collision repairs', 'Chassis straightening and panel replacement.', front_b, 0, '/insurance'),
+        ('Collision repairs', 'Chassis straightening and panel replacement.', bodywork, 0, '/insurance'),
         ('Dents & scratches', 'Smart repairs, often in a day.', panel, 0, '/private'),
         ('Lights & electrics', 'Headlights, sensors and wiring after a knock.', headlight, 0, '/private')]), layout='mosaic'),
     sig(features('trust', 'Why insurers and drivers trust us', [('shield', 'Insurance-approved', 'Accredited by major insurers.'), ('award', 'Lifetime paint guarantee', 'In writing.'),

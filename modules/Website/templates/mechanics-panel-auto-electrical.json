@@ -177,8 +177,8 @@
                   {
                     "title": "Collision repairs",
                     "text": "Chassis straightening and panel replacement.",
-                    "image": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
-                    "imageAlt": "A front-end being repaired",
+                    "image": "/images/templates/mechanics-panel-auto-electrical/bodywork-1600.webp",
+                    "imageAlt": "A technician working underneath a car",
                     "price": 0,
                     "linkHref": "/insurance"
                   },
@@ -1101,8 +1101,8 @@
             {
               "title": "Collision repairs",
               "text": "Chassis straightening and panel replacement.",
-              "image": "/images/templates/mechanics-panel-auto-electrical/front-1600.webp",
-              "imageAlt": "A front-end being repaired",
+              "image": "/images/templates/mechanics-panel-auto-electrical/bodywork-1600.webp",
+              "imageAlt": "A technician working underneath a car",
               "price": 0,
               "linkHref": "/insurance"
             },

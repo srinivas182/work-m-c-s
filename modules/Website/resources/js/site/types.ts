@@ -15,6 +15,20 @@ export interface ContentDocument {
 
 export type SiteStyle = 'luxury' | 'minimal' | 'bold' | 'dark';
 
+export type Ground =
+  | 'ivory'
+  | 'sand'
+  | 'bone'
+  | 'white'
+  | 'stone'
+  | 'sage'
+  | 'mint'
+  | 'sky'
+  | 'blush'
+  | 'lilac'
+  | 'butter'
+  | 'clay';
+
 export interface Branding {
   primary: string;
   secondary: string | null;
@@ -22,6 +36,11 @@ export interface Branding {
   corners: 'square' | 'soft' | 'round';
   /** One design, three looks (Sprint 20.1); a site without one keeps the look it had (modern minimal). */
   style?: SiteStyle;
+  /**
+   * Sprint 136: the page background — its own tone for each design (ivory, sage, sky…), so designs don't all sit on the
+   * same cream. None: the style's own ground. The dark style keeps its charcoal.
+   */
+  ground?: Ground | null;
   logo: string | null;
   favicon: string | null;
 }

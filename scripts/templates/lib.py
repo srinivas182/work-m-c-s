@@ -12,10 +12,42 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SLOTS = {}  # key -> slot -> {shows, search, decorative?, icon}
 
 
+# Sprint 136: the page background of each redesigned design — no two in an industry alike, and not all cream.
+GROUNDS = {
+    'stay-boutique-guesthouse': 'sage',
+    'stay-coastal': 'sky',
+    'salon-hair-braids': 'clay',
+    'salon-luxury': 'white',
+    'hospitality-cafe-bakery': 'butter',
+    'hospitality-takeaway': 'bone',
+    'trades-home-services': 'stone',
+    'trades-builder-renovations': 'sand',
+    'trades-solar-electrical': 'mint',
+    'health-doctor': 'mint',
+    'health-dental': 'sky',
+    'health-physio': 'blush',
+    'retail-boutique': 'blush',
+    'retail-general-store': 'white',
+    'retail-gifts-homeware': 'sand',
+    'mechanics-workshop': 'stone',
+    'carwash-drive-in': 'sky',
+    'professional-consultant': 'butter',
+    'professional-advisory': 'stone',
+    'law-firm': 'ivory',
+    'accounting-practice': 'mint',
+    'business-services': 'white',
+    'estate-agency': 'sage',
+    'property-development': 'clay',
+    'rentals-management': 'lilac'
+}
+
+
 class T:
     def __init__(self, category, key, name, position, description, primary, secondary, fonts, corners):
         self.category, self.key, self.name, self.position, self.description = category, key, name, position, description
         self.branding = {'primary': primary, 'secondary': secondary, 'font_pairing': fonts, 'corners': corners}
+        if key in GROUNDS:  # Sprint 136: each design's own page background
+            self.branding['ground'] = GROUNDS[key]
         self.pages = []
         self.header = []
         self.button = ('Contact us', '/contact')

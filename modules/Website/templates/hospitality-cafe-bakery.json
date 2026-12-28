@@ -10,6 +10,7 @@
       "secondary": "#E8A93A",
       "font_pairing": "bakehouse",
       "corners": "round",
+      "ground": "butter",
       "style": "minimal"
     },
     "menus": {

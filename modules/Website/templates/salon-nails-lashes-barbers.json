@@ -248,8 +248,8 @@
                   {
                     "title": "Barbers",
                     "text": "Fades, line-ups, beards and kids’ cuts.",
-                    "image": "/images/templates/salon-nails-lashes-barbers/fade-1600.webp",
-                    "imageAlt": "A fresh fade being finished with clippers",
+                    "image": "/images/templates/salon-nails-lashes-barbers/beard-1600.webp",
+                    "imageAlt": "A barber shaping a client’s hair",
                     "price": 0,
                     "linkHref": "/barbers"
                   },
@@ -1425,8 +1425,8 @@
             {
               "title": "Barbers",
               "text": "Fades, line-ups, beards and kids’ cuts.",
-              "image": "/images/templates/salon-nails-lashes-barbers/fade-1600.webp",
-              "imageAlt": "A fresh fade being finished with clippers",
+              "image": "/images/templates/salon-nails-lashes-barbers/beard-1600.webp",
+              "imageAlt": "A barber shaping a client’s hair",
               "price": 15000,
               "linkHref": "/barbers"
             },

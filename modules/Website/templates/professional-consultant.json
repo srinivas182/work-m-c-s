@@ -10,6 +10,7 @@
       "secondary": "#F2A65A",
       "font_pairing": "editorial",
       "corners": "round",
+      "ground": "butter",
       "style": "minimal"
     },
     "menus": {

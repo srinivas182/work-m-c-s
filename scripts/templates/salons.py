@@ -237,7 +237,7 @@ B_SERVICES = [
 
 t.page('home', 'Home', [
     promo('promo', 'New clients: a free gloss with any colour this month.', 'Book a consultation', '/booking'),
-    sig(hero('care', 'Leave looking like the best version of you.', 'Senior stylists, honest advice and colour that suits your skin tone. Every visit starts with a free consultation.',
+    sig(hero('care', 'Colour you’ll love — or we fix it free.', 'Senior stylists in Rosebank and colour matched to your skin tone. Every visit starts with a free consultation, and if it isn’t right, come back within 7 days.',
              ('Book an appointment', '/booking'), ('See prices', '/services'), [hero_b],
              facts=('12 years in Rosebank', 'Open today until 19:00', 'Free consultation')), kicker='Hair · Colour · Nails · Lashes — Rosebank'),
     bookable(t, 'home', 'services', 'Services & prices', 'Clear prices, no surprises.', B_SERVICES,
@@ -265,8 +265,8 @@ t.page('home', 'Home', [
         ('Can I book nails and hair together?', 'Yes — book back-to-back and we’ll plan it so you’re never waiting.')]),
         layout='split', kicker='Questions', intro='Consultations, deposits and booking.', linkLabel='All questions', linkHref='/faqs'),
     sig(open_hours(t, 'home', [('', '')] + [('08:00', '19:00')] * 4 + [('08:00', '16:00'), ('', '')]),
-        layout='visit', kicker='Visit', heading='Find us in Rosebank', image=salon['src'], imageAlt=salon['alt'], linkLabel='Get directions', linkHref='/visit'),
-    closing('book', 'Appointments', 'Your best hair day starts here.', 'Book online in a minute — or ask us anything on WhatsApp.', hero_b, 'Book an appointment', ('Visit us', '/visit')),
+        layout='visit', kicker='Visit', heading='Find us in Rosebank', image=makeup['src'], imageAlt=makeup['alt'], linkLabel='Get directions', linkHref='/visit'),
+    closing('book', 'Appointments', 'Your best hair day starts here.', 'Book online in a minute — or ask us anything on WhatsApp.', bride_b, 'Book an appointment', ('Visit us', '/visit')),
 ], seo_title='Hair, colour, nails and lashes in Rosebank — Maison Noir', seo_description='Senior stylists, honest advice and colour that suits your skin tone. Free consultation, book online.')
 t.sb('home', 'hours', address='Shop 12, The Zone, Oxford Road\nRosebank, Johannesburg')
 t.sb('home', 'promise', signature='Lindiwe, creative director')
@@ -395,7 +395,7 @@ t.page('home', 'Home', [
              intro='Card, SnapScan and cash all accepted. Walk-ins welcome — bookings go first.'),
     book('Free times this week', 'Choose a service to see the times still free.'),
     sig(cards(t, 'home', 'chairs', 'Our chairs', 'Everything in one place.', [
-        ('Barbers', 'Fades, line-ups, beards and kids’ cuts.', fade, 150, '/barbers'),
+        ('Barbers', 'Fades, line-ups, beards and kids’ cuts.', beard, 150, '/barbers'),
         ('Hair by Refilwe & Sam', 'Colour, cuts, braids and silk presses.', ladies, 320, '/prices'),
         ('Nails & lashes by Lerato', 'Gel, acrylic and lash sets in our quiet back room.', gel, 220, '/nails-lashes')]), layout='mosaic'),
     sig(features('rewards', 'Your 6th cut is free', [

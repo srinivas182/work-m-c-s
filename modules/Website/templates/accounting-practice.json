@@ -10,6 +10,7 @@
       "secondary": "#F28C6B",
       "font_pairing": "office",
       "corners": "round",
+      "ground": "mint",
       "style": "minimal"
     },
     "menus": {

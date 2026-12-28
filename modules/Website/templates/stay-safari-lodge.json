@@ -125,11 +125,11 @@
               "props": {
                 "layout": "lodge",
                 "heading": "Wake up to elephants at the waterhole.",
-                "text": "Eight thatched suites on a private reserve. Two game drives a day, dinner under the stars, and nothing to plan but your next sundowner.",
+                "text": "Eight thatched suites on a private reserve, with every meal, drink and game drive included. Book direct for our best rate — the four-nights-for-three winter special is on now.",
                 "primaryLabel": "Check availability",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "See the suites",
+                "secondaryHref": "/suites",
                 "facts": [
                   {
                     "text": "Free cancellation up to 21 days before"

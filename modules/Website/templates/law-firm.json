@@ -10,6 +10,7 @@
       "secondary": "#D8C3A5",
       "font_pairing": "atelier",
       "corners": "square",
+      "ground": "ivory",
       "style": "luxury"
     },
     "menus": {
@@ -118,8 +119,8 @@
               "version": 2,
               "props": {
                 "layout": "counsel",
-                "heading": "Clear legal advice, from the first conversation.",
-                "text": "Family, property, estates, labour and business law in Durban. We explain your options in plain language, tell you what it will cost, and then we act.",
+                "heading": "Know where you stand — and the cost — after one meeting.",
+                "text": "Family, property, estates, labour and business law in Durban. Your options in plain language and a written fee estimate before you commit to anything.",
                 "primaryLabel": "Book a consultation",
                 "primaryHref": "/booking",
                 "secondaryLabel": "How our fees work",

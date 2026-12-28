@@ -3,13 +3,14 @@
   "key": "rentals-management",
   "name": "Rentals & property management",
   "position": 3,
-  "description": "Signature practice: a rental agency — words beside a landlord’s card of facts, homes to rent, management plans and fees, what tenants need to apply, maintenance and an application form.",
+  "description": "A rental agency: two doors in the opening — “I’m a landlord” and “I’m looking to rent” — homes to rent, management plans and fees, what landlords get each month, what tenants need to apply, maintenance and an application form.",
   "definition": {
     "branding": {
-      "primary": "#BE123C",
-      "secondary": "#FDBA74",
-      "font_pairing": "modern",
+      "primary": "#3B2F63",
+      "secondary": "#F4B860",
+      "font_pairing": "homely",
       "corners": "round",
+      "ground": "lilac",
       "style": "minimal"
     },
     "menus": {
@@ -100,12 +101,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
-                "heading": "Rent with confidence.",
-                "text": "Homes to rent in Hatfield, Brooklyn and Pretoria East — and, for landlords, full management: vetted tenants, rent paid on time, inspections and repairs handled.",
-                "primaryLabel": "List your property",
+                "layout": "paths",
+                "heading": "Rent in your account by the 3rd. Every month.",
+                "text": "Landlords: we find, vet and manage your tenant from 8% of the rent — you get the money and the photos, not the calls. Renting? Homes in Hatfield, Brooklyn and Pretoria East, with an answer on your application in 48 hours.",
+                "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
-                "secondaryLabel": "Homes to rent",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -120,8 +121,12 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/rentals-management/hero-1600.webp",
-                    "alt": "Our property manager working on her laptop outside the office"
+                    "src": "/images/templates/rentals-management/street-1600.webp",
+                    "alt": "On the phone to a landlord"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/sofa-1600.webp",
+                    "alt": "A grey sofa under pendant lights"
                   }
                 ],
                 "autoplay": false,
@@ -263,30 +268,48 @@
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "month",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Our portfolio",
-                "note": "",
+                "heading": "What landlords get every month",
+                "intro": "",
                 "items": [
                   {
-                    "value": "640",
-                    "label": "homes managed"
+                    "title": "Rent paid",
+                    "text": "In your account by the 3rd."
                   },
                   {
-                    "value": "98.6%",
-                    "label": "rent collected on time"
+                    "title": "A statement",
+                    "text": "Rent, fees and repairs, line by line."
                   },
                   {
-                    "value": "11 days",
-                    "label": "average to find a tenant"
+                    "title": "Repairs handled",
+                    "text": "Quotes approved by you, with photos."
                   },
                   {
-                    "value": "4.8",
-                    "label": "average Google rating"
+                    "title": "Inspections",
+                    "text": "Every six months, with a photo report."
                   }
                 ]
+              }
+            },
+            {
+              "id": "tenants",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Renting? Hear back within 48 hours.",
+                "text": "Apply online with your ID, payslips and bank statements — we check them the same day and give you an answer within 48 hours. Your deposit is held in an interest-bearing trust account, and repairs are reported online with a photo.",
+                "image": "/images/templates/rentals-management/bench-1600.webp",
+                "imageAlt": "Catching up on applications between viewings",
+                "imageSide": "left",
+                "buttonLabel": "See homes to rent",
+                "buttonHref": "/to-rent",
+                "layout": "overlap",
+                "kicker": "Tenants",
+                "image2": "/images/templates/rentals-management/kitchen-1600.webp",
+                "image2Alt": "A modern grey kitchen"
               }
             },
             {
@@ -334,13 +357,13 @@
               "version": 1,
               "props": {
                 "heading": "Let us find your next tenant.",
-                "text": "A free rental valuation and a tenant in about 11 days.",
+                "text": "A free rental valuation, and your property advertised within a week.",
                 "buttonLabel": "List your property",
                 "buttonHref": "/landlords",
                 "layout": "photo",
                 "kicker": "Landlords",
-                "image": "/images/templates/rentals-management/sofa-1600.webp",
-                "imageAlt": "A grey sofa under pendant lights"
+                "image": "/images/templates/rentals-management/dining-1600.webp",
+                "imageAlt": "A bright dining table by the kitchen"
               }
             },
             {
@@ -381,12 +404,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "Homes to rent",
                 "text": "Apartments, townhouses and family homes in Pretoria East.",
-                "primaryLabel": "Apply to rent",
-                "primaryHref": "/apply",
-                "secondaryLabel": "Homes to rent",
+                "primaryLabel": "I’m a landlord",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -403,6 +426,10 @@
                   {
                     "src": "/images/templates/rentals-management/open-1600.webp",
                     "alt": "An open-plan kitchen and living room"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/lounge-1600.webp",
+                    "alt": "A furnished lounge with mustard cushions"
                   }
                 ],
                 "autoplay": false,
@@ -461,12 +488,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "For landlords",
                 "text": "Placement, collection or full management — you choose.",
-                "primaryLabel": "List your property",
+                "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
-                "secondaryLabel": "Homes to rent",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -483,6 +510,10 @@
                   {
                     "src": "/images/templates/rentals-management/street-1600.webp",
                     "alt": "On the phone to a landlord"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,
@@ -598,12 +629,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "For tenants",
                 "text": "What you need to apply, and how quickly you’ll hear.",
-                "primaryLabel": "Apply to rent",
-                "primaryHref": "/apply",
-                "secondaryLabel": "Homes to rent",
+                "primaryLabel": "I’m a landlord",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -620,6 +651,10 @@
                   {
                     "src": "/images/templates/rentals-management/bench-1600.webp",
                     "alt": "Catching up on applications between viewings"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,
@@ -701,12 +736,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "Report a repair",
                 "text": "Tenants: tell us what’s wrong and add a photo.",
-                "primaryLabel": "Report a repair",
-                "primaryHref": "/maintenance",
-                "secondaryLabel": "Homes to rent",
+                "primaryLabel": "I’m a landlord",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -723,6 +758,10 @@
                   {
                     "src": "/images/templates/rentals-management/call-1600.webp",
                     "alt": "Taking a tenant’s call at her desk"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,
@@ -817,12 +856,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "Our fees",
                 "text": "Clear fees, agreed before we start.",
-                "primaryLabel": "List your property",
+                "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
-                "secondaryLabel": "Homes to rent",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -839,6 +878,10 @@
                   {
                     "src": "/images/templates/rentals-management/kitchen-1600.webp",
                     "alt": "A modern grey kitchen"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,
@@ -925,12 +968,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
-                "heading": "About {{business}}",
+                "layout": "paths",
+                "heading": "About Keystone",
                 "text": "A Pretoria rental agency since 2012.",
-                "primaryLabel": "List your property",
+                "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
-                "secondaryLabel": "Homes to rent",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -947,6 +990,10 @@
                   {
                     "src": "/images/templates/rentals-management/manager-1600.webp",
                     "alt": "Our rentals manager on her way to a viewing"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,
@@ -959,7 +1006,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I started {{business}} after renting out my first flat in Hatfield and finding no one to trust with it. Twelve years later we look after 640 homes — and still answer the phone ourselves.",
+                "text": "I started Keystone after renting out my first flat in Hatfield and finding no one to trust with it. Twelve years later we look after 640 homes — and still answer the phone ourselves.",
                 "signature": "Nomvula Sithole, founder",
                 "linkLabel": "",
                 "linkHref": ""
@@ -1029,12 +1076,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "practice",
+                "layout": "paths",
                 "heading": "FAQs",
                 "text": "Fees, deposits, leases and repairs.",
-                "primaryLabel": "List your property",
+                "primaryLabel": "I’m a landlord",
                 "primaryHref": "/landlords",
-                "secondaryLabel": "Homes to rent",
+                "secondaryLabel": "I’m looking to rent",
                 "secondaryHref": "/to-rent",
                 "facts": [
                   {
@@ -1051,6 +1098,10 @@
                   {
                     "src": "/images/templates/rentals-management/dining-1600.webp",
                     "alt": "A bright dining table by the kitchen"
+                  },
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
                   }
                 ],
                 "autoplay": false,

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { generateNeutral, generatePalette } from '@/design-system/brand/palette';
-import type { Branding, SiteStyle } from './types';
+import type { Branding, Ground, SiteStyle } from './types';
 
 type FontPairing = { display: string; body: string };
 
@@ -227,8 +227,109 @@ const GROUNDS: Record<
   },
 };
 
-function grounds(style: SiteStyle): Record<string, string> {
-  const g = GROUNDS[style];
+/**
+ * Sprint 136: page backgrounds a design (or its owner) can choose, so every design has a ground of its own instead of
+ * the same warm cream. Each keeps a light tone with dark text (4.5:1 and more), and takes only a breath of the brand.
+ */
+export const GROUND_TONES: Record<
+  Ground,
+  {
+    label: string;
+    bg: [number, string];
+    surface: [number, string];
+    surface2: [number, string];
+    border: [number, string];
+  }
+> = {
+  ivory: {
+    label: 'Ivory',
+    bg: [4, '#fbf8f3'],
+    surface: [9, '#f4ede4'],
+    surface2: [14, '#ece3d8'],
+    border: [20, '#ddd2c4'],
+  },
+  sand: {
+    label: 'Sand',
+    bg: [4, '#f6efe3'],
+    surface: [8, '#eee3d0'],
+    surface2: [12, '#e5d6bd'],
+    border: [18, '#d4c3a6'],
+  },
+  bone: {
+    label: 'Bone',
+    bg: [5, '#f8f5f0'],
+    surface: [10, '#efeae2'],
+    surface2: [15, '#e6dfd4'],
+    border: [22, '#d6cdc0'],
+  },
+  white: {
+    label: 'White',
+    bg: [0, '#ffffff'],
+    surface: [4, '#f6f6f7'],
+    surface2: [7, '#eeeef0'],
+    border: [10, '#e2e2e6'],
+  },
+  stone: {
+    label: 'Cool grey',
+    bg: [3, '#f3f4f6'],
+    surface: [6, '#e9ebef'],
+    surface2: [9, '#dfe2e8'],
+    border: [12, '#cfd4dc'],
+  },
+  sage: {
+    label: 'Sage',
+    bg: [3, '#eff3ec'],
+    surface: [6, '#e3eadd'],
+    surface2: [9, '#d7e0cf'],
+    border: [12, '#c4d0ba'],
+  },
+  mint: {
+    label: 'Mint',
+    bg: [3, '#ecf6f2'],
+    surface: [6, '#ddefe7'],
+    surface2: [9, '#cfe6dc'],
+    border: [12, '#b9d8ca'],
+  },
+  sky: {
+    label: 'Sky',
+    bg: [3, '#eef4fa'],
+    surface: [6, '#e1ebf5'],
+    surface2: [9, '#d3e1ef'],
+    border: [12, '#bfd0e3'],
+  },
+  blush: {
+    label: 'Blush',
+    bg: [3, '#fbf0ee'],
+    surface: [6, '#f5e3df'],
+    surface2: [9, '#eed5cf'],
+    border: [12, '#e2c1b9'],
+  },
+  lilac: {
+    label: 'Lilac',
+    bg: [3, '#f4f1f9'],
+    surface: [6, '#e9e3f3'],
+    surface2: [9, '#ded6ec'],
+    border: [12, '#ccc1e0'],
+  },
+  butter: {
+    label: 'Butter',
+    bg: [3, '#fcf7e6'],
+    surface: [6, '#f6edcc'],
+    surface2: [9, '#efe2b2'],
+    border: [12, '#e0cf92'],
+  },
+  clay: {
+    label: 'Clay',
+    bg: [3, '#f7ece6'],
+    surface: [6, '#efddd2'],
+    surface2: [9, '#e6cdbe'],
+    border: [12, '#d6b6a2'],
+  },
+};
+
+function grounds(style: SiteStyle, ground?: Ground | null): Record<string, string> {
+  const g =
+    style !== 'dark' && ground && GROUND_TONES[ground] ? GROUND_TONES[ground] : GROUNDS[style];
   const mix = ([pct, base]: [number, string]) =>
     `color-mix(in oklab, var(--s-tint) ${pct}%, ${base})`;
   return {
@@ -274,7 +375,7 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-radius': RADIUS[branding.corners] ?? RADIUS.soft,
     ...STYLE_VARS[branding.style ?? 'minimal'],
     '--s-tint': branding.secondary ? accent.scale[8] : b[8],
-    ...grounds(branding.style ?? 'minimal'),
+    ...grounds(branding.style ?? 'minimal', branding.ground),
     // Dark (Sprint 43): the whole site takes the dark side of the same palettes — the engine's dark pairs keep every
     // text and button readable — on its own charcoal ground.
     ...(branding.style === 'dark' ? darkSide(branding) : {}),

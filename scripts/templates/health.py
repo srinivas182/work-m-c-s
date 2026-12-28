@@ -283,7 +283,7 @@ taped = t.img('taped', 'A taped shoulder, close up', 'Tape (portrait)', 'taped s
 C_AREAS = ['Back or neck', 'Knee or hip', 'Shoulder or arm', 'After surgery']
 
 t.page('home', 'Home', [
-    sig(hero('picker', 'Get back to moving without pain.', 'Hands-on treatment and a clear exercise plan for back pain, sports injuries and recovery after surgery.',
+    sig(hero('picker', 'Pain-free sooner, with a plan from day one.', 'Back pain, sports injuries or recovery after surgery: you leave your first visit with hands-on treatment, an exercise plan and how many sessions you’ll need. We claim from your medical aid.',
              ('Book an assessment', '/booking'), ('What we treat', '/conditions'), images=[hero_c], facts=C_AREAS),
         kicker='Physiotherapy · Bloemfontein', factsLabel='Where does it hurt?'),
     stats('facts', 'Good to know', [('No', 'referral needed'), ('Medical aid', 'claims done for you'), ('45 min', 'first assessment'), ('A plan', 'to take home')]),

@@ -10,6 +10,7 @@
       "secondary": "#FDBA74",
       "font_pairing": "athletic",
       "corners": "round",
+      "ground": "blush",
       "style": "bold"
     },
     "menus": {
@@ -106,8 +107,8 @@
               "version": 2,
               "props": {
                 "layout": "picker",
-                "heading": "Get back to moving without pain.",
-                "text": "Hands-on treatment and a clear exercise plan for back pain, sports injuries and recovery after surgery.",
+                "heading": "Pain-free sooner, with a plan from day one.",
+                "text": "Back pain, sports injuries or recovery after surgery: you leave your first visit with hands-on treatment, an exercise plan and how many sessions you’ll need. We claim from your medical aid.",
                 "primaryLabel": "Book an assessment",
                 "primaryHref": "/booking",
                 "secondaryLabel": "What we treat",

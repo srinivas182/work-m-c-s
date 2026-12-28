@@ -3454,6 +3454,10 @@
       "shows": "Keys handed over (landscape)",
       "search": "handing over house keys"
     },
+    "flat": {
+      "shows": "An apartment block (portrait)",
+      "search": "modern apartment building balconies"
+    },
     "sold": {
       "shows": "Sold (portrait)",
       "search": "sold sign keys handover"
@@ -3512,16 +3516,28 @@
       "shows": "Construction (portrait)",
       "search": "construction site tower crane"
     },
+    "building": {
+      "shows": "The development (portrait)",
+      "search": "modern apartment building balconies sunset"
+    },
+    "tower": {
+      "shows": "A finished block (portrait)",
+      "search": "apartment building curved balconies"
+    },
+    "site": {
+      "shows": "Construction (landscape)",
+      "search": "african construction workers scaffolding"
+    },
+    "crew": {
+      "shows": "The site team (landscape)",
+      "search": "african construction workers safety vests"
+    },
     "bed2": {
       "shows": "Bedroom two (landscape)",
       "search": "apartment bedroom built in cupboard"
     }
   },
   "rentals-management": {
-    "hero": {
-      "shows": "Your property manager (portrait)",
-      "search": "black businesswoman laptop coffee"
-    },
     "manager": {
       "shows": "Rentals manager (portrait)",
       "search": "black businesswoman walking coffee"

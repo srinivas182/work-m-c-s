@@ -106,12 +106,12 @@
               "version": 2,
               "props": {
                 "layout": "reserve",
-                "heading": "Slow-cooked, wood-fired, shared at the table.",
-                "text": "Seasonal plates from local farms, a short wine list from the Cape, and a fire that’s been burning since 2015.",
-                "primaryLabel": "Find a table",
+                "heading": "Tonight’s fire is lit. Your table is waiting.",
+                "text": "Wood-fired, seasonal plates from local farms and a short Cape wine list on Bree Street. Book in 30 seconds — Fridays and Saturdays fill by Wednesday.",
+                "primaryLabel": "Book a table",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "See the menu",
+                "secondaryHref": "/menu",
                 "facts": [
                   {
                     "text": "Open tonight 17:30–22:30"

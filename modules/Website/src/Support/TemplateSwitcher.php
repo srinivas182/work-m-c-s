@@ -68,7 +68,8 @@ final readonly class TemplateSwitcher
             $site->update([
                 'template_key' => $published['template']->key,
                 'template_version' => $published['version'],
-                'branding' => [...$site->branding, 'font_pairing' => $definition['branding']['font_pairing'], 'corners' => $definition['branding']['corners']],
+                'branding' => [...$site->branding, 'font_pairing' => $definition['branding']['font_pairing'], 'corners' => $definition['branding']['corners'],
+                    'ground' => $definition['branding']['ground'] ?? null], // 136: the design's background comes with it
             ]);
         });
         $this->audit->record('website.template_switched', 'site', $site->tenant_id, ['from' => $site->getOriginal('template_key'), 'to' => $templateKey]);

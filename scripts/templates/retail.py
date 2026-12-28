@@ -285,7 +285,7 @@ C_BEST = [('Ilala palm basket', 540, None, 'lidded'), ('Terracotta planter set',
 
 t.page('home', 'Home', [
     promo('promo', 'Free gift wrapping on every order — and a handwritten card.', 'Shop gifts', '/shop'),
-    choose(t, 'Handmade in South Africa', 'Gifts with a story behind them.', 'Woven baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape. Gift-wrapped and delivered nationwide.',
+    choose(t, 'Handmade in South Africa', 'The gift they’ll keep — made by hand.', 'Woven baskets, ceramics and throws from 40 makers in KwaZulu-Natal and the Eastern Cape. Gift-wrapped free with your note, and delivered anywhere in South Africa.',
            africa, C_OCC, 'Shop by occasion', ('Shop gifts', '/shop'), ('Meet the makers', '/makers')),
     sig(shop(t, 'home', 'best', 'Loved by our customers.', C_BEST), layout='feature', kicker='Bestsellers'),
     sig(cards(t, 'home', 'ways', 'Find a gift', 'For every person on your list.', [

@@ -70,8 +70,8 @@ office = t.img('office', 'An attorney talking a client through her options', 'Op
 A_MATTERS = ['Family & divorce', 'Property & transfers', 'Wills & estates', 'Labour & employment', 'Business & contracts']
 
 t.page('home', 'Home', [
-    sig(hero('counsel', 'Clear legal advice, from the first conversation.',
-             'Family, property, estates, labour and business law in Durban. We explain your options in plain language, tell you what it will cost, and then we act.',
+    sig(hero('counsel', 'Know where you stand — and the cost — after one meeting.',
+             'Family, property, estates, labour and business law in Durban. Your options in plain language and a written fee estimate before you commit to anything.',
              ('Book a consultation', '/booking'), ('How our fees work', '/fees'), images=[robe], facts=A_MATTERS),
         kicker='Attorneys · Umhlanga, Durban', factsLabel='What do you need help with?'),
     stats('facts', 'Before you call', [('30 min', 'first consultation'), ('48 hrs', 'to a written fee estimate'), ('Online', 'or in Umhlanga'), ('Secure', 'document upload')]),

@@ -3,13 +3,14 @@
   "key": "property-development",
   "name": "New development",
   "position": 2,
-  "description": "Signature runway: one new development — its name huge over three staggered photos, the unit types with prices, finishes, location, how to buy (no transfer duty), building progress and a show-unit booking.",
+  "description": "One new development: a launch opening — the name over a wide photo with a tile for each unit type — the units with prices, finishes, location, how to buy (no transfer duty), building progress and a show-unit booking.",
   "definition": {
     "branding": {
-      "primary": "#9A3412",
-      "secondary": "#E7C9A9",
-      "font_pairing": "atelier",
-      "corners": "square",
+      "primary": "#22313F",
+      "secondary": "#E8A87C",
+      "font_pairing": "banquet",
+      "corners": "soft",
+      "ground": "clay",
       "style": "luxury"
     },
     "menus": {
@@ -100,70 +101,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
-                "heading": "Mvelo Park",
-                "text": "One, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre to every unit, solar backup for common areas and a park at the centre. From R1.095m, no transfer duty.",
+                "layout": "launch",
+                "heading": "No transfer duty. From R1.095m.",
+                "text": "Mvelo Park: new one, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre, solar backup and a park at the centre. Reserve with a refundable R10,000 before launch prices end.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/property-development/tour-1600.webp",
-                    "alt": "Buyers touring a unit with our sales consultant"
-                  },
-                  {
-                    "src": "/images/templates/property-development/lounge-1600.webp",
-                    "alt": "The show unit’s lounge with a velvet sofa"
-                  },
-                  {
-                    "src": "/images/templates/property-development/kitchen-1600.webp",
-                    "alt": "The show unit’s kitchen and dining table"
+                    "src": "/images/templates/property-development/building-1600.webp",
+                    "alt": "The apartment blocks with their balconies in the late sun"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "New development · Linbro Park"
-              }
-            },
-            {
-              "id": "features",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "No transfer duty"
-                  },
-                  {
-                    "text": "Fibre to every unit"
-                  },
-                  {
-                    "text": "Solar backup"
-                  },
-                  {
-                    "text": "Pet friendly"
-                  },
-                  {
-                    "text": "Clubhouse & gym"
-                  },
-                  {
-                    "text": "Park & play area"
-                  },
-                  {
-                    "text": "24-hour security"
-                  }
-                ]
+                "kicker": "Mvelo Park · Linbro Park",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -172,7 +139,7 @@
               "version": 1,
               "props": {
                 "heading": "Choose your unit",
-                "intro": "186 apartments in four blocks. 42% sold.",
+                "intro": "Four unit types. Prices include VAT, so there’s no transfer duty.",
                 "buttonLabel": "Compare all units",
                 "buttonHref": "/units",
                 "listings": [],
@@ -181,11 +148,23 @@
               }
             },
             {
+              "id": "now",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Why buy now",
+                "text": "Launch prices hold until Block A sells out. Reserve with a refundable R10,000 — your deposit sits in the attorney’s trust account, earning interest for you, until the day you get your keys.",
+                "signature": "The Mvelo Park sales team",
+                "linkLabel": "How to buy",
+                "linkHref": "/how-to-buy"
+              }
+            },
+            {
               "id": "life",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Life at {{business}}",
+                "heading": "Life at Mvelo Park",
                 "intro": "",
                 "items": [
                   {
@@ -231,24 +210,82 @@
               "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Today",
+                "heading": "At a glance",
                 "note": "",
                 "items": [
                   {
-                    "value": "186",
-                    "label": "apartments"
+                    "value": "4",
+                    "label": "blocks around a park"
                   },
                   {
-                    "value": "42%",
-                    "label": "sold"
+                    "value": "No",
+                    "label": "transfer duty"
                   },
                   {
-                    "value": "Mar 2027",
-                    "label": "first occupation"
+                    "value": "10%",
+                    "label": "deposit, held in trust"
                   },
                   {
                     "value": "10 min",
                     "label": "to Sandton"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "site",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Watch it go up",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/site-1600.webp",
+                    "alt": "Our builders on the scaffolding of Block B"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crew-1600.webp",
+                    "alt": "The site team at work on the slab"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crane-1600.webp",
+                    "alt": "The tower crane above the second block"
+                  },
+                  {
+                    "src": "/images/templates/property-development/walk-1600.webp",
+                    "alt": "Walking through a unit before the finishes go in"
+                  }
+                ],
+                "layout": "mosaic",
+                "kicker": "Building progress",
+                "linkLabel": "Monthly updates",
+                "linkHref": "/progress"
+              }
+            },
+            {
+              "id": "progress",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Where we are",
+                "intro": "Updated on the first of every month, with photos.",
+                "items": [
+                  {
+                    "title": "Foundations",
+                    "text": "All four blocks — done."
+                  },
+                  {
+                    "title": "Structure",
+                    "text": "Blocks A and B topped out."
+                  },
+                  {
+                    "title": "Finishes",
+                    "text": "Block A kitchens and floors going in."
+                  },
+                  {
+                    "title": "Handover",
+                    "text": "Block A first, then B, C and D."
                   }
                 ]
               }
@@ -262,14 +299,6 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/property-development/lounge-1600.webp",
-                    "alt": "The show unit’s lounge with a velvet sofa"
-                  },
-                  {
-                    "src": "/images/templates/property-development/kitchen-1600.webp",
-                    "alt": "The show unit’s kitchen and dining table"
-                  },
-                  {
                     "src": "/images/templates/property-development/bed-1600.webp",
                     "alt": "The main bedroom in the show unit"
                   },
@@ -278,12 +307,8 @@
                     "alt": "A show-unit bathroom with a walk-in shower"
                   },
                   {
-                    "src": "/images/templates/property-development/open-1600.webp",
-                    "alt": "Open-plan kitchen and dining with tall windows"
-                  },
-                  {
-                    "src": "/images/templates/property-development/dining-1600.webp",
-                    "alt": "A kitchen with an island and pendant lights"
+                    "src": "/images/templates/property-development/bed2-1600.webp",
+                    "alt": "The second bedroom with a built-in cupboard"
                   }
                 ],
                 "layout": "editorial",
@@ -342,8 +367,8 @@
                 "buttonHref": "/register",
                 "layout": "photo",
                 "kicker": "Register",
-                "image": "/images/templates/property-development/walk-1600.webp",
-                "imageAlt": "Walking through a unit before the finishes go in"
+                "image": "/images/templates/property-development/tower-1600.webp",
+                "imageAlt": "The finished block with curved balconies"
               }
             },
             {
@@ -384,40 +409,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "The units",
                 "text": "Four unit types, from R1.095m.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/open-1600.webp",
                     "alt": "Open-plan kitchen and dining with tall windows"
-                  },
-                  {
-                    "src": "/images/templates/property-development/bed-1600.webp",
-                    "alt": "The main bedroom in the show unit"
-                  },
-                  {
-                    "src": "/images/templates/property-development/dining-1600.webp",
-                    "alt": "A kitchen with an island and pendant lights"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -481,40 +502,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "The development",
                 "text": "Four blocks around a park, ten minutes from Sandton.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/walk-1600.webp",
                     "alt": "Walking through a unit before the finishes go in"
-                  },
-                  {
-                    "src": "/images/templates/property-development/lounge-1600.webp",
-                    "alt": "The show unit’s lounge with a velvet sofa"
-                  },
-                  {
-                    "src": "/images/templates/property-development/bath-1600.webp",
-                    "alt": "A show-unit bathroom with a walk-in shower"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -592,40 +609,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "The location",
                 "text": "Between Sandton, Alexandra and Modderfontein.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/tour-1600.webp",
                     "alt": "Buyers touring a unit with our sales consultant"
-                  },
-                  {
-                    "src": "/images/templates/property-development/plans2-1600.webp",
-                    "alt": "A buyer and his partner studying the plans"
-                  },
-                  {
-                    "src": "/images/templates/property-development/crane-1600.webp",
-                    "alt": "The tower crane above the second block"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -705,40 +718,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "How to buy",
                 "text": "Reserve, apply, sign — and pay nothing to the developer until transfer.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/plans-1600.webp",
                     "alt": "Looking over the floor plans on site"
-                  },
-                  {
-                    "src": "/images/templates/property-development/couple-1600.webp",
-                    "alt": "A young couple choosing their unit"
-                  },
-                  {
-                    "src": "/images/templates/property-development/consult-1600.webp",
-                    "alt": "Our sales consultant with her clipboard"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -815,40 +824,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "Building progress",
                 "text": "Updated on the first of every month.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/crane-1600.webp",
                     "alt": "The tower crane above the second block"
-                  },
-                  {
-                    "src": "/images/templates/property-development/walk-1600.webp",
-                    "alt": "Walking through a unit before the finishes go in"
-                  },
-                  {
-                    "src": "/images/templates/property-development/plans2-1600.webp",
-                    "alt": "A buyer and his partner studying the plans"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -951,40 +956,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "Visit the show unit",
                 "text": "Open every weekend, 10:00 to 16:00.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/lounge-1600.webp",
                     "alt": "The show unit’s lounge with a velvet sofa"
-                  },
-                  {
-                    "src": "/images/templates/property-development/kitchen-1600.webp",
-                    "alt": "The show unit’s kitchen and dining table"
-                  },
-                  {
-                    "src": "/images/templates/property-development/bed2-1600.webp",
-                    "alt": "The second bedroom with a built-in cupboard"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
@@ -1049,40 +1050,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "runway",
+                "layout": "launch",
                 "heading": "FAQs",
                 "text": "Transfer duty, deposits, levies and occupation.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
-                "secondaryLabel": "See the units",
-                "secondaryHref": "/units",
+                "secondaryLabel": "Book a show-unit visit",
+                "secondaryHref": "/show-unit",
                 "facts": [
                   {
-                    "text": "No transfer duty"
+                    "text": "1-bedroom"
                   },
                   {
-                    "text": "Occupation from March 2027"
+                    "text": "2-bedroom"
                   },
                   {
-                    "text": "10% deposit, rest on transfer"
+                    "text": "3-bedroom"
+                  },
+                  {
+                    "text": "Penthouse"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/property-development/bath-1600.webp",
                     "alt": "A show-unit bathroom with a walk-in shower"
-                  },
-                  {
-                    "src": "/images/templates/property-development/bed-1600.webp",
-                    "alt": "The main bedroom in the show unit"
-                  },
-                  {
-                    "src": "/images/templates/property-development/bed2-1600.webp",
-                    "alt": "The second bedroom with a built-in cupboard"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "See plans & prices"
               }
             },
             {
