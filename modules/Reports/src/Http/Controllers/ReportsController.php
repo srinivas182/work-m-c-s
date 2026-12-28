@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Reports\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +15,7 @@ use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Support\ReportPeriod;
+use Wurk\Reports\Support\MonthlyReport;
 use Wurk\Reports\Support\ReportExport;
 use Wurk\Reports\Support\ReportSummaries;
 use Wurk\Tenancy\Contracts\BranchDirectory;
@@ -85,6 +87,28 @@ final class ReportsController
             // 125.2: the same 30-day trends as the home, drawn at the top of Reports.
             'trends' => app(DashboardTrends::class)->series(30, $context->current()->timezone(), $context->id()),
             'summary' => Gate::allows('billing.manage') ? app(ReportSummaries::class)->setting() : null,
+            'monthlyReport' => Gate::allows('billing.manage') ? app(ReportSummaries::class)->monthlyReportOn() : null, // 146
         ]);
+    }
+
+    /** Sprint 146: "Your month" — last month by default, or any month this year and last (?month=2026-11). */
+    public function month(Request $request, TenantContext $context, MonthlyReport $report): Response
+    {
+        Gate::authorize('billing.manage');
+        $tz = $context->current()->timezone();
+        $latest = CarbonImmutable::now($tz)->subMonthNoOverflow()->startOfMonth();
+        $asked = is_string($m = $request->query('month')) && preg_match('/^\d{4}-\d{2}$/', $m) === 1 ? CarbonImmutable::createFromFormat('!Y-m', $m, $tz) : null;
+        $month = $asked instanceof CarbonImmutable && $asked->lte($latest) && $asked->gte($latest->subMonths(23)) ? $asked : $latest;
+
+        return Inertia::render('Reports::Month', [...$report->build($month), 'chosen' => $month->format('Y-m'),
+            'months' => array_map(fn (int $i) => ['value' => $latest->subMonths($i)->format('Y-m'), 'label' => $latest->subMonths($i)->format('F Y')], range(0, 11))]);
+    }
+
+    public function monthlyReport(Request $request, ReportSummaries $summaries): RedirectResponse
+    {
+        Gate::authorize('billing.manage');
+        $summaries->saveMonthlyReport($request->boolean('on'));
+
+        return back()->with('status', 'Saved.');
     }
 }

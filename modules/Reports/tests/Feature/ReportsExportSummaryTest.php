@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Mail;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Crm\Contracts\PurchaseMade;
+use Wurk\Reports\Mail\MonthlyReportMail;
 use Wurk\Reports\Mail\ReportSummaryMail;
+use Wurk\Reports\Support\MonthlyReport;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
@@ -55,6 +58,7 @@ it('emails owners a weekly summary on Monday morning, once — or monthly, or no
     expect((new ReportSummaryMail('Glow Salon', 'weekly summary', ['One.'], [['title' => 'Takings and VAT', 'lines' => ['Taken: R1.00']]], 'https://x/reports'))->render())
         ->toContain('Your weekly summary for Glow Salon.')->toContain('- One.')->toContain('The full report: https://x/reports');
 
+    $this->actingAs($this->owner)->put($this->app('/glow-salon/reports/monthly-report'), ['on' => false]); // 146: the old monthly summary only without "Your month"
     $this->actingAs($this->owner)->put($this->app('/glow-salon/reports/summary'), ['summary' => 'monthly'])->assertSessionHas('status', 'Saved.');
     $this->travelTo(CarbonImmutable::parse('today', $this->tz)->addWeek()->setTime(8, 0));  // the next Monday: not monthly's day
     $this->artisan('reports:send-summaries');
@@ -68,4 +72,43 @@ it('emails owners a weekly summary on Monday morning, once — or monthly, or no
     $this->travelTo(CarbonImmutable::parse('first day of next month', $this->tz)->setTime(8, 0));
     $this->artisan('reports:send-summaries');
     Mail::assertSent(ReportSummaryMail::class, 2);                                // the weekly and the monthly — nothing after "off"
+});
+
+it('sends “Your month” on the 1st — in plain words, with what to do next month — and shows it in the app (Sprint 146)', function () {
+    $this->travelTo(CarbonImmutable::parse('first day of next month', $this->tz)->setTime(6, 30));
+    $this->artisan('reports:send-summaries');
+    Mail::assertNotSent(MonthlyReportMail::class); // before 07:00, their time
+    $this->travelTo(CarbonImmutable::parse('today', $this->tz)->setTime(9, 0));
+    $this->artisan('reports:send-summaries')->assertSuccessful();
+    $this->artisan('reports:send-summaries'); // once a month
+    Mail::assertSent(MonthlyReportMail::class, 1);
+    $last = CarbonImmutable::now($this->tz)->subMonthNoOverflow();
+    Mail::assertSent(MonthlyReportMail::class, function (MonthlyReportMail $m) use ($last) {
+        $text = $m->render();
+
+        return $m->hasTo('owner@glow.co.za') && $m->report['month'] === $last->format('F Y')
+            && $m->report['headline'] === 'Here’s your '.$last->format('F').' at a glance.' // nothing the month before to compare with
+            && collect($m->report['numbers'])->contains(fn ($n) => $n['value'] === 'R330.00')
+            && ! collect($m->report['numbers'])->contains(fn ($n) => $n['value'] === '0') // nothing either month: left out
+            && count($m->report['next']) >= 1 && str_contains($text, 'Do this next month:') && str_contains($m->link, '/glow-salon/reports/month?month='.$last->format('Y-m'));
+    });
+
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/reports/month'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Reports::Month')
+        ->where('month', $last->format('F Y'))->where('chosen', $last->format('Y-m'))->has('months', 12)->has('next'));
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/reports/month?month=2099-01'))->assertInertia(fn (Assert $p) => $p->where('chosen', $last->format('Y-m')));
+    $this->actingAs($this->staff)->get($this->app('/glow-salon/reports/month'))->assertForbidden();
+
+    // Switched off: no email next month.
+    $this->actingAs($this->owner)->put($this->app('/glow-salon/reports/monthly-report'), ['on' => false])->assertSessionHas('status');
+    $this->travelTo(CarbonImmutable::parse('first day of next month', $this->tz)->setTime(9, 0));
+    $this->artisan('reports:send-summaries');
+    Mail::assertSent(MonthlyReportMail::class, 1);
+});
+
+it('says how the month went in one sentence', function () {
+    expect(MonthlyReport::headline('March', [['label' => 'Visitors', 'value' => '1 240', 'change' => 18.0, 'format' => 'count', 'raw' => 1240.0],
+        ['label' => 'Taken', 'value' => 'R48 300', 'change' => 32.5, 'format' => 'money', 'raw' => 48300.0],
+        ['label' => 'Bookings', 'value' => '31', 'change' => -5.0, 'format' => 'count', 'raw' => 31.0]]))
+        ->toBe('March was better than the month before: taken up 33% to R48 300 and visitors up 18% to 1 240.')
+        ->and(MonthlyReport::headline('March', []))->toBe('March was quiet — here’s how to make next month busier.');
 });

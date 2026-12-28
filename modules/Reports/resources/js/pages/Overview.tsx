@@ -19,6 +19,7 @@ interface Props {
   trends?: Trend[];
   sections: Section[];
   summary: 'weekly' | 'monthly' | 'off' | null; // owners only
+  monthlyReport: boolean | null; // 146, owners only
 }
 
 /** Reports: every module's section, compared with the previous period. */
@@ -145,6 +146,27 @@ export default function Overview(p: Props) {
                 <option value="off">{__('Off')}</option>
               </select>
             </label>
+          )}
+          {p.monthlyReport !== null && (
+            <>
+              <a className="underline" href={`${window.location.pathname}/month`}>
+                {__('Your month in plain words')}
+              </a>
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={p.monthlyReport}
+                  onChange={(e) =>
+                    router.put(
+                      `${window.location.pathname}/monthly-report`,
+                      { on: e.target.checked },
+                      { preserveScroll: true },
+                    )
+                  }
+                />
+                {__('Email it to me on the 1st')}
+              </label>
+            </>
           )}
         </div>
 

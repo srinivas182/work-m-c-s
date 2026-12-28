@@ -81,7 +81,7 @@ it('credits orders made on the site to where the visitor came from — never bac
     $this->member($owner, $this->glow);
     $this->ctx->run($this->glow, fn () => app(Team::class)->add($owner->id, 'Owner', 'owner'));
     $site = collect($this->actingAs($owner)->get($this->app('/glow-salon/reports'))->viewData('page')['props']['sections'])->firstWhere('key', 'website');
-    expect(array_column($site['metrics'], 'value', 'label'))->toBe(['Visitors' => 2, 'Page views' => 2, 'Orders and bookings from the site' => 1])
+    expect(array_column($site['metrics'], 'value', 'label'))->toBe(['Visitors' => 2, 'Page views' => 2, 'Orders and bookings from the site' => 1, 'Enquiries' => 0])
         ->and($site['rows']['data'])->toContain(['Google', '1', '1'])->toContain(['Direct', '1', '0'])
         ->and($site['highlights'])->toContain('Visitors from Google made the most orders and bookings.');
 });
