@@ -278,6 +278,17 @@
               }
             },
             {
+              "id": "ba",
+              "type": "BeforeAfter",
+              "version": 1,
+              "props": {
+                "heading": "Before & after",
+                "intro": "Slide to see the difference — your own before and after photos go here.",
+                "layout": "slider",
+                "items": []
+              }
+            },
+            {
               "id": "reviews",
               "type": "Testimonials",
               "version": 1,

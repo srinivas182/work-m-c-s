@@ -344,8 +344,9 @@ C_MENU = [
 t.page('home', 'Home', [
     promo('promo', 'Free delivery over R350 within 5 km — every day.', 'Order now', '/order'),
     sig(hero('picker', 'Hungry? Order in three taps.', 'Smash burgers, wraps and curries made fresh in Durban North. Delivered hot or ready to collect — pay online, by card or cash on delivery.',
-             ('Order now', '/order'), ('See the menu', '/menu'), images=[burger],
-             facts=('Burgers', 'Wraps', 'Curries', 'Sides')), kicker='Open daily · Delivery 25–35 min', factsLabel='What are you craving?'),
+             ('Start my order', '/order'), ('See the menu', '/menu'), images=[burger],
+             facts=('Burgers', 'Wraps', 'Curries', 'Sides')), kicker='Open daily · Delivery 25–35 min', factsLabel='What are you craving?',
+        orderBox='yes'),  # 134a: delivery or collect, and the address, before the menu
     stats('facts', 'Fast facts', [('25–35', 'minutes to your door'), ('15', 'minutes to collect'), ('8 km', 'delivery area'), ('Cash', 'or card on delivery')]),
     sig(shop(t, 'home', 'popular', 'Most ordered this week.', [
         ('Double smash burger', 119, None, 'smash'), ('Peri-peri chicken wrap', 89, None, 'wrap'), ('Chicken curry & naan', 109, None, 'curry'),

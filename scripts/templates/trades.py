@@ -202,6 +202,7 @@ t.page('home', 'Home', [
         ('camera', 'Weekly photos', 'See progress without visiting.'), ('calendar', 'A real timeline', 'Week by week, from day one.'),
         ('users', 'Our own team', 'No strangers on your site.'), ('home', 'Clean every day', 'Dust sheets, tidy site, final clean.')]), layout='numbered', kicker='Trust'),
     track(foreman, 'Building with us?'),
+    before_after('Before & after', 'Slide to see the difference — your own before and after photos go here.'),  # 134a: slider for the owner's own photos
     sig(said(t, 'home', 'Homeowners say', [
         ('Finished a week early and exactly on the quote. The Friday photos meant we never had to chase.', 'Priya & Dev', 'Umhlanga · Kitchen', 5),
         ('They found rot behind the wall, showed us photos and a price, and waited for our yes. Honest people.', 'Mark T.', 'Berea · Bathroom', 5),
@@ -311,6 +312,9 @@ t.page('home', 'Home', [
         ('Home Solar', ['Most family homes', '5 kW inverter', '10 kWh lithium battery', '8 × 550 W panels', 'App to track savings'], 89500, True, 'Choose Home Solar', '/assessment'),
         ('Business Pro', ['Shops, salons and offices', '8 kW inverter', '15 kWh lithium battery', '14 × 550 W panels'], 165000, False, 'Choose Business Pro', '/assessment')],
         intro='Installed prices including VAT, COC and a free follow-up check after three months. Final price after a free site assessment.')),
+    blk('savings', 'Savings', heading='How much could solar save you?', intro='Slide to your monthly electricity bill — see the system you’d need and what you could save.',
+        rate='3.40', sunHours='5', costPerKw='', note='An estimate only, based on Gauteng sun and today’s tariffs. We confirm the size and price at your free site assessment.',
+        ctaLabel='Get my exact quote', ctaHref='/assessment'),  # 134a: the savings calculator
     steps('how', 'From quote to power in a week', [('Free site assessment', 'We check your roof, DB board and bills.'), ('Your design', 'A system sized to what must keep running.'),
                                                    ('Installed in a day', 'Most homes, with a COC.'), ('Track your savings', 'On the app, from day one.')]),
     sig(image_text('install', 'Installed properly, by our own team', 'Accredited electricians, neat cabling, a new DB board where it’s needed and a COC on handover. We never subcontract — the team that quotes is the team that installs.', engineers, side='left', button=('How it works', '/how-it-works')),
@@ -343,7 +347,8 @@ t.page('packages', 'Packages', [
         ('Home Solar', ['Most family homes', '5 kW inverter', '10 kWh battery', '8 × 550 W panels'], 89500, True, 'Choose Home Solar', '/assessment'),
         ('Business Pro', ['Shops and offices', '8 kW inverter', '15 kWh battery', '14 × 550 W panels'], 165000, False, 'Choose Business Pro', '/assessment')],
            intro='Installed prices including VAT and COC.'),
-    text('size', 'Not sure which?', 'Tell us your monthly bill and what must keep running in an outage — we’ll suggest a size, and confirm it at your free site assessment.'),
+    blk('size', 'Savings', heading='Not sure which?', intro='Slide to your monthly bill for a first idea — we confirm it at your free site assessment.',
+        rate='3.40', sunHours='5', costPerKw='', note='An estimate only. Batteries are sized to what must keep running in an outage.', ctaLabel='Book my free assessment', ctaHref='/assessment'),
 ])
 
 t.page('how-it-works', 'How it works', [

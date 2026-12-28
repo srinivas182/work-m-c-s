@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Shop\Support;
 
+use Illuminate\Support\Collection;
 use Wurk\Payments\Contracts\BusinessPayments;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Shop\Growth\BoughtTogether;
@@ -43,6 +44,7 @@ final class ShopCatalog implements ProductCatalog
                 'price_cents' => $cheapest->price_cents, 'varies' => $vs->pluck('price_cents')->unique()->count() > 1,
                 'compare_at_cents' => $cheapest->compare_at_cents, 'photo' => ($p->photos ?? [])[0] ?? null,
                 'in_stock' => $vs->contains(fn (Variant $v) => $v->stock === null || $v->stock > 0),
+                'sizes' => self::sizes($vs), // 134a: the sizes in stock, shown on the product's card
             ];
         }
 
@@ -109,5 +111,28 @@ final class ShopCatalog implements ProductCatalog
 
         return array_values(array_map(fn (array $s) => ['name' => (string) $s['name'], 'slug' => (string) $s['slug'], 'price_cents' => (int) $s['price_cents'], 'photo' => $s['photo'] ?? null],
             array_slice($others, 0, 4)));
+    }
+
+    /**
+     * 134a: a product's sizes still in stock, in the shop's own order ("S", "M", "L") — from each variant's "Size" choice.
+     *
+     * @param  Collection<int, Variant>  $variants
+     * @return list<string>
+     */
+    private static function sizes(Collection $variants): array
+    {
+        $out = [];
+        foreach ($variants->sortBy('position') as $v) {
+            if ($v->stock !== null && $v->stock <= 0) {
+                continue;
+            }
+            foreach ((array) ($v->values ?? []) as $option => $value) {
+                if (is_string($option) && strcasecmp(trim($option), 'size') === 0 && is_scalar($value) && trim((string) $value) !== '') {
+                    $out[trim((string) $value)] = true;
+                }
+            }
+        }
+
+        return array_slice(array_keys($out), 0, 8);
     }
 }

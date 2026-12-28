@@ -61,6 +61,11 @@ export interface HeroProps extends Record<string, unknown> {
    * “Planning a…”), e.g. “Join us for…”.
    */
   factsLabel?: string;
+  /**
+   * Sprint 134a, chooser layout: 'yes' puts a “Delivery or collect?” box with the customer's street or suburb where
+   * the main button was — it opens the main link with both chosen, and checkout starts with them.
+   */
+  orderBox?: 'yes' | 'no';
   /** Up to 5; how many are used depends on the layout. */
   images: Photo[];
   /** Slideshow only: advance on its own (slowly, pausable, never with reduced motion). */
@@ -1511,6 +1516,76 @@ const withService = (href: string, service: string) =>
  * booking?”: each choice (the facts) opens the booking with that service chosen; a tall portrait on the right. The
  * client starts booking from the first screen instead of hunting for the price list.
  */
+/**
+ * “Delivery or collect?” (Sprint 134a): the takeaway's first question, with the street or suburb, opening the menu
+ * (?mode=&address=) — a plain GET form; checkout starts with both chosen.
+ */
+function OrderBox({ p, site }: { p: HeroProps; site: SiteContext }) {
+  const pill =
+    'flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[var(--s-border)] bg-[var(--s-bg)] px-4 text-sm font-semibold has-[:checked]:border-[var(--s-fg)] has-[:checked]:bg-[var(--s-fg)] has-[:checked]:text-[var(--s-bg)] has-[:focus-visible]:outline-2';
+  return (
+    <form
+      method="get"
+      action={site.editing ? undefined : p.primaryHref}
+      aria-label="Start your order"
+      className="mt-5 grid gap-3"
+    >
+      <fieldset className="grid grid-cols-2 gap-2">
+        <legend className="sr-only">Delivery or collect?</legend>
+        <label className={pill}>
+          <input
+            type="radio"
+            name="mode"
+            value="delivery"
+            defaultChecked
+            className="sr-only"
+            disabled={site.editing}
+          />
+          Delivery
+        </label>
+        <label className={pill}>
+          <input
+            type="radio"
+            name="mode"
+            value="collection"
+            className="sr-only"
+            disabled={site.editing}
+          />
+          Collect
+        </label>
+      </fieldset>
+      <label className="grid gap-1.5 text-sm font-semibold">
+        Your street or suburb
+        <input
+          type="text"
+          name="address"
+          autoComplete="street-address"
+          placeholder="e.g. 12 Broadway, Durban North"
+          className="min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 font-normal"
+          disabled={site.editing}
+        />
+      </label>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button
+          type="submit"
+          disabled={site.editing}
+          className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)]"
+        >
+          {p.primaryLabel || 'Start my order'}
+        </button>
+        {p.secondaryLabel && (
+          <a
+            href={site.editing ? undefined : p.secondaryHref}
+            className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline"
+          >
+            {p.secondaryLabel} →
+          </a>
+        )}
+      </div>
+    </form>
+  );
+}
+
 function Picker({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
   return (
     <section className="s-hero-picker overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
@@ -1539,22 +1614,26 @@ function Picker({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: P
                 </ul>
               </nav>
             )}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a
-                href={site.editing ? undefined : p.primaryHref}
-                className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)]"
-              >
-                {p.primaryLabel || 'Book now'}
-              </a>
-              {p.secondaryLabel && (
+            {p.orderBox === 'yes' ? (
+              <OrderBox p={p} site={site} />
+            ) : (
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <a
-                  href={site.editing ? undefined : p.secondaryHref}
-                  className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline"
+                  href={site.editing ? undefined : p.primaryHref}
+                  className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)]"
                 >
-                  {p.secondaryLabel} →
+                  {p.primaryLabel || 'Book now'}
                 </a>
-              )}
-            </div>
+                {p.secondaryLabel && (
+                  <a
+                    href={site.editing ? undefined : p.secondaryHref}
+                    className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline"
+                  >
+                    {p.secondaryLabel} →
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
         <div className="relative">
@@ -2269,6 +2348,14 @@ export const Hero: BlockDefinition<HeroProps> = {
       kind: 'text',
       label: 'Line above the links (chooser) or the checklist title',
       max: 40,
+    },
+    orderBox: {
+      kind: 'select',
+      label: 'Delivery or collect box (chooser layout)',
+      options: [
+        { value: 'no', label: 'No — just the button' },
+        { value: 'yes', label: 'Yes — ask delivery or collect, and the address' },
+      ],
     },
     facts: {
       kind: 'list',

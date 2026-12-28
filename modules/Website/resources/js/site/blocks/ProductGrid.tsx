@@ -21,6 +21,7 @@ export interface ProductGridProps extends Record<string, unknown> {
     price_cents: number;
     compare_at_cents?: number | null;
     photo?: string;
+    sizes?: string[];
   }[];
 }
 
@@ -113,6 +114,7 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
       compare_at_cents: x.compare_at_cents ?? null,
       photo: x.photo ?? null,
       in_stock: true,
+      sizes: x.sizes,
     }));
     const all = site.products ?? examples ?? SAMPLES;
     const items = all
@@ -246,6 +248,7 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
                       )}
                       {!x.in_stock && <span className="text-sm font-semibold">Sold out</span>}
                     </span>
+                    <Sizes sizes={x.sizes} />
                   </a>
                 </li>
               ))}
@@ -300,6 +303,25 @@ function Tile({ x, big = false, editing }: { x: ProductSummary; big?: boolean; e
           )}
         </p>
       </div>
+      <Sizes sizes={x.sizes} />
     </a>
+  );
+}
+
+/** 134a: the sizes in stock, at a glance on the card (the product page has the size buttons). */
+function Sizes({ sizes }: { sizes?: string[] }) {
+  if (!sizes?.length) return null;
+  return (
+    <p className="mt-2 flex flex-wrap gap-1.5 text-xs">
+      <span className="sr-only">Sizes in stock: </span>
+      {sizes.map((s) => (
+        <span
+          key={s}
+          className="inline-flex min-w-7 items-center justify-center rounded-[calc(var(--s-radius)*0.5)] border border-[var(--s-border)] px-1.5 py-0.5 font-medium text-[var(--s-fg-muted)]"
+        >
+          {s}
+        </span>
+      ))}
+    </p>
   );
 }

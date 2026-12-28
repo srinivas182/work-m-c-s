@@ -154,6 +154,7 @@ export function rewriteLinks(
 /** The islands that work in a preview: booking (on sample times), galleries, maps, videos, slideshows. */
 const PREVIEW_ISLANDS = new Set([
   'booking',
+  'savings', // 134a: the solar savings calculator
   'lightbox',
   'before-after',
   'map',

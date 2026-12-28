@@ -120,7 +120,7 @@
                 "layout": "picker",
                 "heading": "Hungry? Order in three taps.",
                 "text": "Smash burgers, wraps and curries made fresh in Durban North. Delivered hot or ready to collect — pay online, by card or cash on delivery.",
-                "primaryLabel": "Order now",
+                "primaryLabel": "Start my order",
                 "primaryHref": "/order",
                 "secondaryLabel": "See the menu",
                 "secondaryHref": "/menu",
@@ -146,7 +146,8 @@
                 ],
                 "autoplay": false,
                 "kicker": "Open daily · Delivery 25–35 min",
-                "factsLabel": "What are you craving?"
+                "factsLabel": "What are you craving?",
+                "orderBox": "yes"
               }
             },
             {

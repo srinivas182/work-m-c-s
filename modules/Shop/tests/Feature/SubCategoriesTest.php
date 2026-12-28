@@ -64,3 +64,18 @@ it('tells the website a product’s category and the category holding it', funct
     $product = ($this->in)(fn () => app(ProductCatalog::class)->published()[0]);
     expect($product['category'])->toBe('Dresses')->and($product['categories'])->toBe(['Dresses', 'Women']);
 });
+
+it('tells the website the sizes still in stock, for the product cards (134a)', function () {
+    $this->actingAs($this->owner)->post($this->base.'/products', ['name' => 'Linen shirt', 'description' => '', 'category_id' => null, 'status' => 'published',
+        'options' => ['Size', 'Colour'], 'photos' => [], 'variants' => [
+            ['values' => ['Size' => 'S', 'Colour' => 'White'], 'sku' => null, 'price_cents' => 62000, 'compare_at_cents' => null, 'stock' => 2],
+            ['values' => ['Size' => 'M', 'Colour' => 'White'], 'sku' => null, 'price_cents' => 62000, 'compare_at_cents' => null, 'stock' => 0], // sold out
+            ['values' => ['Size' => 'L', 'Colour' => 'Navy'], 'sku' => null, 'price_cents' => 62000, 'compare_at_cents' => null, 'stock' => null],
+            ['values' => ['Size' => 'S', 'Colour' => 'Navy'], 'sku' => null, 'price_cents' => 62000, 'compare_at_cents' => null, 'stock' => 4],
+        ]])->assertSessionHasNoErrors();
+    $this->actingAs($this->owner)->post($this->base.'/products', ['name' => 'Tote', 'description' => '', 'category_id' => null, 'status' => 'published',
+        'options' => [], 'photos' => [], 'variants' => [['values' => [], 'sku' => null, 'price_cents' => 45000, 'compare_at_cents' => null, 'stock' => 3]]])->assertSessionHasNoErrors();
+
+    $products = collect(($this->in)(fn () => app(ProductCatalog::class)->published()))->keyBy('name');
+    expect($products['Linen shirt']['sizes'])->toBe(['S', 'L'])->and($products['Tote']['sizes'])->toBe([]);
+});

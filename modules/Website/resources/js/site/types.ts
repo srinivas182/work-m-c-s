@@ -130,6 +130,8 @@ export interface ProductSummary {
   compare_at_cents: number | null;
   photo: string | null;
   in_stock: boolean;
+  /** 134a: the sizes in stock (from the variants' "Size" choice), shown on the card. */
+  sizes?: string[];
 }
 
 /** A product's own page (from the Shop module, via ProductCatalog::pages()). */

@@ -352,10 +352,11 @@ def where(t, page, heading, intro, names, note=''):
 
 
 def shop(t, page, id, heading, rows, intro='', limit='up-to-6'):
-    """Products from the shop; the example shows (name, rand, was rand or None, photo slot)."""
+    """Products from the shop; the example shows (name, rand, was rand or None, photo slot[, sizes])."""
     b = blk(id, 'ProductGrid', heading=heading, intro=intro, category='', limit=limit)
-    t.sb(page, id, samples=[{'name': n, 'price_cents': int(r * 100), 'compare_at_cents': (int(w * 100) if w else None), 'photo': t.photo(s)['src']}
-                            for n, r, w, s in rows])
+    # 134a: an optional fifth item — the sizes in stock, shown on the card (fashion).
+    t.sb(page, id, samples=[{'name': row[0], 'price_cents': int(row[1] * 100), 'compare_at_cents': (int(row[2] * 100) if row[2] else None), 'photo': t.photo(row[3])['src'],
+                             **({'sizes': list(row[4])} if len(row) > 4 else {})} for row in rows])
     return b
 
 

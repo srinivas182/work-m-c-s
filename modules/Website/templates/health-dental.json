@@ -305,6 +305,17 @@
               }
             },
             {
+              "id": "ba",
+              "type": "BeforeAfter",
+              "version": 1,
+              "props": {
+                "heading": "Before & after",
+                "intro": "Slide to see the smile — your own before and after photos (with patients’ consent) go here.",
+                "layout": "slider",
+                "items": []
+              }
+            },
+            {
               "id": "reviews",
               "type": "Testimonials",
               "version": 1,
