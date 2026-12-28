@@ -259,7 +259,7 @@ export default function AgentKit({
             >
               {__(label)}
               <span
-                className={`rounded-full px-1.5 text-xs ${tab === key ? 'bg-white/20' : 'bg-neutral-4'}`}
+                className={`rounded-full px-1.5 text-xs ${tab === key ? 'bg-primary-fg text-primary' : 'bg-neutral-4'}`}
               >
                 {counts[key] ?? 0}
               </span>
