@@ -130,6 +130,7 @@ Route::tenant(function (): void {
         Route::put('/chats/{chat}', [WebsiteChatController::class, 'status'])->name('chats.status');
         Route::get('/enquiries', [EnquiriesController::class, 'index'])->name('enquiries');
         Route::put('/enquiries/settings', [EnquiriesController::class, 'settings'])->name('enquiries.settings');
+        Route::put('/enquiries/fast-reply', [EnquiriesController::class, 'fastReply'])->name('enquiries.fast-reply'); // 138
         Route::get('/enquiries/{enquiry}/files/{file}', [EnquiriesController::class, 'file'])->middleware('throttle:60,1,enquiry-files')->name('enquiries.file');
         Route::put('/enquiries/{enquiry}', [EnquiriesController::class, 'status'])->name('enquiries.status');
         Route::get('/menus', [MenusController::class, 'show'])->name('menus');

@@ -14,6 +14,7 @@ interface PushNotifications
     public const KINDS = [
         'booking' => 'New bookings and changes',
         'chat' => 'A chat waiting for a person',
+        'enquiry' => 'New enquiries and quote requests', // 138
         'order' => 'New orders',
         'payment' => 'Payments received',
         'credits' => 'Credits running low',

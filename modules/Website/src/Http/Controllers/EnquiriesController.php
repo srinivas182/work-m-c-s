@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Website\Models\Enquiry;
 use Wurk\Website\Models\EnquiryFile;
+use Wurk\Website\Support\FastReply;
 use Wurk\Website\Support\Pages;
 use Wurk\Website\Support\Uploads\FormFiles;
 
@@ -37,6 +38,8 @@ final class EnquiriesController
                     'contact_id' => Gate::allows('contacts.view') ? $e->contact_id : null, 'lead_id' => Gate::allows('leads.view') ? $e->lead_id : null])->all(),
             'newCount' => Enquiry::query()->where('status', 'new')->count(),
             'notifyEmail' => $site->settings['enquiry_email'] ?? '',
+            'fastReply' => [...app(FastReply::class)->settings(), 'whatsappReady' => app(FastReply::class)->whatsappReady(), 'speed' => app(FastReply::class)->speed()], // 138
+            'open' => is_string($o = $request->query('open')) ? $o : null,
             'base' => route('tenant.website.enquiries', [], false),
         ]);
     }
@@ -44,7 +47,9 @@ final class EnquiriesController
     public function status(Request $request, string $enquiry): RedirectResponse
     {
         $status = (string) $request->validate(['status' => ['required', 'in:new,read,archived']])['status'];
-        Enquiry::query()->findOrFail($enquiry)->update(['status' => $status]);
+        $e = Enquiry::query()->findOrFail($enquiry);
+        $e->update(['status' => $status]);
+        app(FastReply::class)->answered($e); // 138: how fast the business answers
 
         return back();
     }
@@ -56,6 +61,17 @@ final class EnquiriesController
         $site->update(['settings' => [...$site->settings, 'enquiry_email' => $email]]);
 
         return back()->with('status', $email ? "New requests will be emailed to {$email}." : 'Email notifications turned off.');
+    }
+
+    /** Sprint 138: the instant reply and the reminder. */
+    public function fastReply(Request $request, AuditLog $audit): RedirectResponse
+    {
+        $data = $request->validate(['enabled' => ['required', 'boolean'], 'whatsapp' => ['required', 'boolean'], 'minutes' => ['required', 'integer', 'in:'.implode(',', FastReply::MINUTES)]]);
+        $settings = ['enabled' => (bool) $data['enabled'], 'whatsapp' => (bool) $data['whatsapp'], 'minutes' => (int) $data['minutes']];
+        app(FastReply::class)->save($settings);
+        $audit->record('website.fast_reply_changed', 'site', null, $settings);
+
+        return back()->with('status', $settings['enabled'] ? 'Instant replies are on.' : 'Instant replies are off.');
     }
 
     /** A visitor's file: clean files only, for this enquiry; always saved (never opened in the browser); logged; not cached. */

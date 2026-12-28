@@ -108,6 +108,7 @@ use Wurk\Website\Support\CoexistenceSync;
 use Wurk\Website\Support\DesignSampleSites;
 use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
+use Wurk\Website\Support\FastReply;
 use Wurk\Website\Support\FooterLinks;
 use Wurk\Website\Support\HeadlineTests;
 use Wurk\Website\Support\LaunchChecklist;
@@ -260,6 +261,14 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
                 ->map(fn (ReceptionistConversation $c) => ['id' => 'chat:'.$c->id, 'kind' => __('Chat waiting'), 'title' => $c->name ?: __('A customer'),
                     'detail' => __('Waiting since :time', ['time' => $c->last_message_at->diffForHumans()]), 'at' => $c->last_message_at->toIso8601String(),
                     'url' => route('tenant.website.chats', ['open' => $c->id]), 'actions' => [['label' => __('Answer'), 'url' => route('tenant.website.chats', ['open' => $c->id]), 'data' => [], 'tone' => 'primary', 'link' => true]]])->all());
+            // 138: website enquiries nobody has opened after the owner's chosen minutes — answer while they're still keen.
+            $wait = app(FastReply::class)->settings()['minutes'];
+            foreach (Enquiry::query()->where('status', 'new')->where('created_at', '<=', now()->subMinutes($wait))->latest('created_at')->limit(5)->get() as $e) {
+                $open = route('tenant.website.enquiries', ['open' => $e->id]);
+                $items[] = ['id' => 'enquiry:'.$e->id, 'kind' => __('Enquiry waiting'), 'title' => $e->name,
+                    'detail' => __('Waiting since :time', ['time' => $e->created_at->diffForHumans()]).($e->service !== null ? ' · '.$e->service : ''), 'at' => $e->created_at->toIso8601String(),
+                    'url' => $open, 'actions' => [['label' => __('Answer'), 'url' => $open, 'data' => [], 'tone' => 'primary', 'link' => true]]];
+            }
             $photos = collect(app(LaunchChecklist::class)->steps())->firstWhere('key', 'photos');
             if (is_array($photos) && ! $photos['done'] && Page::query()->exists()) {
                 $items[] = ['id' => 'photos', 'kind' => __('Website'), 'title' => (string) $photos['label'], 'detail' => __('Customers trust real photos of your business.'),
