@@ -1,21 +1,21 @@
 {
   "category": "retail",
   "key": "retail-boutique",
-  "name": "Boutique",
+  "name": "Fashion boutique",
   "position": 1,
-  "description": "Signature diptych: a clothing and accessories boutique — two photos side by side, new arrivals with prices, accessories, personal styling appointments, trunk shows and a visit page.",
+  "description": "A fashion boutique that sells online: categories as choices on the first screen, bestsellers with prices, sizes 6–22 with a fit guide, delivery and free returns, the studio, styling appointments and click & collect.",
   "definition": {
     "branding": {
-      "primary": "#8E3B46",
-      "secondary": "#D4B483",
-      "font_pairing": "brasserie",
-      "corners": "soft",
+      "primary": "#2E2A26",
+      "secondary": "#C9A27E",
+      "font_pairing": "couture",
+      "corners": "square",
       "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "New in",
+          "label": "Shop",
           "type": "page",
           "page": "new-in"
         },
@@ -25,14 +25,14 @@
           "page": "accessories"
         },
         {
-          "label": "Personal styling",
+          "label": "Size guide",
           "type": "page",
-          "page": "styling"
+          "page": "sizes"
         },
         {
-          "label": "Trunk shows",
+          "label": "Styling",
           "type": "page",
-          "page": "events"
+          "page": "styling"
         },
         {
           "label": "About",
@@ -47,14 +47,19 @@
       ],
       "footer": [
         {
-          "label": "Gift cards",
+          "label": "Delivery & returns",
           "type": "page",
-          "page": "gift-cards"
+          "page": "delivery"
         },
         {
-          "label": "Visit & contact",
+          "label": "FAQs",
           "type": "page",
-          "page": "visit"
+          "page": "faqs"
+        },
+        {
+          "label": "Size guide",
+          "type": "page",
+          "page": "sizes"
         },
         {
           "label": "Privacy policy",
@@ -79,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Women’s clothing boutique — dresses, workwear and accessories | {{business}}",
-        "seo_description": "Dresses, workwear, shoes and handmade jewellery in sizes 6 to 22, with free personal styling. Shop online or visit us at  Maine.",
+        "seo_title": "Locally made women’s clothing — {{business}}",
+        "seo_description": "Dresses, linen and denim designed and sewn in Johannesburg. Sizes 6–22, free delivery over R800, 30-day returns.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -101,7 +106,7 @@
               "version": 1,
               "props": {
                 "text": "",
-                "linkLabel": "Shop dresses",
+                "linkLabel": "Shop new in",
                 "linkHref": "/new-in",
                 "starts": "",
                 "ends": ""
@@ -112,35 +117,72 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
-                "heading": "Dressed for every day you want to remember.",
-                "text": "Dresses, workwear, shoes and jewellery — chosen piece by piece, in sizes 6 to 22, with someone in the shop who’ll tell you honestly what suits you.",
+                "layout": "picker",
+                "heading": "Made in Joburg. Made to be worn.",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22.",
                 "primaryLabel": "Shop new in",
                 "primaryHref": "/new-in",
-                "secondaryLabel": "Book a styling session",
-                "secondaryHref": "/styling",
-                "facts": [],
+                "secondaryLabel": "Find your size",
+                "secondaryHref": "/sizes",
+                "facts": [
+                  {
+                    "text": "Dresses"
+                  },
+                  {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/retail-boutique/hero-a-1600.webp",
-                    "alt": "Two friends choosing clothes in the boutique"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/hero-b-1600.webp",
-                    "alt": "A customer leaving with shopping bags, smiling"
+                    "alt": "A woman in a green flowing dress"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Boutique · Menlyn Maine"
+                "kicker": "New summer collection",
+                "factsLabel": "Shop by category"
               }
             },
             {
-              "id": "new",
+              "id": "promise",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Shop with confidence",
+                "note": "",
+                "items": [
+                  {
+                    "value": "2–4 days",
+                    "label": "delivery, free over R800"
+                  },
+                  {
+                    "value": "30 days",
+                    "label": "free returns"
+                  },
+                  {
+                    "value": "6–22",
+                    "label": "sizes, with a fit guide"
+                  },
+                  {
+                    "value": "Collect",
+                    "label": "from the studio"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "best",
               "type": "ProductGrid",
               "version": 1,
               "props": {
                 "heading": "New this week",
-                "intro": "New pieces every Thursday — small sizes runs, so don’t wait.",
+                "intro": "Small runs — when a size sells out, it may not come back.",
                 "category": "",
                 "limit": "up-to-6",
                 "layout": "shelf",
@@ -150,97 +192,91 @@
               }
             },
             {
-              "id": "collections",
+              "id": "cats",
               "type": "ServiceCards",
               "version": 1,
               "props": {
-                "kicker": "Shop by",
-                "heading": "Find your next favourite",
+                "kicker": "Shop by category",
+                "heading": "Find your next favourite.",
                 "intro": "",
                 "items": [
                   {
                     "title": "Dresses",
-                    "text": "Day, work and occasion.",
+                    "text": "Wrap, slip and shirt dresses for every day.",
                     "image": "/images/templates/retail-boutique/rails-1600.webp",
-                    "imageAlt": "Browsing a rail of bright dresses",
+                    "imageAlt": "Dresses on the rails in the studio",
                     "price": 0,
-                    "linkHref": "/new-in"
+                    "linkHref": "/new-in?service=Dresses"
                   },
                   {
-                    "title": "Accessories",
-                    "text": "Bags, scarves and handmade jewellery.",
-                    "image": "/images/templates/retail-boutique/scarves-1600.webp",
-                    "imageAlt": "Headscarves styled on display busts",
+                    "title": "Tops & linen",
+                    "text": "Breathable linen and soft cotton.",
+                    "image": "/images/templates/retail-boutique/shirts-1600.webp",
+                    "imageAlt": "Linen shirts in soft colours on hangers",
                     "price": 0,
-                    "linkHref": "/accessories"
+                    "linkHref": "/new-in?service=Tops%20%26%20linen"
                   },
                   {
-                    "title": "Workwear",
-                    "text": "Trousers, blouses and blazers.",
-                    "image": "/images/templates/retail-boutique/choose-1600.webp",
-                    "imageAlt": "A customer choosing a pastel top",
+                    "title": "Denim",
+                    "text": "High-rise, straight and wide-leg.",
+                    "image": "/images/templates/retail-boutique/denim-1600.webp",
+                    "imageAlt": "Folded denim in a stack",
                     "price": 0,
-                    "linkHref": "/new-in"
+                    "linkHref": "/new-in?service=Denim"
                   }
-                ]
+                ],
+                "layout": "mosaic"
               }
             },
             {
-              "id": "promise",
-              "type": "Statement",
-              "version": 1,
-              "props": {
-                "kicker": "How we shop for you",
-                "text": "We buy small runs from South African designers and a few favourites from Lagos and Nairobi — so you won’t meet your dress at the next wedding.",
-                "signature": "",
-                "linkLabel": "Our story",
-                "linkHref": "/about"
-              }
-            },
-            {
-              "id": "styling",
+              "id": "studio",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "An hour with a stylist, on us",
-                "text": "Book a styling session and we’ll pull pieces in your size before you arrive — for a wedding, a new job or a wardrobe that works. There’s no charge, and no pressure to buy.",
-                "image": "/images/templates/retail-boutique/sunny-1600.webp",
-                "imageAlt": "Smiling with shopping bags on a sunny day",
+                "heading": "Sewn in Maboneng",
+                "text": "Every piece is cut and sewn by our team of six in a studio on Fox Street. Small runs mean less waste — and that you won’t meet your dress at every party.",
+                "image": "/images/templates/retail-boutique/studio-1600.webp",
+                "imageAlt": "A bright studio with plants and a rail of clothes",
                 "imageSide": "left",
-                "buttonLabel": "Book a styling session",
-                "buttonHref": "/styling",
+                "buttonLabel": "Our story",
+                "buttonHref": "/about",
                 "layout": "overlap",
-                "kicker": "Personal styling",
-                "image2": "/images/templates/retail-boutique/scarves-1600.webp",
-                "image2Alt": "Headscarves styled on display busts"
+                "kicker": "The studio",
+                "image2": "/images/templates/retail-boutique/choose-1600.webp",
+                "image2Alt": "Choosing an outfit together"
               }
             },
             {
-              "id": "why",
+              "id": "fit",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Shopping with us",
+                "heading": "Sizes that fit real bodies",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "truck",
-                    "title": "Free delivery",
-                    "text": "On orders over R800 in South Africa."
+                    "icon": "heart",
+                    "title": "Sizes 6–22",
+                    "text": "Every style, every size."
                   },
                   {
                     "icon": "check",
-                    "title": "Easy exchanges",
-                    "text": "30 days, in store or by courier."
+                    "title": "Fit guide",
+                    "text": "Measurements on every page."
                   },
                   {
                     "icon": "message",
-                    "title": "WhatsApp shopping",
-                    "text": "Send a photo, we’ll find it in your size."
+                    "title": "Ask us",
+                    "text": "WhatsApp for fit advice."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "Free returns",
+                    "text": "Within 30 days."
                   }
                 ],
-                "layout": "numbered",
-                "kicker": "Good to know"
+                "layout": "icons",
+                "kicker": "Fit"
               }
             },
             {
@@ -251,62 +287,91 @@
                 "heading": "Customers say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "band",
+                "layout": "cards",
                 "kicker": "Reviews"
               }
             },
             {
-              "id": "instore",
+              "id": "look",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "In store",
+                "heading": "Wear it your way",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
-                    "alt": "Handmade jewellery on a market table"
-                  },
-                  {
                     "src": "/images/templates/retail-boutique/street-1600.webp",
-                    "alt": "Walking out in a white top and wide trousers"
+                    "alt": "A styled look on the street"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
-                    "alt": "Handcrafted earrings on a stand"
+                    "src": "/images/templates/retail-boutique/sunny-1600.webp",
+                    "alt": "Out shopping on a sunny day"
                   },
                   {
                     "src": "/images/templates/retail-boutique/hero-b-1600.webp",
-                    "alt": "A customer leaving with shopping bags, smiling"
+                    "alt": "A happy customer in her new outfit"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
+                    "alt": "Scarves and accessories on display"
                   },
                   {
                     "src": "/images/templates/retail-boutique/bracelets-1600.webp",
-                    "alt": "Beaded bracelets in every colour"
+                    "alt": "Stacked bracelets on a wrist"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/rails-1600.webp",
-                    "alt": "Browsing a rail of bright dresses"
+                    "src": "/images/templates/retail-boutique/mono-1600.webp",
+                    "alt": "A rail of clothes in black and white"
                   }
                 ],
                 "layout": "strip",
-                "kicker": "Instagram",
+                "kicker": "@amastudio",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "On Central Square, Menlyn Maine",
-                "note": "Public holidays: please check with us.",
-                "layout": "visit",
-                "kicker": "Visit us",
-                "image": "/images/templates/retail-boutique/choose-1600.webp",
-                "imageAlt": "A customer choosing a pastel top",
-                "linkLabel": "Get directions",
-                "linkHref": "/visit"
+                "heading": "Good to know",
+                "items": [
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "2–4 working days, free over R800."
+                  },
+                  {
+                    "question": "Can I return something?",
+                    "answer": "Yes, free within 30 days."
+                  },
+                  {
+                    "question": "Can I try on in person?",
+                    "answer": "Yes — visit the studio, or book a styling session."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Delivery, returns and fittings.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "shop",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "New pieces every Friday.",
+                "text": "Shop online, or try on at the studio.",
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "layout": "photo",
+                "kicker": "New in",
+                "image": "/images/templates/retail-boutique/model-1600.webp",
+                "imageAlt": "A woman in a white tee at golden hour",
+                "secondaryLabel": "Visit the studio",
+                "secondaryHref": "/visit"
               }
             },
             {
@@ -314,8 +379,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -323,7 +388,7 @@
       },
       {
         "key": "new-in",
-        "title": "New in",
+        "title": "Shop",
         "slug": "new-in",
         "is_home": false,
         "seo_title": null,
@@ -347,26 +412,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
-                "heading": "New in",
-                "text": "Fresh every Thursday — dresses, workwear and weekend pieces.",
+                "layout": "picker",
+                "heading": "Shop",
+                "text": "Dresses, linen, denim and accessories — new pieces every Friday.",
                 "primaryLabel": "Shop new in",
                 "primaryHref": "/new-in",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Dresses"
+                  },
+                  {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/retail-boutique/rails-1600.webp",
-                    "alt": "Browsing a rail of bright dresses"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/choose-1600.webp",
-                    "alt": "A customer choosing a pastel top"
+                    "alt": "Dresses on the rails in the studio"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
               }
             },
             {
@@ -374,12 +449,11 @@
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "This week’s arrivals",
+                "heading": "Everything",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-12",
-                "layout": "feature",
-                "kicker": "Shop"
+                "limit": "all",
+                "layout": "grid"
               }
             },
             {
@@ -387,8 +461,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -420,26 +494,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "picker",
                 "heading": "Accessories",
-                "text": "Bags, scarves and handmade jewellery from African makers.",
-                "primaryLabel": "Shop accessories",
-                "primaryHref": "/accessories",
+                "text": "Jewellery, scarves and bags to finish the look.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
-                    "alt": "Headscarves styled on display busts"
+                    "text": "Dresses"
                   },
                   {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
                     "src": "/images/templates/retail-boutique/jewellery-1600.webp",
-                    "alt": "Handmade jewellery on a market table"
+                    "alt": "Gold jewellery on a soft cloth"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
               }
             },
             {
@@ -450,18 +534,8 @@
                 "heading": "Accessories",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-12",
-                "layout": "shelf",
-                "kicker": "Shop"
-              }
-            },
-            {
-              "id": "makers",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Made by hand",
-                "text": "Our jewellery and bags are made by small workshops in Pretoria, Lagos and Abuja. We pay upfront, and we tell you who made each piece."
+                "limit": "up-to-6",
+                "layout": "shelf"
               }
             },
             {
@@ -469,8 +543,118 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "sizes",
+        "title": "Size guide",
+        "slug": "sizes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Size guide",
+                "text": "Sizes 6 to 22 — measure once, shop with confidence.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Dresses"
+                  },
+                  {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/model-1600.webp",
+                    "alt": "A woman in a white tee at golden hour"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How to measure",
+                "text": "Measure your bust at the fullest point, your waist at the narrowest, and your hips at the widest. Between sizes? Take the larger for wrap styles and the smaller for stretch denim — or WhatsApp us and we’ll help."
+              }
+            },
+            {
+              "id": "fits",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our fits",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Relaxed",
+                    "text": "Room to move — linen and shirts."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Tailored",
+                    "text": "Close at the waist — dresses."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Stretch",
+                    "text": "Denim with give."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Unsure?",
+                    "text": "Ask us on WhatsApp."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -478,7 +662,7 @@
       },
       {
         "key": "styling",
-        "title": "Personal styling",
+        "title": "Styling",
         "slug": "styling",
         "is_home": false,
         "seo_title": null,
@@ -502,26 +686,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "picker",
                 "heading": "Personal styling",
-                "text": "An hour with a stylist, free — for weddings, new jobs and wardrobe refreshes.",
-                "primaryLabel": "Book a session",
-                "primaryHref": "/visit",
+                "text": "An hour at the studio, a rail chosen for you.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/retail-boutique/sunny-1600.webp",
-                    "alt": "Smiling with shopping bags on a sunny day"
+                    "text": "Dresses"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/hero-a-1600.webp",
-                    "alt": "Two friends choosing clothes in the boutique"
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/choose-1600.webp",
+                    "alt": "Choosing an outfit together"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
               }
             },
             {
@@ -533,35 +727,36 @@
                 "intro": "",
                 "items": [
                   {
-                    "title": "Book",
-                    "text": "Choose a time and tell us the occasion."
+                    "title": "Book an hour",
+                    "text": "At the studio, free."
                   },
                   {
-                    "title": "We pull pieces",
-                    "text": "In your size, before you arrive."
+                    "title": "Tell us",
+                    "text": "Your occasion, sizes and colours."
                   },
                   {
                     "title": "Try on",
-                    "text": "With honest advice and coffee."
+                    "text": "A rail chosen for you."
                   },
                   {
-                    "title": "Alterations",
-                    "text": "Hems and take-ins done in two days."
+                    "title": "No pressure",
+                    "text": "Buy only what you love."
                   }
                 ]
               }
             },
             {
-              "id": "book-online",
-              "type": "BookOnline",
+              "id": "why",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "mode": "appointments",
-                "heading": "Book a styling session",
-                "intro": "Choose a time — sessions last an hour.",
-                "fallbackText": "Call or message us to book.",
-                "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "heading": "Why book",
+                "text": "Perfect for an event, a new job, or when you just want someone to tell you what works. It’s free.",
+                "image": "/images/templates/retail-boutique/hero-b-1600.webp",
+                "imageAlt": "A happy customer in her new outfit",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -569,104 +764,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "events",
-        "title": "Trunk shows",
-        "slug": "events",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Shop new in",
-                "buttonHref": "/new-in",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "diptych",
-                "heading": "Trunk shows & pop-ups",
-                "text": "Meet the designers, see the new season first, and shop with a glass of something.",
-                "primaryLabel": "Join the list",
-                "primaryHref": "/visit",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
-                    "alt": "Handmade jewellery on a market table"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
-                    "alt": "Handcrafted earrings on a stand"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "next",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "How trunk shows work",
-                "text": "Four times a year we invite a designer to the shop for an evening. You’ll see their new collection before anyone else, order made-to-measure pieces and meet the person who made them. Join our WhatsApp list to be invited."
-              }
-            },
-            {
-              "id": "events",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Past evenings",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
-                    "alt": "Handmade jewellery on a market table"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/bracelets-1600.webp",
-                    "alt": "Beaded bracelets in every colour"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
-                    "alt": "Handcrafted earrings on a stand"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
-                    "alt": "Headscarves styled on display busts"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -698,26 +797,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
+                "layout": "picker",
                 "heading": "Our story",
-                "text": "A small boutique on Central Square since 2017.",
+                "text": "A studio on Fox Street since 2017.",
                 "primaryLabel": "Shop new in",
                 "primaryHref": "/new-in",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/retail-boutique/hero-b-1600.webp",
-                    "alt": "A customer leaving with shopping bags, smiling"
+                    "text": "Dresses"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/street-1600.webp",
-                    "alt": "Walking out in a white top and wide trousers"
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/studio-1600.webp",
+                    "alt": "A bright studio with plants and a rail of clothes"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
               }
             },
             {
@@ -726,35 +835,35 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I opened {{business}} with forty dresses and a lot of nerve. Seven years later we have two hundred pieces, three stylists and customers who drive in from Polokwane — but we still buy every piece as if we were buying it for a friend.",
-                "signature": "Nala Dube, owner",
+                "text": "Ama started at a kitchen table with one sewing machine and a dress that friends kept asking to borrow. Today six of us cut and sew everything in Maboneng, in small runs, in sizes 6 to 22.",
+                "signature": "Amahle, founder",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "shop",
+              "id": "studio",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "The shop",
+                "heading": "The studio",
                 "intro": "",
                 "images": [
                   {
+                    "src": "/images/templates/retail-boutique/studio-1600.webp",
+                    "alt": "A bright studio with plants and a rail of clothes"
+                  },
+                  {
                     "src": "/images/templates/retail-boutique/rails-1600.webp",
-                    "alt": "Browsing a rail of bright dresses"
+                    "alt": "Dresses on the rails in the studio"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/mono-1600.webp",
+                    "alt": "A rail of clothes in black and white"
                   },
                   {
                     "src": "/images/templates/retail-boutique/choose-1600.webp",
-                    "alt": "A customer choosing a pastel top"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
-                    "alt": "Headscarves styled on display busts"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/bag-1600.webp",
-                    "alt": "A woven bag with an African motif"
+                    "alt": "Choosing an outfit together"
                   }
                 ]
               }
@@ -764,17 +873,17 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
         }
       },
       {
-        "key": "gift-cards",
-        "title": "Gift cards",
-        "slug": "gift-cards",
+        "key": "delivery",
+        "title": "Delivery & returns",
+        "slug": "delivery",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -797,76 +906,54 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "diptych",
-                "heading": "Gift cards",
-                "text": "Let her choose — from R250, valid for a year, in store and online.",
-                "primaryLabel": "Buy a gift card",
-                "primaryHref": "/gift",
+                "layout": "picker",
+                "heading": "Delivery & returns",
+                "text": "2–4 days nationwide, and free returns within 30 days.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/retail-boutique/bracelets-1600.webp",
-                    "alt": "Beaded bracelets in every colour"
+                    "text": "Dresses"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
-                    "alt": "Handcrafted earrings on a stand"
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/sunny-1600.webp",
+                    "alt": "Out shopping on a sunny day"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
               }
             },
             {
-              "id": "cards",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Gift cards",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "R250",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Valid for 12 months\nIn store and online",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Buy",
-                    "buttonHref": "/visit"
-                  },
-                  {
-                    "name": "R500",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Valid for 12 months\nFree gift wrap",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Buy",
-                    "buttonHref": "/visit"
-                  },
-                  {
-                    "name": "Styling & R1,000",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "A styling session\nR1,000 to spend",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Buy",
-                    "buttonHref": "/visit"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "how",
+              "id": "delivery",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "How gift cards work",
-                "text": "Buy in store or on WhatsApp and we’ll send a beautiful card by courier or a digital card by email. The card can be used in part, and the balance stays on it for a year."
+                "heading": "Delivery",
+                "text": "Free on orders over R800; R80 below that. Johannesburg orders placed before 12:00 usually arrive the next day. Click & collect from the studio is always free."
+              }
+            },
+            {
+              "id": "returns",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Returns",
+                "text": "Return anything unworn within 30 days for a refund or exchange — we collect it free of charge."
               }
             },
             {
@@ -874,8 +961,112 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "FAQs",
+                "text": "Delivery, returns, sizes and the studio.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Dresses"
+                  },
+                  {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/street-1600.webp",
+                    "alt": "A styled look on the street"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long is delivery?",
+                    "answer": "2–4 working days."
+                  },
+                  {
+                    "question": "Are returns free?",
+                    "answer": "Yes, within 30 days."
+                  },
+                  {
+                    "question": "What sizes do you make?",
+                    "answer": "6 to 22."
+                  },
+                  {
+                    "question": "Can I visit?",
+                    "answer": "Tuesday to Sunday on Fox Street."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or SnapScan."
+                  },
+                  {
+                    "question": "Do you restock?",
+                    "answer": "Some styles — join the list on the product page."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -883,7 +1074,7 @@
       },
       {
         "key": "visit",
-        "title": "Visit & contact",
+        "title": "Visit",
         "slug": "visit",
         "is_home": false,
         "seo_title": null,
@@ -903,12 +1094,49 @@
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Visit the studio",
+                "text": "Fox Street, Maboneng — try on and collect.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Dresses"
+                  },
+                  {
+                    "text": "Tops & linen"
+                  },
+                  {
+                    "text": "Denim"
+                  },
+                  {
+                    "text": "Accessories"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/choose-1600.webp",
+                    "alt": "Choosing an outfit together"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by category"
+              }
+            },
+            {
               "id": "contact",
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit or WhatsApp",
-                "intro": "Send a photo of what you’re looking for — we’ll check your size.",
+                "heading": "Contact",
+                "intro": "WhatsApp for fit advice and styling bookings.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -931,34 +1159,8 @@
               "props": {
                 "heading": "Find us",
                 "address": "",
-                "landmark": "Opposite the fountain, first floor",
+                "landmark": "Above the coffee roastery on Fox Street",
                 "showMap": true
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do you deliver?",
-                    "answer": "Yes — free over R800 in South Africa."
-                  },
-                  {
-                    "question": "Can I exchange?",
-                    "answer": "Within 30 days with your slip."
-                  },
-                  {
-                    "question": "Do you do alterations?",
-                    "answer": "Hems and take-ins in two days, from R80."
-                  },
-                  {
-                    "question": "Which sizes do you stock?",
-                    "answer": "Sizes 6 to 22."
-                  }
-                ]
               }
             },
             {
@@ -966,8 +1168,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "centered",
-                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+                "layout": "columns",
+                "text": "Easy dresses, linen and denim, designed and sewn in our Maboneng studio in small runs. Sizes 6 to 22."
               }
             }
           ]
@@ -975,340 +1177,289 @@
       }
     ],
     "sample": {
-      "business": "Nala Boutique",
-      "place": "Menlyn",
+      "business": "Ama Studio",
+      "place": "Maboneng",
       "blocks": {
-        "home:new": {
+        "home:best": {
           "samples": [
             {
-              "name": "Linen wrap dress",
-              "price_cents": 89900,
+              "name": "Emerald wrap dress",
+              "price_cents": 89000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/rails-1600.webp"
+              "photo": "/images/templates/retail-boutique/hero-a-1600.webp"
             },
             {
-              "name": "Pastel knit top",
-              "price_cents": 54900,
+              "name": "Linen relaxed shirt",
+              "price_cents": 62000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/choose-1600.webp"
+              "photo": "/images/templates/retail-boutique/shirts-1600.webp"
             },
             {
-              "name": "Wide-leg trousers",
-              "price_cents": 69900,
-              "compare_at_cents": 89900,
-              "photo": "/images/templates/retail-boutique/street-1600.webp"
+              "name": "High-rise straight jeans",
+              "price_cents": 75000,
+              "compare_at_cents": 99000,
+              "photo": "/images/templates/retail-boutique/denim-1600.webp"
             },
             {
-              "name": "Woven tote",
-              "price_cents": 65000,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/bag-1600.webp"
-            },
-            {
-              "name": "Beaded bracelet stack",
+              "name": "Everyday white tee",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
+              "photo": "/images/templates/retail-boutique/model-1600.webp"
             },
             {
-              "name": "Statement earrings",
-              "price_cents": 32000,
+              "name": "Gold hoop earrings",
+              "price_cents": 34000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-boutique/earrings-1600.webp"
+            },
+            {
+              "name": "Leather tote",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
             }
           ]
         },
-        "home:collections": {
+        "home:cats": {
           "items": [
             {
               "title": "Dresses",
-              "text": "Day, work and occasion.",
+              "text": "Wrap, slip and shirt dresses for every day.",
               "image": "/images/templates/retail-boutique/rails-1600.webp",
-              "imageAlt": "Browsing a rail of bright dresses",
-              "price": 49900,
-              "linkHref": "/new-in"
+              "imageAlt": "Dresses on the rails in the studio",
+              "price": 0,
+              "linkHref": "/new-in?service=Dresses"
             },
             {
-              "title": "Accessories",
-              "text": "Bags, scarves and handmade jewellery.",
-              "image": "/images/templates/retail-boutique/scarves-1600.webp",
-              "imageAlt": "Headscarves styled on display busts",
-              "price": 18000,
-              "linkHref": "/accessories"
+              "title": "Tops & linen",
+              "text": "Breathable linen and soft cotton.",
+              "image": "/images/templates/retail-boutique/shirts-1600.webp",
+              "imageAlt": "Linen shirts in soft colours on hangers",
+              "price": 0,
+              "linkHref": "/new-in?service=Tops%20%26%20linen"
             },
             {
-              "title": "Workwear",
-              "text": "Trousers, blouses and blazers.",
-              "image": "/images/templates/retail-boutique/choose-1600.webp",
-              "imageAlt": "A customer choosing a pastel top",
-              "price": 44900,
-              "linkHref": "/new-in"
+              "title": "Denim",
+              "text": "High-rise, straight and wide-leg.",
+              "image": "/images/templates/retail-boutique/denim-1600.webp",
+              "imageAlt": "Folded denim in a stack",
+              "price": 0,
+              "linkHref": "/new-in?service=Denim"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "Found my graduation dress in ten minutes — and they hemmed it for me.",
-              "name": "Lebogang M.",
-              "detail": "Styling session",
+              "quote": "The wrap dress fits like it was made for me — in a size 18.",
+              "name": "Nomvula",
+              "detail": "Johannesburg",
               "rating": 5
             },
             {
-              "quote": "Honest advice. They talked me out of a dress that didn’t suit me.",
-              "name": "Rachel V.",
-              "detail": "Regular",
+              "quote": "Arrived in two days, and returning a size was free and easy.",
+              "name": "Claire",
+              "detail": "Cape Town",
               "rating": 5
             },
             {
-              "quote": "Ordered on WhatsApp on Monday, wore it on Thursday.",
-              "name": "Kgomotso T.",
-              "detail": "WhatsApp order",
+              "quote": "Beautiful linen, and I love that it’s made locally.",
+              "name": "Thando",
+              "detail": "Durban",
               "rating": 5
             }
           ],
           "real": "yes"
         },
-        "home:hours": {
-          "hours": [
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "17:00"
-            }
-          ],
-          "address": "Shop 214, Central Square\nMenlyn Maine, Pretoria"
-        },
         "home:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
-        },
-        "home:promise": {
-          "signature": "Nala Dube, owner"
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
         "new-in:all": {
           "samples": [
             {
-              "name": "Linen wrap dress",
-              "price_cents": 89900,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/rails-1600.webp"
-            },
-            {
-              "name": "Pastel knit top",
-              "price_cents": 54900,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/choose-1600.webp"
-            },
-            {
-              "name": "Wide-leg trousers",
-              "price_cents": 69900,
-              "compare_at_cents": 89900,
-              "photo": "/images/templates/retail-boutique/street-1600.webp"
-            },
-            {
-              "name": "Off-white blouse",
-              "price_cents": 49900,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/sunny-1600.webp"
-            },
-            {
-              "name": "Occasion dress",
-              "price_cents": 129000,
+              "name": "Emerald wrap dress",
+              "price_cents": 89000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-boutique/hero-a-1600.webp"
             },
             {
-              "name": "Woven tote",
-              "price_cents": 65000,
+              "name": "Linen relaxed shirt",
+              "price_cents": 62000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/bag-1600.webp"
-            }
-          ]
-        },
-        "new-in:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
-        },
-        "accessories:acc": {
-          "samples": [
-            {
-              "name": "Woven tote",
-              "price_cents": 65000,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+              "photo": "/images/templates/retail-boutique/shirts-1600.webp"
             },
             {
-              "name": "Beaded bracelet stack",
+              "name": "High-rise straight jeans",
+              "price_cents": 75000,
+              "compare_at_cents": 99000,
+              "photo": "/images/templates/retail-boutique/denim-1600.webp"
+            },
+            {
+              "name": "Everyday white tee",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
+              "photo": "/images/templates/retail-boutique/model-1600.webp"
             },
             {
-              "name": "Statement earrings",
-              "price_cents": 32000,
+              "name": "Gold hoop earrings",
+              "price_cents": 34000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-boutique/earrings-1600.webp"
             },
             {
-              "name": "Silk headscarf",
-              "price_cents": 39000,
+              "name": "Leather tote",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+            },
+            {
+              "name": "Slip dress",
+              "price_cents": 79000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/street-1600.webp"
+            },
+            {
+              "name": "Silk scarf",
+              "price_cents": 38000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-boutique/scarves-1600.webp"
             },
             {
-              "name": "Market necklace",
-              "price_cents": 45000,
+              "name": "Stacking bracelets",
+              "price_cents": 29000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/jewellery-1600.webp"
+              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
+            }
+          ]
+        },
+        "new-in:footer": {
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
+        },
+        "accessories:acc": {
+          "samples": [
+            {
+              "name": "Gold hoop earrings",
+              "price_cents": 34000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/earrings-1600.webp"
+            },
+            {
+              "name": "Leather tote",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+            },
+            {
+              "name": "Silk scarf",
+              "price_cents": 38000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/scarves-1600.webp"
+            },
+            {
+              "name": "Stacking bracelets",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
             }
           ]
         },
         "accessories:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
+        },
+        "sizes:footer": {
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
         "styling:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
-        },
-        "events:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
         "about:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
-        "gift-cards:cards": {
-          "items": [
-            {
-              "name": "R250",
-              "price": 25000,
-              "from": false,
-              "inclusions": "Valid for 12 months\nIn store and online",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Buy",
-              "buttonHref": "/visit"
-            },
-            {
-              "name": "R500",
-              "price": 50000,
-              "from": false,
-              "inclusions": "Valid for 12 months\nFree gift wrap",
-              "validUntil": "",
-              "highlight": true,
-              "buttonLabel": "Buy",
-              "buttonHref": "/visit"
-            },
-            {
-              "name": "Styling & R1,000",
-              "price": 100000,
-              "from": false,
-              "inclusions": "A styling session\nR1,000 to spend",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Buy",
-              "buttonHref": "/visit"
-            }
-          ]
+        "delivery:footer": {
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
-        "gift-cards:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        "faqs:footer": {
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
         "visit:contact": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "071 000 0028",
-          "whatsapp": "071 000 0028",
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
           "email": ""
         },
         "visit:hours": {
           "hours": [
             {
-              "opens": "09:00",
-              "closes": "19:00"
+              "opens": "",
+              "closes": ""
             },
             {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "19:00"
-            },
-            {
-              "opens": "09:00",
+              "opens": "10:00",
               "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "14:00"
             }
           ]
         },
         "visit:footer": {
-          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
-          "phone": "012 000 0028",
-          "whatsapp": "071 000 0028",
-          "email": "hello@nalaboutique.co.za",
-          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+          "address": "Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0633",
+          "whatsapp": "084 000 0633",
+          "instagram": "amastudio",
+          "hours": "Tue–Sat 10:00–17:00\nSun 10:00–14:00"
         },
         "home:promo": {
-          "text": "Summer edit: 20% off dresses this weekend, in store and online."
+          "text": "Free delivery over R800 · Easy 30-day returns · Pay with card, EFT or SnapScan."
         }
       }
     }
