@@ -1,4 +1,4 @@
-// The agent area (Sprint 14.7): signing in, home, and banking details up to the confirmation code.
+// The agent area (Sprint 14.7; 134c the Share & Earn hub): signing in, overview, the hub's tabs, and banking details up to the confirmation code.
 import { expect, test } from './fixtures';
 import { expectAccessible } from './support';
 
@@ -12,7 +12,7 @@ test('an agent signs in, sees their link and asks to change their banking detail
   await expect(page).not.toHaveURL(/sign-in/);
 
   await page.goto('/agent');
-  await expect(page.getByRole('heading', { level: 1, name: 'Your agent area' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Share & Earn' })).toBeVisible();
   await expect(page.getByText(/Your link:/)).toBeVisible();
   // The dashboard (Sprint 14.6a).
   await expect(page.getByRole('list', { name: 'At a glance' })).toBeVisible();
@@ -32,7 +32,9 @@ test('an agent signs in, sees their link and asks to change their banking detail
   const nav = page.getByRole('navigation', { name: 'Agent area' });
   for (const [link, heading, shows] of [
     ['Earnings', 'Earnings', 'No earnings in this period'],
-    ['Team', 'Your team', 'No team yet'],
+    ['Network', 'Your network', 'No team yet'],
+    ['Who joined', 'Who joined', 'Nobody yet — your first one is a post away'],
+    ['Leaderboard', 'Leaderboard', 'Your place this month'],
     ['Payouts', 'Payouts', 'No payouts yet'],
   ] as const) {
     await nav.getByRole('link', { name: link, exact: true }).click();
@@ -40,8 +42,14 @@ test('an agent signs in, sees their link and asks to change their banking detail
     await expect(page.getByText(shows)).toBeVisible();
     await expectAccessible(page);
   }
-  await nav.getByRole('link', { name: 'Marketing kit' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Marketing kit' })).toBeVisible();
+  await nav.getByRole('link', { name: 'Share', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Share' })).toBeVisible();
+  // 134b: the post library — eight tabs, and the industry tab has groups and search.
+  const tabs = page.getByRole('tablist', { name: 'Post categories' });
+  await expect(tabs.getByRole('tab')).toHaveCount(8);
+  await tabs.getByRole('tab', { name: /By industry/ }).click();
+  await expect(page.getByRole('group', { name: 'Industry groups' })).toBeVisible();
+  await expect(page.getByPlaceholder(/Search a trade/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Share on WhatsApp' })).toHaveAttribute(
     'href',
     /^https:\/\/wa\.me\/\?text=/,

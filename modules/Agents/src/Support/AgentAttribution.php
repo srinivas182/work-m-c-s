@@ -19,6 +19,8 @@ final readonly class AgentAttribution
 {
     public const COOKIE = 'wurk_agent';
 
+    public const POST_COOKIE = 'wurk_agent_post'; // 134b: the post whose link they followed
+
     public const DAYS = 90;
 
     public function __construct(private AuditLog $audit) {}
@@ -33,6 +35,11 @@ final readonly class AgentAttribution
         return \Illuminate\Support\Facades\Cookie::make(self::COOKIE, $agent->code, self::DAYS * 24 * 60, '/', '.'.config('wurk.domains.root'), $request->isSecure(), true, false, 'lax');
     }
 
+    public function postCookie(string $postId, Request $request): Cookie
+    {
+        return \Illuminate\Support\Facades\Cookie::make(self::POST_COOKIE, $postId, self::DAYS * 24 * 60, '/', '.'.config('wurk.domains.root'), $request->isSecure(), true, false, 'lax');
+    }
+
     /** At signup: credit the agent whose link the visitor followed (only on the signup address; never for staff-created businesses). */
     public function fromSignup(string $tenantId, Request $request): void
     {
@@ -44,7 +51,9 @@ final readonly class AgentAttribution
         if ($agent === null || DB::table('agent_businesses')->where('tenant_id', $tenantId)->exists()) {
             return;
         }
-        DB::table('agent_businesses')->insert(['tenant_id' => $tenantId, 'agent_id' => $agent->id, 'source' => 'link', 'attributed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+        $post = $request->cookie(self::POST_COOKIE);
+        $post = is_string($post) && DB::table('agent_posts')->where('id', $post)->exists() ? $post : null;
+        DB::table('agent_businesses')->insert(['tenant_id' => $tenantId, 'agent_id' => $agent->id, 'source' => 'link', 'post_id' => $post, 'attributed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
         $this->audit->record('agents.attributed', 'tenant', $tenantId, ['agent' => $agent->id, 'source' => 'link']);
     }
 

@@ -8,6 +8,8 @@ import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input, Textarea } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
+import { PostArt } from '../../components/PostArt';
+import type { Design } from '../../lib/postArt';
 import { __ } from '@/i18n';
 
 interface Post {
@@ -18,20 +20,47 @@ interface Post {
   published: boolean;
   image: string | null;
   clicks: number;
+  tab: string;
+  group: string | null;
+  reply: string | null;
+  design: Design | null;
+  library: boolean;
+  joined: number;
 }
 
+// 134b: the tabs agents see (Local spotlight is made from businesses whose owners said yes).
+const TABS: [string, string][] = [
+  ['agents', 'Agents (growing a team)'],
+  ['business', 'For every business'],
+  ['industry', 'By industry'],
+  ['questions', 'Questions & polls'],
+  ['tips', 'Free tips'],
+  ['myths', 'Myth vs fact'],
+  ['moments', 'Moments & seasons'],
+];
+const SAMPLE_LINK = 'https://wurk.co.za/a/YOURCODE';
+
 /** Admin → Agent posts (Sprint 132): ready-made posts every agent can share with their own link in them. */
-export default function Posts({ posts }: { posts: Post[] }) {
+export default function Posts({
+  posts,
+}: {
+  posts: Post[];
+  groups?: Record<string, { label: string }>;
+}) {
+  const [show, setShow] = useState<string>('');
+  const shown = posts.filter((p) => !show || p.tab === show);
   const add = useForm<{
     title: string;
     caption: string;
-    audience: 'businesses' | 'agents';
+    tab: string;
+    reply: string;
     published: boolean;
     image: File | null;
   }>({
     title: '',
     caption: '',
-    audience: 'businesses',
+    tab: 'business',
+    reply: '',
     published: true,
     image: null,
   });
@@ -68,15 +97,32 @@ export default function Posts({ posts }: { posts: Post[] }) {
                   onChange={(e) => add.setData('title', e.target.value)}
                 />
               </Field>
-              <Field label={__('For')} error={add.errors.audience}>
+              <Field
+                label={__('Tab')}
+                error={add.errors.tab}
+                hint={__('Agents posts link to joining the team; the rest link to WURK.')}
+              >
                 <select
                   className="border-border bg-bg h-10 w-full rounded-md border px-3"
-                  value={add.data.audience}
-                  onChange={(e) => add.setData('audience', e.target.value as Post['audience'])}
+                  value={add.data.tab}
+                  onChange={(e) => add.setData('tab', e.target.value)}
                 >
-                  <option value="businesses">{__('Finding businesses (links to WURK)')}</option>
-                  <option value="agents">{__('Growing a team (links to joining)')}</option>
+                  {TABS.map(([k, l]) => (
+                    <option key={k} value={k}>
+                      {__(l)}
+                    </option>
+                  ))}
                 </select>
+              </Field>
+              <Field
+                label={__('Reply prompt')}
+                hint={__('What the post asks people to do — e.g. “Comment ME”, “Reply 1, 2 or 3”.')}
+                error={add.errors.reply}
+              >
+                <Input
+                  value={add.data.reply}
+                  onChange={(e) => add.setData('reply', e.target.value)}
+                />
               </Field>
               <div className="sm:col-span-2">
                 <Field
@@ -119,6 +165,19 @@ export default function Posts({ posts }: { posts: Post[] }) {
             </form>
           </CardContent>
         </Card>
+        <div role="group" aria-label={__('Show tab')} className="flex flex-wrap gap-2">
+          {[['', __('All')] as [string, string], ...TABS].map(([k, l]) => (
+            <button
+              key={k || 'all'}
+              type="button"
+              aria-pressed={show === k}
+              onClick={() => setShow(k)}
+              className={`min-h-9 rounded-full border px-3 text-sm ${show === k ? 'border-brand-9 bg-brand-3 font-medium' : 'border-border text-fg-muted'}`}
+            >
+              {__(l)} ({posts.filter((p) => !k || p.tab === k).length})
+            </button>
+          ))}
+        </div>
         {posts.length === 0 ? (
           <EmptyState
             icon={ImageIcon}
@@ -127,7 +186,7 @@ export default function Posts({ posts }: { posts: Post[] }) {
           />
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((p) => (
+            {shown.map((p) => (
               <PostCard key={p.id} p={p} />
             ))}
           </ul>
@@ -142,25 +201,33 @@ function PostCard({ p }: { p: Post }) {
   const form = useForm({
     title: p.title,
     caption: p.caption,
-    audience: p.audience,
+    tab: p.tab,
+    reply: p.reply ?? '',
     published: p.published,
   });
   return (
     <li>
       <Card className="h-full overflow-hidden">
-        {p.image && <img src={p.image} alt="" className="aspect-square w-full object-cover" />}
+        {p.design ? (
+          <PostArt design={p.design} link={SAMPLE_LINK} />
+        ) : (
+          p.image && <img src={p.image} alt="" className="aspect-square w-full object-cover" />
+        )}
         <CardContent className="grid gap-2 pt-4 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-semibold">{p.title}</h2>
             <Badge tone={p.published ? 'success' : 'neutral'}>
               {p.published ? __('Live') : __('Draft')}
             </Badge>
-            <Badge tone="neutral">{p.audience === 'agents' ? __('Team') : __('Businesses')}</Badge>
+            <Badge tone="neutral">{__(TABS.find(([k]) => k === p.tab)?.[1] ?? p.tab)}</Badge>
+            {p.library && <Badge tone="brand">{__('Library')}</Badge>}
           </div>
+          {p.reply && <p>💬 {p.reply}</p>}
           <p className="text-fg-muted">
             {p.clicks === 1
               ? __('1 click in 30 days')
-              : __(':n clicks in 30 days', { n: p.clicks })}
+              : __(':n clicks in 30 days', { n: p.clicks })}{' '}
+            · {p.joined === 1 ? __('1 sign-up') : __(':n sign-ups', { n: p.joined })}
           </p>
           {editing ? (
             <form
@@ -178,6 +245,25 @@ function PostCard({ p }: { p: Post }) {
                 <Input
                   value={form.data.title}
                   onChange={(e) => form.setData('title', e.target.value)}
+                />
+              </Field>
+              <Field label={__('Tab')} error={form.errors.tab}>
+                <select
+                  className="border-border bg-bg h-10 w-full rounded-md border px-3"
+                  value={form.data.tab}
+                  onChange={(e) => form.setData('tab', e.target.value)}
+                >
+                  {TABS.map(([k, l]) => (
+                    <option key={k} value={k}>
+                      {__(l)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label={__('Reply prompt')} error={form.errors.reply}>
+                <Input
+                  value={form.data.reply}
+                  onChange={(e) => form.setData('reply', e.target.value)}
                 />
               </Field>
               <Field label={__('Words')} error={form.errors.caption}>

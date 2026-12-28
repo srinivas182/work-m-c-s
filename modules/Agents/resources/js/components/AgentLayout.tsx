@@ -8,20 +8,25 @@ import {
   Megaphone,
   MonitorSmartphone,
   PlusCircle,
+  Trophy,
+  UserPlus,
   Users,
   Wallet,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { __ } from '@/i18n';
 
+// 134c: the Share & Earn hub — the everyday tabs first, then the tools.
 const LINKS: [string, string, typeof Home][] = [
-  ['/agent', 'Home', Home],
+  ['/agent', 'Overview', Home],
+  ['/agent/kit', 'Share', Megaphone],
+  ['/agent/joined', 'Who joined', UserPlus],
+  ['/agent/team', 'Network', Users],
+  ['/agent/earnings', 'Earnings', Wallet],
+  ['/agent/payouts', 'Payouts', Banknote],
+  ['/agent/leaderboard', 'Leaderboard', Trophy],
   ['/agent/onboard', 'Set up a business', PlusCircle],
   ['/agent/businesses', 'My businesses', Building2],
-  ['/agent/earnings', 'Earnings', Wallet],
-  ['/agent/team', 'Team', Users],
-  ['/agent/payouts', 'Payouts', Banknote],
-  ['/agent/kit', 'Marketing kit', Megaphone],
   ['/agent/demo', 'Demo site', MonitorSmartphone],
   ['/agent/bank', 'Banking details', Landmark],
 ];
@@ -37,7 +42,7 @@ export function AgentLayout({ title, children }: { title: string; children: Reac
   const active = (href: string) => (href === '/agent' ? path === '/agent' : path.startsWith(href));
   return (
     <div className="bg-canvas text-fg flex min-h-screen">
-      <Head title={`${title} — WURK agents`} />
+      <Head title={`${title} — WURK Share & Earn`} />
       <aside
         data-sidebar="business"
         className="wurk-sidebar bg-sidebar border-border sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r md:flex"
@@ -49,7 +54,7 @@ export function AgentLayout({ title, children }: { title: string; children: Reac
           >
             W
           </span>
-          <span className="font-display text-lg font-bold">{__('WURK agents')}</span>
+          <span className="font-display text-lg font-bold">{__('Share & Earn')}</span>
         </div>
         <nav
           aria-label={__('Agent area')}
@@ -88,7 +93,7 @@ export function AgentLayout({ title, children }: { title: string; children: Reac
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="border-border bg-surface flex items-center justify-between gap-2 border-b px-4 py-3 md:hidden">
-          <span className="font-display font-bold">{__('WURK agents')}</span>
+          <span className="font-display font-bold">{__('Share & Earn')}</span>
           <button
             type="button"
             className="text-fg-muted text-sm underline"

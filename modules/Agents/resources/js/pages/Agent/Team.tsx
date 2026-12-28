@@ -5,6 +5,7 @@ import { Users } from 'lucide-react';
 import { RankBars } from '@/components/charts';
 import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import { AgentLayout } from '../../components/AgentLayout';
+import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
 
 interface Member {
@@ -24,14 +25,17 @@ export default function AgentTeam({
   team,
   self,
   recruit,
+  levels: byLevel = [],
 }: {
   team: Member[];
   self: string;
   recruit: string;
+  levels?: { level: number; people: number; businesses: number; earned_cents: number }[];
 }) {
   const levels = [...new Set(team.map((m) => m.level))];
   return (
-    <AgentLayout title={__('Your team')}>
+    <AgentLayout title={__('Your network')}>
+      {byLevel.length > 0 && <LevelTable rows={byLevel} />}
       {team.length === 0 ? (
         <EmptyState
           icon={Users}
@@ -133,5 +137,46 @@ function Tree({ team, parent, depth }: { team: Member[]; parent: string; depth: 
         </li>
       ))}
     </ul>
+  );
+}
+
+/** 134c: what each level of the network brings — people, businesses and what you earned from it. */
+function LevelTable({
+  rows,
+}: {
+  rows: { level: number; people: number; businesses: number; earned_cents: number }[];
+}) {
+  return (
+    <section
+      aria-labelledby="levels-heading"
+      tabIndex={0}
+      className="border-border bg-surface overflow-x-auto rounded-xl border"
+    >
+      <h2 id="levels-heading" className="px-4 pt-4 font-semibold">
+        {__('Earnings by level')}
+      </h2>
+      <table className="w-full min-w-[28rem] text-sm">
+        <thead className="text-fg-muted text-left">
+          <tr>
+            <th className="px-4 py-2 font-medium">{__('Level')}</th>
+            <th className="px-4 py-2 font-medium">{__('People')}</th>
+            <th className="px-4 py-2 font-medium">{__('Businesses')}</th>
+            <th className="px-4 py-2 text-right font-medium">{__('You earned')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.level} className="border-border border-t">
+              <td className="px-4 py-2">
+                {r.level === 0 ? __('You (your own businesses)') : __('Level :n', { n: r.level })}
+              </td>
+              <td className="px-4 py-2">{r.level === 0 ? '—' : r.people}</td>
+              <td className="px-4 py-2">{r.businesses}</td>
+              <td className="px-4 py-2 text-right font-medium">{rand(r.earned_cents)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }

@@ -1,7 +1,10 @@
 import { Link } from '@inertiajs/react';
+import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { rand } from '@/lib/money';
 import { AgentLayout } from '../../components/AgentLayout';
+import { PostArt } from '../../components/PostArt';
+import type { Design } from '../../lib/postArt';
 import { __ } from '@/i18n';
 
 interface Props {
@@ -25,6 +28,16 @@ interface Props {
   };
   upcoming: { date: string; cents: number }[];
   months: { month: string; cents: number }[];
+  sharing?: { clicks: number; businesses: number; team: number };
+  today?: {
+    id: string;
+    title: string;
+    tab: string;
+    reply: string | null;
+    whatsapp: string;
+    link: string;
+    design: Design | null;
+  } | null;
 }
 
 const monthName = (m: string) =>
@@ -34,7 +47,7 @@ const monthName = (m: string) =>
 export default function AgentHome(p: Props) {
   const max = Math.max(1, ...p.months.map((m) => m.cents));
   return (
-    <AgentLayout title={__('Your agent area')}>
+    <AgentLayout title={__('Share & Earn')}>
       {p.status === 'pending' && (
         <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
           {__(
@@ -46,6 +59,62 @@ export default function AgentHome(p: Props) {
         <p role="alert" className="text-danger text-sm">
           {__('Your agent account is suspended. Contact WURK.')}
         </p>
+      )}
+      {p.today && (
+        <Card className="border-brand-6 bg-brand-2">
+          <CardContent className="grid grid-cols-[6rem_1fr] gap-4 pt-6 text-sm sm:grid-cols-[8rem_1fr_auto] sm:items-center">
+            {p.today.design ? (
+              <PostArt design={p.today.design} link={p.today.link} className="rounded-lg" />
+            ) : (
+              <span aria-hidden className="bg-brand-4 aspect-square rounded-lg" />
+            )}
+            <div className="grid gap-1">
+              <p className="text-brand-11 text-xs font-semibold tracking-wide uppercase">
+                {__('Today’s post')}
+              </p>
+              <p className="text-base font-semibold">{p.today.title}</p>
+              {p.today.reply && (
+                <p className="text-fg-muted">{__('It asks people to: :r', { r: p.today.reply })}</p>
+              )}
+            </div>
+            <div className="col-span-2 flex flex-wrap gap-2 sm:col-span-1">
+              <Button asChild>
+                <a href={p.today.whatsapp} target="_blank" rel="noopener noreferrer">
+                  {__('Share on WhatsApp')}
+                </a>
+              </Button>
+              <Button variant="secondary" asChild>
+                <Link href={`/agent/kit?post=${p.today.id}`}>{__('See the picture')}</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+      {p.sharing && (
+        <section aria-labelledby="sharing-heading" className="grid gap-2">
+          <h2 id="sharing-heading" className="text-fg-muted text-sm font-medium">
+            {__('Your sharing — last 30 days')}
+          </h2>
+          <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+            {(
+              [
+                [__('Clicks'), p.sharing.clicks, '/agent/kit'],
+                [__('Businesses joined'), p.sharing.businesses, '/agent/joined'],
+                [__('Joined your team'), p.sharing.team, '/agent/joined'],
+              ] as const
+            ).map(([label, n, href]) => (
+              <li key={label}>
+                <Link
+                  href={href}
+                  className="border-border bg-surface hover:border-brand-7 grid h-full gap-1 rounded-lg border p-3 sm:p-4"
+                >
+                  <span className="font-display text-2xl font-bold">{n}</span>
+                  <span className="text-fg-muted text-xs sm:text-sm">{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <ul aria-label={__('At a glance')} className="grid gap-3 sm:grid-cols-2">
         <Tile

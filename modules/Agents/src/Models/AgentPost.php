@@ -17,6 +17,12 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string $caption
  * @property string|null $image_path
  * @property string $audience
+ * @property string $tab
+ * @property string|null $industry_group
+ * @property list<string>|null $industries
+ * @property array<string, mixed>|null $design
+ * @property string|null $reply
+ * @property string|null $seed_key
  * @property bool $published
  * @property int $position
  */
@@ -28,6 +34,6 @@ final class AgentPost extends Model implements CentralModel
 
     protected function casts(): array
     {
-        return ['published' => 'boolean', 'position' => 'integer'];
+        return ['published' => 'boolean', 'position' => 'integer', 'industries' => 'array', 'design' => 'array'];
     }
 }

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Agents\Console\CreateAgentCommand;
 use Wurk\Agents\Console\EnrolOwnersCommand;
+use Wurk\Agents\Console\LibraryCommand;
 use Wurk\Agents\Console\SweepDemosCommand;
 use Wurk\Agents\Events\AgentJoinedTeam;
 use Wurk\Agents\Listeners\AgentsForEveryone;
@@ -49,7 +50,7 @@ final class AgentsServiceProvider extends ModuleServiceProvider
         $this->loadViewsFrom($this->modulePath('resources/views'), 'agents'); // agents' emails
         $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('agents:sweep-demos')->dailyAt('03:15')->onOneServer()->withoutOverlapping()); // demo reminders and expiry
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateAgentCommand::class, SweepDemosCommand::class, EnrolOwnersCommand::class]);
+            $this->commands([CreateAgentCommand::class, SweepDemosCommand::class, EnrolOwnersCommand::class, LibraryCommand::class]);
         }
         // A paid WURK subscription: commission for the business's agent and the sponsors above (Sprint 14.3).
         Event::listen(PaymentSucceeded::class, fn (PaymentSucceeded $e) => app(AgentCommission::class)->onPayment($e->paymentId));
