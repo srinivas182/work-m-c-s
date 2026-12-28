@@ -8,13 +8,27 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Wurk\Platform\Contracts\PublicBrand;
 
-/** A worded customer message sent as plain email (test sends and the auto-reply). */
+/**
+ * A worded customer message (test sends, the auto-reply, reminders): plain text, and — Sprint 139 — an HTML copy in the
+ * business's own look (its logo, name and colour), so every email a customer gets is clearly that business's.
+ */
 final class CustomerMessageMail extends Mailable
 {
     use Queueable;
 
-    public function __construct(public readonly string $subjectLine, public readonly string $body) {}
+    /** @var array{name: string, logo: string|null, color: string, on: string}|null */
+    public readonly ?array $brand;
+
+    public function __construct(public readonly string $subjectLine, public readonly string $body)
+    {
+        $brand = app(PublicBrand::class)->current();
+        if ($brand !== null && is_string($brand['logo']) && str_starts_with($brand['logo'], '/')) {
+            $brand['logo'] = url($brand['logo']); // an email needs the full address
+        }
+        $this->brand = $brand;
+    }
 
     public function envelope(): Envelope
     {
@@ -23,6 +37,8 @@ final class CustomerMessageMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'messaging::mail.customer-message');
+        return $this->brand === null
+            ? new Content(text: 'messaging::mail.customer-message')
+            : new Content(html: 'messaging::mail.customer-message-html', text: 'messaging::mail.customer-message');
     }
 }

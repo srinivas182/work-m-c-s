@@ -118,3 +118,15 @@ it('lets the owner switch the instant reply off and choose when to be reminded',
         ->and($this->notified)->toHaveCount(1); // the team still hears at once
     Queue::assertPushed(NudgeEnquiry::class, fn (NudgeEnquiry $j) => $j->delay !== null);
 });
+
+it('sends the reply in the business’s own look: its logo, name and colour (Sprint 139)', function () {
+    ($this->in)(fn () => \Wurk\Website\Models\Site::query()->first()->update(['branding' => [...\Wurk\Website\Models\Site::query()->first()->branding, 'primary' => '#9D174D', 'logo' => '/storage/site/glow-logo.webp']]));
+    $this->post($this->url, $this->valid)->assertOk();
+    Mail::assertSent(CustomerMessageMail::class, function (CustomerMessageMail $m) {
+        $html = $m->render();
+
+        return $m->brand !== null && $m->brand['name'] === 'Glow Salon' && str_contains($html, 'background:#9D174D')
+            && str_contains($html, '/storage/site/glow-logo.webp') && str_starts_with((string) $m->brand['logo'], 'http')
+            && str_contains($html, 'thanks for getting in touch with Glow Salon');
+    });
+});
