@@ -28,6 +28,7 @@ use Wurk\Website\Models\ProductRender;
 use Wurk\Website\Models\Site;
 use Wurk\Website\Support\ChatBot;
 use Wurk\Website\Support\FontPreloads;
+use Wurk\Website\Support\HeadlineTests;
 use Wurk\Website\Support\ProductPages;
 use Wurk\Website\Support\PublicAssets;
 use Wurk\Website\Support\SiteFacts;
@@ -158,7 +159,13 @@ final class PublicSiteController
         $chatHere = $bot->live() && ! in_array($canonical, $bot->settings()['hidden'], true);
         // The developer credit (28.3) is drawn here, outside the owner's content, so it can't be edited away.
         $credit = app(PlatformCredit::class)->get();
-        $etag = '"'.sha1($path.'|'.$renderedAt.'|'.$assets->stylesheet().'|'.($chatHere ? 'chat' : '').'|'.json_encode($credit)).'"';
+        // 137: a running headline test shows each visitor their half's words — part of the ETag, so halves never mix.
+        $test = $home ? app(HeadlineTests::class)->running() : null;
+        $version = $test === null ? null : app(HeadlineTests::class)->bucket(request(), $test);
+        if ($test !== null && $version !== null) {
+            app(HeadlineTests::class)->recordView(request(), $test, $version);
+        }
+        $etag = '"'.sha1($path.'|'.$renderedAt.'|'.$assets->stylesheet().'|'.($chatHere ? 'chat' : '').'|'.json_encode($credit).'|'.($test === null ? '' : $test->id.$version)).'"';
         $caching = ['ETag' => $etag, 'Cache-Control' => 'public, max-age=0, must-revalidate', 'Cache-Tag' => 'site-'.$tenant->tenantId()];
         if (request()->header('If-None-Match') === $etag) {
             return new Response('', 304, [...$caching, ...$this->securityHeaders()]);
@@ -168,6 +175,9 @@ final class PublicSiteController
         $facts = app(SiteFacts::class)->collect(); // once per request: structured data and the WhatsApp button
         $stored = (array) json_decode((string) Storage::disk((string) config('wurk.site_pages_disk', 'local'))->get($path), true);
         $body = (string) ($stored['body'] ?? '');
+        if ($test !== null && $version !== null) {
+            $body = HeadlineTests::swap($body, $test, $version);
+        }
         $html = view('website::public.page', [
             'demo' => $tenant->isDemo(), // an agent's demo (Sprint 14.8): banner and noindex
             'claim' => $tenant->isDemo() ? route('signup.claim', ['token' => app(TenantProvisioner::class)->claimToken($tenant->tenantId(), CarbonImmutable::instance($tenant->createdAt() ?? now())->addDays((int) config('wurk.demo_days', 14)))]) : null, // Make it yours (14.8b)
