@@ -7,8 +7,8 @@
 #   scripts/vps deploy <commit> <image>   what GitHub runs after every merge to main: move the code to that commit,
 #                                  pull the image GitHub built (registry token on stdin), back up, `up` without building,
 #                                  and go back to the previous image if the health check fails (docs/deployment/vps-testing.md)
-#   scripts/vps cleanup            what GitHub runs every day: keep only the newest 5 backups, remove old versions of this
-#                                  app's images (keeps wurk:test and wurk:previous), unnamed layers, old build cache
+#   scripts/vps cleanup            what this server's cron runs every day (each deploy sets the cron line): keep the newest
+#                                  5 backups, remove old versions of this app's images, unnamed layers, old build cache
 #   scripts/vps admin <email> [first] [last]   make a WURK staff member (super admin) and set their password
 #   scripts/vps password <email>   set or reset anyone's password (asked twice, never shown)
 #   scripts/vps reset-businesses   remove EVERY business and every non-staff person for a fresh test (asks first);
@@ -182,9 +182,15 @@ cleanup_images() {
   docker builder prune -af --filter until=72h >/dev/null 2>&1 || true # build cache older than three days
 }
 
-# The daily cleanup (.github/workflows/server-cleanup.yml), so the shared disk never fills between deploys. Same rules
+# The daily cleanup (run by cron, see ensure_cron), so the shared disk never fills between deploys. Same rules
 # as the deploy's cleanup; below 10% free it warns, so someone looks before the other apps are blocked.
 cmd_cleanup() {
+  if [ "${1:-}" = "--log" ]; then # from cron: write to docker/vps/cleanup.log, keep its last 2000 lines
+    local log="${DIR}/cleanup.log" rc=0
+    { echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z')"; cmd_cleanup; } >> "${log}" 2>&1 || rc=$?
+    tail -n 2000 "${log}" > "${log}.tmp" && mv "${log}.tmp" "${log}"
+    return "${rc}"
+  fi
   local registry pct
   registry="ghcr.io/$(git -C "${ROOT}" remote get-url origin 2>/dev/null | sed -E 's#(\.git)?$##; s#.*[:/]([^/]+/[^/]+)$#\1#' | tr '[:upper:]' '[:lower:]')"
   disk "before the cleanup"
@@ -198,6 +204,20 @@ cmd_cleanup() {
   if [ "${pct}" -ge 90 ]; then echo "WARNING: the disk is ${pct}% full — other apps' images, logs or backups need a look." >&2; return 3; fi
 }
 
+
+# The daily cleanup runs from this server's own cron (each deploy puts the line in, so nobody has to). One line in the
+# deploying user's crontab, marked with this folder; other lines in it are left exactly as they are. 02:37 in South
+# Africa, worked out in the server's own time zone.
+ensure_cron() {
+  command -v crontab >/dev/null 2>&1 || { echo "note: no crontab on this server — the daily cleanup only runs with each deploy" >&2; return 0; }
+  local mark="# wurk daily cleanup (${ROOT})" when line current
+  when="$(date -d 'TZ="Africa/Johannesburg" 02:37' '+%-M %-H' 2>/dev/null || echo '37 0')"
+  line="${when} * * * PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ${ROOT}/scripts/vps cleanup --log ${mark}"
+  current="$(crontab -l 2>/dev/null || true)"
+  if grep -qxF -- "${line}" <<<"${current}"; then return 0; fi
+  { grep -vF -- "${mark}" <<<"${current}" || true; echo "${line}"; } | crontab -
+  echo "Daily cleanup set in cron: $(date -d 'TZ="Africa/Johannesburg" 02:37' +%H:%M 2>/dev/null) server time (02:37 SAST), output in docker/vps/cleanup.log"
+}
 # Auto-deploy (GitHub Actions, .github/workflows/deploy-test.yml): the image is built on GitHub, so this server only
 # pulls it — no 5–10 minute build competing with the other project on this VPS, and no build cache piling up here.
 cmd_deploy() {
@@ -257,6 +277,7 @@ cmd_deploy() {
   docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' wurk
   docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' "${registry}"
   disk "after the deploy"
+  ensure_cron || true
   echo "Deployed ${commit}."
 }
 
@@ -453,7 +474,8 @@ case "${1:-}" in
   up) cmd_up ;;
   update) cmd_update ;;
   deploy) shift; cmd_deploy "$@" ;;
-  cleanup) cmd_cleanup ;;
+  cleanup) shift; cmd_cleanup "$@" ;;
+  cron) ensure_cron ;;
   admin) shift; cmd_admin "$@" ;;
   password) shift; cmd_password "$@" ;;
   reset-businesses) cmd_reset_businesses ;;
