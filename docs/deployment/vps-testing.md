@@ -177,6 +177,19 @@ the server only pulls it, so the 5–10 minute build no longer runs on this VPS.
 `scripts/vps deploy` moves the code to the merged commit, backs up, migrates, runs the release steps and checks
 health. If the check fails, it goes back to the previous image (the backup taken just before has the data).
 
+**Disk space (the server is shared).** Each deploy cleans up after itself, so old versions never fill the disk:
+
+- Only two versions of WURK are kept: the live one (`wurk:test`) and the one before it (`wurk:previous`, for going
+  back). Every other tag of WURK's images — including the `ghcr.io/…:<commit>` copies the deploys pull — is removed.
+- The cleanup runs **before** the download as well as after a good deploy, so a full disk can't stop the deploy and
+  the cleanup with it. Under 3 GB free, the old `wurk:previous` goes before the download too (the live version
+  becomes the new `wurk:previous` straight after).
+- Each run also removes unnamed leftover layers (`docker image prune -f`) and build cache older than three days
+  (`docker builder prune -af --filter until=72h`).
+- Nothing is forced: an image a container uses is never removed. Other apps' images, containers, volumes and the
+  backups are never touched. The deploy log shows the free space (`df -h /`) before, after the first cleanup and
+  after the deploy, and lists WURK's images at the end.
+
 Set up once (about 10 minutes):
 
 1. **On the server**, as the user that runs Docker and owns `/opt/wurk-test` (the one you use for `scripts/vps`),
