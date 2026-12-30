@@ -132,6 +132,8 @@ cmd_up() {
   # shellcheck disable=SC2046 # profiles() is empty or two words, on purpose
   compose $(profiles) up -d --remove-orphans
   wait_healthy
+  # Built here (scripts/vps up/update by hand)? Don't let old versions and build cache pile up either.
+  if [ "${WURK_SKIP_BUILD:-}" != "1" ]; then cleanup_images; disk "after the cleanup"; fi
 }
 
 cmd_update() {
@@ -146,17 +148,56 @@ cmd_update() {
   cmd_up
 }
 
+# This app's images, and only these are ever removed by name: wurk:test (what runs), wurk:previous (the version
+# before it, for going back) and the registry copies the deploys pull (ghcr.io/<owner>/<repo>:<commit>).
+disk() { echo "Disk ($1): $(df -h / | awk 'NR==2 {print $4 " free of " $2 ", " $5 " used"}')"; df -h /; }
+
+# Keeps two versions of this app — the live one (wurk:test) and the one before it (wurk:previous) — and removes every
+# other tag of this app's images, then unnamed leftover layers and build cache older than three days.
+# Runs before the download (so a full disk can't stop the deploy, and with it the cleanup) and after a good deploy.
+# Never forced: an image a container uses (running or stopped) is refused by Docker and left alone. Other apps'
+# images, all containers, volumes and backups are never touched. "tight" (under 3 GB free) also drops wurk:previous
+# before the download — the live version becomes the new wurk:previous straight after, so going back still works.
+cleanup_images() {
+  local mode="${1:-}" registry="${2:-}" used ref id
+  used=" $(docker ps -aq | xargs -r docker inspect --format '{{.Image}}' 2>/dev/null | tr '\n' ' ') "
+  # This app's own repositories: wurk, and the registry one the deploys pull from.
+  local -a repos=(wurk)
+  [ -n "${registry}" ] && repos+=("${registry}")
+  for repo in "${repos[@]}"; do
+    docker image ls --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' "${repo}" 2>/dev/null | while read -r ref id; do
+      case "${ref}" in
+        *:"<none>") continue ;;                                       # unnamed: the prune below
+        wurk:test) continue ;;                                         # live
+        wurk:previous) [ "${mode}" = "tight" ] || continue ;;          # for going back
+      esac
+      if [ "${repo}" = wurk ] && [[ "${used}" == *" ${id} "* ]]; then echo "  kept ${ref} (a container uses it)"; continue; fi
+      # A registry tag of the live image only loses its name (its layers stay, under wurk:test).
+      if docker image rm "${ref}" >/dev/null 2>&1; then echo "  removed ${ref}"; else echo "  kept ${ref} (in use)"; fi
+    done
+  done
+  docker image prune -f >/dev/null 2>&1 || true                       # unnamed leftover layers
+  docker builder prune -af --filter until=72h >/dev/null 2>&1 || true # build cache older than three days
+}
+
 # Auto-deploy (GitHub Actions, .github/workflows/deploy-test.yml): the image is built on GitHub, so this server only
-# pulls it — no 5–10 minute build competing with the other project on this VPS.
+# pulls it — no 5–10 minute build competing with the other project on this VPS, and no build cache piling up here.
 cmd_deploy() {
   need_env
-  local commit="${1:-}" image="${2:-}" user="${REGISTRY_USER:-}" previous=""
+  local commit="${1:-}" image="${2:-}" user="${REGISTRY_USER:-}" previous="" registry free_kb
   [ -n "${commit}" ] && [ -n "${image}" ] || die "usage: scripts/vps deploy <commit> <image> (the registry token on stdin)"
+  registry="${image%:*}"
   [ -z "$(git -C "${ROOT}" status --porcelain --untracked-files=no)" ] || die "the code on this server has local changes — commit or discard them first"
   git -C "${ROOT}" fetch --quiet origin main
   git -C "${ROOT}" checkout --quiet main
   git -C "${ROOT}" merge --ff-only --quiet "${commit}"
   echo "Now at $(git -C "${ROOT}" log --oneline -1)"
+
+  disk "before the deploy"
+  echo "Removing old versions of this app before the download…"
+  free_kb="$(df -Pk / | awk 'NR==2 {print $4}')"
+  if [ "${free_kb}" -lt 3145728 ]; then cleanup_images tight "${registry}"; else cleanup_images "" "${registry}"; fi
+  disk "after the first cleanup"
 
   if [ -n "${user}" ] && [ ! -t 0 ]; then
     docker login ghcr.io -u "${user}" --password-stdin >/dev/null
@@ -180,7 +221,12 @@ cmd_deploy() {
     fi
     die "deploy of ${commit} failed"
   fi
-  docker image prune -f --filter "until=168h" >/dev/null 2>&1 || true
+  echo "Keeping this version and the one before it; removing the rest…"
+  cleanup_images "" "${registry}"
+  echo "This app's images now:"
+  docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' wurk
+  docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' "${registry}"
+  disk "after the deploy"
   echo "Deployed ${commit}."
 }
 
