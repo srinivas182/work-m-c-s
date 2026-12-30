@@ -7,6 +7,8 @@
 #   scripts/vps deploy <commit> <image>   what GitHub runs after every merge to main: move the code to that commit,
 #                                  pull the image GitHub built (registry token on stdin), back up, `up` without building,
 #                                  and go back to the previous image if the health check fails (docs/deployment/vps-testing.md)
+#   scripts/vps cleanup            what GitHub runs every day: remove old versions of this app's images (keeps wurk:test
+#                                  and wurk:previous), unnamed layers and build cache older than 3 days; logs df -h /
 #   scripts/vps admin <email> [first] [last]   make a WURK staff member (super admin) and set their password
 #   scripts/vps password <email>   set or reset anyone's password (asked twice, never shown)
 #   scripts/vps reset-businesses   remove EVERY business and every non-staff person for a fresh test (asks first);
@@ -178,6 +180,21 @@ cleanup_images() {
   done
   docker image prune -f >/dev/null 2>&1 || true                       # unnamed leftover layers
   docker builder prune -af --filter until=72h >/dev/null 2>&1 || true # build cache older than three days
+}
+
+# The daily cleanup (.github/workflows/server-cleanup.yml), so the shared disk never fills between deploys. Same rules
+# as the deploy's cleanup; below 10% free it warns, so someone looks before the other apps are blocked.
+cmd_cleanup() {
+  local registry pct
+  registry="ghcr.io/$(git -C "${ROOT}" remote get-url origin 2>/dev/null | sed -E 's#(\.git)?$##; s#.*[:/]([^/]+/[^/]+)$#\1#' | tr '[:upper:]' '[:lower:]')"
+  disk "before the cleanup"
+  cleanup_images "" "${registry}"
+  echo "This app's images now:"
+  docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' wurk
+  docker image ls --format '  {{.Repository}}:{{.Tag}}  {{.Size}}' "${registry}"
+  disk "after the cleanup"
+  pct="$(df -P / | awk 'NR==2 {gsub("%", "", $5); print $5}')"
+  if [ "${pct}" -ge 90 ]; then echo "WARNING: the disk is ${pct}% full — other apps' images, logs or backups need a look." >&2; return 3; fi
 }
 
 # Auto-deploy (GitHub Actions, .github/workflows/deploy-test.yml): the image is built on GitHub, so this server only
@@ -419,6 +436,7 @@ case "${1:-}" in
   up) cmd_up ;;
   update) cmd_update ;;
   deploy) shift; cmd_deploy "$@" ;;
+  cleanup) cmd_cleanup ;;
   admin) shift; cmd_admin "$@" ;;
   password) shift; cmd_password "$@" ;;
   reset-businesses) cmd_reset_businesses ;;
@@ -433,5 +451,5 @@ case "${1:-}" in
     compose $(profiles) up -d --force-recreate; wait_healthy ;;
   down) need_env; compose "${ALL_PROFILES[@]}" stop ;;
   destroy) cmd_destroy ;;
-  *) sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -1,0 +1,52 @@
+# Every day: clean up old versions of WURK's Docker images on the test server, so the shared disk (other apps deploy
+# there too) never fills up between deploys. Runs `scripts/vps cleanup` over SSH — the same cleanup each deploy runs:
+# keeps wurk:test (live) and wurk:previous (rollback), removes every other tag of WURK's images, unnamed layers and
+# build cache older than three days, never forced, never other apps' images, containers, volumes or backups.
+# Logs `df -h /` before and after, and fails (so GitHub emails) when the disk is still 90% full or more.
+#
+# Uses the deploy's settings (.github/workflows/deploy-test.yml): DEPLOY_HOST, DEPLOY_USER, DEPLOY_PORT, DEPLOY_PATH,
+# DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS. Also by hand: Actions → Clean up the test server → Run workflow.
+name: Clean up the test server
+
+on:
+  schedule:
+    - cron: '37 0 * * *' # 02:37 in South Africa, 06:07 in India — quiet hours
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-test-server # never at the same time as a deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Clean up old images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: ${{ secrets.DEPLOY_HOST || vars.DEPLOY_HOST }}
+      USER_NAME: ${{ secrets.DEPLOY_USER || vars.DEPLOY_USER || 'root' }}
+      PORT: ${{ secrets.DEPLOY_PORT || vars.DEPLOY_PORT || '22' }}
+      APP_PATH: ${{ secrets.DEPLOY_PATH || vars.DEPLOY_PATH || '/opt/wurk-test' }}
+    steps:
+      - name: SSH key
+        if: env.HOST != ''
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [ -n "$DEPLOY_SSH_KEY" ] || { echo "::error::Add the DEPLOY_SSH_KEY secret first (docs/deployment/vps-testing.md, Auto-deploy)."; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KNOWN_HOSTS" ]; then printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else ssh-keyscan -T 15 -p "$PORT" "$HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+          printf 'Host wurk\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n  BatchMode yes\n' \
+            "$HOST" "$PORT" "$USER_NAME" > ~/.ssh/config
+
+      - name: Clean up
+        if: env.HOST != ''
+        run: |
+          # shellcheck disable=SC2029 # the path is meant to expand here, before it is sent
+          ssh wurk "cd '$APP_PATH' && scripts/vps cleanup"

@@ -186,6 +186,9 @@ health. If the check fails, it goes back to the previous image (the backup taken
   becomes the new `wurk:previous` straight after).
 - Each run also removes unnamed leftover layers (`docker image prune -f`) and build cache older than three days
   (`docker builder prune -af --filter until=72h`).
+- The same cleanup also runs **every day** at 02:37 SAST (`.github/workflows/server-cleanup.yml`, `scripts/vps cleanup`),
+  so the disk can't fill between deploys. It logs `df -h /` and fails — GitHub emails the repository's admins — when
+  the disk is still 90% full or more afterwards (then other apps' images, logs or backups need a look).
 - Nothing is forced: an image a container uses is never removed. Other apps' images, containers, volumes and the
   backups are never touched. The deploy log shows the free space (`df -h /`) before, after the first cleanup and
   after the deploy, and lists WURK's images at the end.
