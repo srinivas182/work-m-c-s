@@ -165,7 +165,7 @@ SMS and WhatsApp messages with no provider are **written to the log** instead of
 | Is everything running?                    | `scripts/vps status`                                                                                    |
 | Logs                                      | `scripts/vps logs` or `scripts/vps logs web worker`                                                     |
 | An artisan command                        | `scripts/vps artisan about`                                                                             |
-| Back up now                               | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps 7 days |
+| Back up now                               | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps the newest 5 |
 | Restart everything                        | `scripts/vps restart`                                                                                   |
 | Stop (data is kept)                       | `scripts/vps down`                                                                                      |
 
@@ -186,7 +186,15 @@ health. If the check fails, it goes back to the previous image (the backup taken
   becomes the new `wurk:previous` straight after).
 - Each run also removes unnamed leftover layers (`docker image prune -f`) and build cache older than three days
   (`docker builder prune -af --filter until=72h`).
-- Nothing is forced: an image a container uses is never removed. Other apps' images, containers, volumes and the
+- The same cleanup also runs **every day** at 02:37 SAST from the server's own cron (`scripts/vps cleanup --log`,
+  output in `docker/vps/cleanup.log`), so the disk can't fill between deploys. Each deploy puts that one line in the
+  deploying user's crontab (or run `scripts/vps cron`); other cron lines are left alone. It logs `df -h /`, and a
+  WARNING line when the disk is still 90% full or more afterwards (then other apps' images, logs or backups need a look).
+- **Backups:** only the **newest 5** stay in `docker/vps/backups`; older ones are deleted after every backup (so every
+  deploy) and by the daily cleanup. Change the 5 with `WURK_BACKUP_KEEP` in `docker/vps/.env`. Long-term backups go
+  off the server: set `WURK_BACKUP_COPY_TO` (`rclone:<remote>:<path>` for S3 or Backblaze B2, or `user@host:/path`),
+  see Backups.
+- Nothing is forced: an image a container uses is never removed. Other apps' images, containers, volumes and
   backups are never touched. The deploy log shows the free space (`df -h /`) before, after the first cleanup and
   after the deploy, and lists WURK's images at the end.
 
