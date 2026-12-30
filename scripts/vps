@@ -214,7 +214,11 @@ cmd_deploy() {
   docker logout ghcr.io >/dev/null 2>&1 || true
   if docker image inspect wurk:test >/dev/null 2>&1; then
     previous="wurk:previous"
-    docker tag wurk:test "${previous}"
+    # Redeploying the version already live keeps the real previous one as the rollback copy.
+    if [ "$(docker image inspect --format '{{.Id}}' wurk:test)" != "$(docker image inspect --format '{{.Id}}' "${image}")" ] \
+      || ! docker image inspect wurk:previous >/dev/null 2>&1; then
+      docker tag wurk:test "${previous}"
+    fi
   fi
   docker tag "${image}" wurk:test
 
