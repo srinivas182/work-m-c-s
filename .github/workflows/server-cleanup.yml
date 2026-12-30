@@ -1,4 +1,4 @@
-# Every day: clean up old versions of WURK's Docker images on the test server, so the shared disk (other apps deploy
+# Every day: delete WURK backups older than 7 days and old versions of its Docker images on the test server, so the shared disk (other apps deploy
 # there too) never fills up between deploys. Runs `scripts/vps cleanup` over SSH — the same cleanup each deploy runs:
 # keeps wurk:test (live) and wurk:previous (rollback), removes every other tag of WURK's images, unnamed layers and
 # build cache older than three days, never forced, never other apps' images, containers, volumes or backups.

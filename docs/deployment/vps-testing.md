@@ -187,7 +187,9 @@ health. If the check fails, it goes back to the previous image (the backup taken
 - Each run also removes unnamed leftover layers (`docker image prune -f`) and build cache older than three days
   (`docker builder prune -af --filter until=72h`).
 - The same cleanup also runs **every day** at 02:37 SAST (`.github/workflows/server-cleanup.yml`, `scripts/vps cleanup`),
-  so the disk can't fill between deploys. It logs `df -h /` and fails — GitHub emails the repository's admins — when
+  so the disk can't fill between deploys. It also deletes **backups older than 7 days** in `docker/vps/backups` (every
+  deploy takes one, so they add up); the newest 3 always stay. Change the 7 with `WURK_BACKUP_KEEP_DAYS` in
+  `docker/vps/.env`. Each backup run does the same. It logs `df -h /` and fails — GitHub emails the repository's admins — when
   the disk is still 90% full or more afterwards (then other apps' images, logs or backups need a look).
 - Nothing is forced: an image a container uses is never removed. Other apps' images, containers, volumes and the
   backups are never touched. The deploy log shows the free space (`df -h /`) before, after the first cleanup and
