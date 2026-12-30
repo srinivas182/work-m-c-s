@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -36,6 +37,8 @@ uses(InteractsWithIdentity::class, InteractsWithShards::class);
  */
 
 beforeEach(function () {
+    // A mid-month start: month-end arithmetic (a period ending on the 30th, then February) mustn't change the result.
+    $this->travelTo(Carbon::create(2027, 3, 10, 9));
     app(ProviderSettings::class)->save('payments.paystack', 'paystack', ['public_key' => 'pk', 'secret_key' => 'sk_test'], [], true, null);
     app(BillingSettings::class)->setTrials(['card' => false, 'all_features' => false], null);
     $this->createShards(1);
