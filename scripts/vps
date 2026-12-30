@@ -194,6 +194,14 @@ cmd_deploy() {
   echo "Now at $(git -C "${ROOT}" log --oneline -1)"
 
   disk "before the deploy"
+  # If the live version lost its wurk:test name (e.g. images removed by hand), name it again from the container that
+  # runs it — so it is kept now and becomes wurk:previous, the version to go back to.
+  if ! docker image inspect wurk:test >/dev/null 2>&1; then
+    local live
+    live="$(docker ps -q | xargs -r docker inspect --format '{{.Config.Image}} {{.Image}}' 2>/dev/null \
+      | awk -v r="${registry}:" '$1 == "wurk:test" || index($1, r) == 1 {print $2; exit}')"
+    if [ -n "${live}" ]; then docker tag "${live}" wurk:test && echo "  named the running version wurk:test again"; fi
+  fi
   echo "Removing old versions of this app before the download…"
   free_kb="$(df -Pk / | awk 'NR==2 {print $4}')"
   if [ "${free_kb}" -lt 3145728 ]; then cleanup_images tight "${registry}"; else cleanup_images "" "${registry}"; fi
